@@ -1,0 +1,61 @@
+package com.example.englishmate.data.dao;
+
+import androidx.lifecycle.LiveData;
+import androidx.room.Dao;
+import androidx.room.Delete;
+import androidx.room.Insert;
+import androidx.room.Query;
+import androidx.room.Update;
+
+import com.example.englishmate.data.entity.Word;
+
+import java.util.List;
+
+@Dao
+public interface WordDao {
+
+    // ---------- CREATE ----------
+    @Insert
+    long insert(Word word);
+
+    @Insert
+    void insertAll(List<Word> words);
+
+    // ---------- READ ----------
+    @Query("SELECT * FROM words WHERE id = :id")
+    LiveData<Word> observeById(long id);
+
+    @Query("SELECT * FROM words WHERE id = :id")
+    Word getById(long id);
+
+    /** Tìm theo từ khóa (từ hoặc nghĩa) + lọc chủ đề ('ALL' = tất cả) + chỉ yêu thích. */
+    @Query("SELECT * FROM words " +
+            "WHERE (word LIKE '%' || :keyword || '%' OR meaning LIKE '%' || :keyword || '%') " +
+            "AND (:topic = 'ALL' OR topic = :topic) " +
+            "AND (:onlyBookmarked = 0 OR isBookmarked = 1) " +
+            "ORDER BY word COLLATE NOCASE ASC")
+    LiveData<List<Word>> search(String keyword, String topic, boolean onlyBookmarked);
+
+    @Query("SELECT * FROM words ORDER BY RANDOM() LIMIT 1")
+    Word getRandom();
+
+    @Query("SELECT COUNT(*) FROM words")
+    LiveData<Integer> countAll();
+
+    @Query("SELECT COUNT(*) FROM words WHERE isLearned = 1")
+    LiveData<Integer> countLearned();
+
+    // ---------- UPDATE ----------
+    @Update
+    void update(Word word);
+
+    @Query("UPDATE words SET isBookmarked = NOT isBookmarked WHERE id = :id")
+    void toggleBookmark(long id);
+
+    @Query("UPDATE words SET isLearned = NOT isLearned WHERE id = :id")
+    void toggleLearned(long id);
+
+    // ---------- DELETE ----------
+    @Delete
+    void delete(Word word);
+}

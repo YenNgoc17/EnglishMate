@@ -1,0 +1,31 @@
+package com.example.englishmate.data.dao;
+
+import androidx.lifecycle.LiveData;
+import androidx.room.Dao;
+import androidx.room.Insert;
+import androidx.room.Query;
+
+import com.example.englishmate.data.entity.Lesson;
+
+import java.util.List;
+
+@Dao
+public interface LessonDao {
+    @Insert
+    void insertAll(List<Lesson> lessons);
+
+    @Query("SELECT * FROM lessons ORDER BY id ASC")
+    LiveData<List<Lesson>> getAll();
+
+    @Query("SELECT * FROM lessons WHERE id = :id")
+    LiveData<Lesson> observeById(long id);
+
+    @Query("UPDATE lessons SET isCompleted = NOT isCompleted WHERE id = :id")
+    void toggleCompleted(long id);
+
+    @Query("SELECT COUNT(*) FROM lessons")
+    LiveData<Integer> countAll();
+
+    @Query("SELECT COUNT(*) FROM lessons WHERE isCompleted = 1")
+    LiveData<Integer> countCompleted();
+}
