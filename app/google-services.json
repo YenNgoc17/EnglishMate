@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "631418299768",
+    "project_id": "englishmate-d31e8",
+    "storage_bucket": "englishmate-d31e8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:631418299768:android:907b2f7f22479cce38148d",
+        "android_client_info": {
+          "package_name": "com.example.englishmate"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBGmKR7fIvf_7D-AtSFAShUUFJt9d973kA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
