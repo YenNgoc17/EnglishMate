@@ -1,0 +1,28 @@
+package com.example.englishmate.data.entity;
+
+public class UserProfile {
+    public String userId;
+    public String fullName;
+    public String email;
+    public String level;
+    public int dailyGoal;
+    public String avatarUrl;
+    public long createdAt;
+
+    public UserProfile() {
+    }
+
+    public UserProfile(String userId, String fullName, String email, String level, int dailyGoal, String avatarUrl, long createdAt) {
+        this.userId = userId;
+        this.fullName = fullName;
+        this.email = email;
+        this.level = level;
+        this.dailyGoal = dailyGoal;
+        this.avatarUrl = avatarUrl;
+        this.createdAt = createdAt;
+    }
+
+    public UserProfile(String userId, String fullName, String email){
+        this(userId, fullName, email, "A1 - Beginner", 10, "", System.currentTimeMillis());
+    }
+}
