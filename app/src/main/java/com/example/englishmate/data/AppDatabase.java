@@ -53,16 +53,26 @@ public abstract class AppDatabase extends RoomDatabase {
         return INSTANCE;
     }
 
-    /** Chạy 1 lần duy nhất khi file DB được tạo lần đầu -> nạp dữ liệu mẫu. */
+    /** Chạy một lần khi DB được tạo lần đầu để nạp dữ liệu mẫu. */
     private static final RoomDatabase.Callback seedCallback = new RoomDatabase.Callback() {
         @Override
         public void onCreate(@NonNull SupportSQLiteDatabase db) {
             super.onCreate(db);
             databaseWriteExecutor.execute(() -> {
-                AppDatabase database = INSTANCE;
-                database.wordDao().insertAll(SeedData.words());
-                database.lessonDao().insertAll(SeedData.lessons());
-                database.quizDao().insertQuestions(SeedData.questions());
+                // getInstance() giữ lock trong lúc build; chờ lock để INSTANCE được gán trước khi dùng.
+                AppDatabase database;
+                synchronized (AppDatabase.class) {
+                    database = INSTANCE;
+                }
+                if (database == null) {
+                    return;
+                }
+
+                database.runInTransaction(() -> {
+                    database.wordDao().insertAll(SeedData.words());
+                    database.lessonDao().insertAll(SeedData.lessons());
+                    database.quizDao().insertQuestions(SeedData.questions());
+                });
             });
         }
     };
