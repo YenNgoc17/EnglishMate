@@ -1,0 +1,6 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Theme Material 3, KHÔNG có ActionBar mặc định (dùng MaterialToolbar trong layout) -->
+    <style name="Base.Theme.EnglishMate" parent="Theme.Material3.DayNight.NoActionBar" />
+
+    <style name="Theme.EnglishMate" parent="Base.Theme.EnglishMate" />
+</resources>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar" android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:navigationIcon="@drawable/ic_arrow_back" app:title="Chi tiết từ" />
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+            <TextView android:id="@+id/tvWord" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:textSize="30sp" android:textStyle="bold" />
+            <TextView android:id="@+id/tvPron" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:textSize="16sp" />
+            <TextView android:id="@+id/tvPos" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:textSize="14sp" />
+            <TextView android:id="@+id/tvMeaning" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:textSize="20sp" android:layout_marginTop="12dp" />
+            <TextView android:id="@+id/tvExample" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:textSize="16sp"
+                android:textStyle="italic" android:layout_marginTop="12dp" />
+            <TextView android:id="@+id/tvTopic" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:textSize="13sp" android:layout_marginTop="12dp" />
+            <Button android:id="@+id/btnSpeak" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Nghe phát âm từ" />
+            <Button android:id="@+id/btnSpeakExample" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Nghe câu ví dụ" />
+            <Button android:id="@+id/btnLearned" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Đánh dấu đã thuộc" />
+            <Button android:id="@+id/btnBookmark" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Yêu thích" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
