@@ -22,6 +22,15 @@ public class TtsHelper {
     /** true nếu đã khởi tạo xong (dù có hỗ trợ tiếng Anh hay không). */
     public boolean isInitialized() { return initialized; }
 
+    public void setUk(boolean uk) {
+        if (tts == null || !ready) return;
+        tts.setLanguage(uk ? Locale.UK : Locale.US);
+    }
+
+    public void setRate(float rate) {
+        if (tts != null) tts.setSpeechRate(rate);
+    }
+
     public boolean speak(String text) {
         if (!ready || tts == null || text == null || text.isEmpty()) return false;
         tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "englishmate_tts");
