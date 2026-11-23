@@ -5,22 +5,19 @@ import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 
-/** Bảng words: từ vựng (có sẵn + do người dùng thêm). */
 @Entity(tableName = "words")
 public class Word {
     @PrimaryKey(autoGenerate = true)
-    public long id;
-
-    @NonNull public String word = "";
-    public String pronunciation;
-    public String partOfSpeech;
-    @NonNull public String meaning = "";
-    public String example;
-    @NonNull public String topic = "";
-
-    public boolean isLearned;     // đã thuộc
-    public boolean isBookmarked;  // yêu thích
-    public boolean isCustom;      // do người dùng tự thêm (được sửa/xóa)
+    private long id;
+    @NonNull private String word = "";
+    private String pronunciation;
+    private String partOfSpeech;
+    @NonNull private String meaning = "";
+    private String example;
+    @NonNull private String topic = "";
+    private boolean isLearned;
+    private boolean isBookmarked;
+    private boolean isCustom;
 
     public Word() { }
 
@@ -35,4 +32,25 @@ public class Word {
         this.topic = topic;
         this.isCustom = isCustom;
     }
+
+    public long getId() { return id; }
+    public void setId(long id) { this.id = id; }
+    @NonNull public String getWord() { return word; }
+    public void setWord(@NonNull String word) { this.word = word; }
+    public String getPronunciation() { return pronunciation; }
+    public void setPronunciation(String p) { this.pronunciation = p; }
+    public String getPartOfSpeech() { return partOfSpeech; }
+    public void setPartOfSpeech(String p) { this.partOfSpeech = p; }
+    @NonNull public String getMeaning() { return meaning; }
+    public void setMeaning(@NonNull String m) { this.meaning = m; }
+    public String getExample() { return example; }
+    public void setExample(String e) { this.example = e; }
+    @NonNull public String getTopic() { return topic; }
+    public void setTopic(@NonNull String t) { this.topic = t; }
+    public boolean isLearned() { return isLearned; }
+    public void setLearned(boolean v) { this.isLearned = v; }
+    public boolean isBookmarked() { return isBookmarked; }
+    public void setBookmarked(boolean v) { this.isBookmarked = v; }
+    public boolean isCustom() { return isCustom; }
+    public void setCustom(boolean v) { this.isCustom = v; }
 }

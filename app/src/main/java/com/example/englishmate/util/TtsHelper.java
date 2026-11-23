@@ -2,36 +2,40 @@ package com.example.englishmate.util;
 
 import android.content.Context;
 import android.speech.tts.TextToSpeech;
-
 import java.util.Locale;
 
-/** Bọc Android TextToSpeech: đọc từ/câu tiếng Anh. */
 public class TtsHelper {
     private TextToSpeech tts;
     private boolean ready = false;
+    private boolean initialized = false;
 
     public TtsHelper(Context context) {
         tts = new TextToSpeech(context.getApplicationContext(), status -> {
-            if (status == TextToSpeech.SUCCESS) {
+            initialized = true;
+            if (status == TextToSpeech.SUCCESS && tts != null) {
                 int r = tts.setLanguage(Locale.US);
                 ready = (r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED);
             }
         });
     }
 
-    /** @return false nếu thiết bị chưa có/không hỗ trợ giọng đọc tiếng Anh. */
+    /** true nếu đã khởi tạo xong (dù có hỗ trợ tiếng Anh hay không). */
+    public boolean isInitialized() { return initialized; }
+
     public boolean speak(String text) {
         if (!ready || tts == null || text == null || text.isEmpty()) return false;
         tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "englishmate_tts");
         return true;
     }
 
+    /** Thông báo phù hợp khi speak() trả về false. */
+    public String errorMessage() {
+        return initialized ? "Thiết bị chưa hỗ trợ giọng đọc tiếng Anh"
+                : "Đang chuẩn bị giọng đọc, hãy thử lại sau giây lát";
+    }
+
     public void shutdown() {
-        if (tts != null) {
-            tts.stop();
-            tts.shutdown();
-            tts = null;
-        }
+        if (tts != null) { tts.stop(); tts.shutdown(); tts = null; }
         ready = false;
     }
 }
