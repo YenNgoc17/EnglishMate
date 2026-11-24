@@ -69,4 +69,24 @@ public class QuizResult {
         for (int i = 0; i < parts.length; i++) out[i] = Integer.parseInt(parts[i].trim());
         return out;
     }
+
+    // ---- getter/setter (đóng gói: field private, truy cập qua getter/setter) ----
+    public long getId() { return id; }
+    public void setId(long id) { this.id = id; }
+    @NonNull public String getTopic() { return topic; }
+    public void setTopic(@NonNull String topic) { this.topic = topic; }
+    public int getTotalQuestions() { return totalQuestions; }
+    public void setTotalQuestions(int totalQuestions) { this.totalQuestions = totalQuestions; }
+    public int getCorrectAnswers() { return correctAnswers; }
+    public void setCorrectAnswers(int correctAnswers) { this.correctAnswers = correctAnswers; }
+    public double getScore() { return score; }
+    public void setScore(double score) { this.score = score; }
+    public long getDurationSec() { return durationSec; }
+    public void setDurationSec(long durationSec) { this.durationSec = durationSec; }
+    public long getCompletedAt() { return completedAt; }
+    public void setCompletedAt(long completedAt) { this.completedAt = completedAt; }
+    @NonNull public String getQuestionIds() { return questionIds; }
+    public void setQuestionIds(@NonNull String questionIds) { this.questionIds = questionIds; }
+    @NonNull public String getAnswers() { return answers; }
+    public void setAnswers(@NonNull String answers) { this.answers = answers; }
 }

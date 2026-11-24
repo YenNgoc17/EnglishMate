@@ -10,6 +10,7 @@ import com.example.englishmate.data.entity.QuizResult;
 
 import java.util.List;
 
+
 @Dao
 public interface QuizDao {
     @Insert
