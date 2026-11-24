@@ -18,5 +18,4 @@ public final class UiUtils {
             return insets;
         });
     }
-
 }
