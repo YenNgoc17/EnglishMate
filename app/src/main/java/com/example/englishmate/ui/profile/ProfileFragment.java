@@ -64,6 +64,9 @@ public class ProfileFragment extends Fragment {
         btnSaveProfile.setOnClickListener(v -> saveProfileChanges());
         btnOpenSettings.setOnClickListener(v ->
                 startActivity(new Intent(requireContext(), SettingsActivity.class)));
+        view.findViewById(R.id.btnOpenAiTutor).setOnClickListener(v ->
+                startActivity(new Intent(requireContext(),
+                        com.example.englishmate.ui.ai.AiTutorActivity.class)));
     }
 
     private void loadUserProfile() {

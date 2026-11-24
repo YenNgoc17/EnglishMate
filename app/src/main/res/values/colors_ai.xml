@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ai_bg">#F6F7FF</color>
+    <color name="ai_primary">#0047CC</color>
+    <color name="ai_primary_soft">#DDE3FF</color>
+    <color name="ai_on_primary">#FFFFFF</color>
+    <color name="ai_surface">#FFFFFF</color>
+    <color name="ai_surface_alt">#EEF0FB</color>
+    <color name="ai_ink">#151B2D</color>
+    <color name="ai_muted">#5B6478</color>
+    <color name="ai_stroke">#DDE2F5</color>
+    <color name="ai_correct">#1B873F</color>
+    <color name="ai_correct_bg">#E3F4E8</color>
+    <color name="ai_wrong">#C62828</color>
+    <color name="ai_wrong_bg">#FDEAEA</color>
+    <color name="ai_hero_start">#1E50D8</color>
+    <color name="ai_hero_end">#4A3FB8</color>
+    <color name="ai_on_hero_soft">#CCFFFFFF</color>
+    <color name="ai_gold">#B26A00</color>
+    <color name="ai_gold_bg">#FFF1D6</color>
+    <color name="ai_stripe">#F1F3FB</color>
+</resources>
