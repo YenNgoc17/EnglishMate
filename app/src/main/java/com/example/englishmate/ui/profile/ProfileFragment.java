@@ -6,6 +6,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -32,6 +33,8 @@ public class ProfileFragment extends Fragment {
     private final String[] levels = {"A1 - Mới bắt đầu", "A2 - Cơ bản", "B1 - Trung cấp", "B2 - Nâng cao"};
     private final String[] goals = {"5 từ / ngày", "10 từ / ngày", "15 từ / ngày", "20 từ / ngày"};
     private final int[] goalValues = {5, 10, 15, 20};
+    private ImageView imgAvatar;
+    private androidx.activity.result.ActivityResultLauncher<String> pickImageLauncher;
 
     @Nullable
     @Override
@@ -54,6 +57,19 @@ public class ProfileFragment extends Fragment {
         btnSaveProfile = view.findViewById(R.id.btnSaveProfile);
         btnOpenSettings = view.findViewById(R.id.btnOpenSettings);
         progressBar = view.findViewById(R.id.progressBar);
+        imgAvatar = view.findViewById(R.id.imgAvatar);
+
+        pickImageLauncher = registerForActivityResult(
+                new androidx.activity.result.contract.ActivityResultContracts.GetContent(),
+                uri -> {
+                    if (uri != null) {
+                        saveAvatarImageLocally(uri);
+                    }
+                }
+        );
+
+        view.findViewById(R.id.cardAvatar).setOnClickListener(v ->
+                pickImageLauncher.launch("image/*"));
 
         spLevel.setAdapter(new ArrayAdapter<>(requireContext(),
                 android.R.layout.simple_spinner_dropdown_item, levels));
@@ -64,6 +80,9 @@ public class ProfileFragment extends Fragment {
         btnSaveProfile.setOnClickListener(v -> saveProfileChanges());
         btnOpenSettings.setOnClickListener(v ->
                 startActivity(new Intent(requireContext(), SettingsActivity.class)));
+        view.findViewById(R.id.btnOpenAiTutor).setOnClickListener(v ->
+                startActivity(new Intent(requireContext(),
+                        com.example.englishmate.ui.ai.AiTutorActivity.class)));
     }
 
     private void loadUserProfile() {
@@ -93,6 +112,8 @@ public class ProfileFragment extends Fragment {
                 tvBadgeLevel.setText("Trình độ: " + level);
                 tvAvatarLetter.setText(fullName.isEmpty()
                         ? "U" : String.valueOf(fullName.substring(0, 1).toUpperCase()));
+
+                displayAvatar(profile.avatarUrl);
 
                 int levelPrefixLength = Math.min(2, level.length());
                 for (int i = 0; i < levels.length; i++) {
@@ -159,9 +180,50 @@ public class ProfileFragment extends Fragment {
                 progressBar.setVisibility(View.GONE);
                 btnSaveProfile.setEnabled(true);
                 Toast.makeText(requireContext(), "Lỗi khi lưu: "
-                        + (errorMessage != null ? errorMessage : "Không rõ nguyên nhân."),
+                                + (errorMessage != null ? errorMessage : "Không rõ nguyên nhân."),
                         Toast.LENGTH_SHORT).show();
             }
         });
+    }
+
+    private void saveAvatarImageLocally(android.net.Uri uri) {
+        try {
+            java.io.InputStream inputStream = requireContext().getContentResolver().openInputStream(uri);
+            java.io.File file = new java.io.File(requireContext().getFilesDir(), "avatar_user.jpg");
+            java.io.FileOutputStream outputStream = new java.io.FileOutputStream(file);
+
+            byte[] buffer = new byte[1024];
+            int length;
+            while ((length = inputStream.read(buffer)) > 0) {
+                outputStream.write(buffer, 0, length);
+            }
+            outputStream.close();
+            inputStream.close();
+
+            displayAvatar(file.getAbsolutePath());
+
+            if (currentProfile != null) {
+                currentProfile.avatarUrl = file.getAbsolutePath();
+                authManager.updateUserProfile(currentProfile, null);
+                Toast.makeText(requireContext(), "Đã cập nhật ảnh đại diện!", Toast.LENGTH_SHORT).show();
+            }
+        } catch (Exception e) {
+            Toast.makeText(requireContext(), "Lỗi khi lưu ảnh: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void displayAvatar(String imagePath) {
+        if (imagePath != null && !imagePath.isEmpty()) {
+            java.io.File file = new java.io.File(imagePath);
+            if (file.exists()) {
+                android.graphics.Bitmap bitmap = android.graphics.BitmapFactory.decodeFile(file.getAbsolutePath());
+                imgAvatar.setImageBitmap(bitmap);
+                imgAvatar.setVisibility(View.VISIBLE);
+                tvAvatarLetter.setVisibility(View.GONE);
+                return;
+            }
+        }
+        imgAvatar.setVisibility(View.GONE);
+        tvAvatarLetter.setVisibility(View.VISIBLE);
     }
 }

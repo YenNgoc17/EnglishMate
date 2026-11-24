@@ -1,6 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+        app:navigationIcon="@drawable/ic_arrow_back" app:title="Bài học" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+            <TextView android:id="@+id/tvTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textSize="22sp" android:textStyle="bold" />
+            <TextView android:id="@+id/tvMeta" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textSize="13sp" android:textStyle="normal" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Nội dung" android:textSize="16sp" android:textStyle="bold" android:layout_marginTop="16dp" />
+            <TextView android:id="@+id/tvContent" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textSize="16sp" android:textStyle="normal" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ví dụ" android:textSize="16sp" android:textStyle="bold" android:layout_marginTop="16dp" />
+            <TextView android:id="@+id/tvExample" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textSize="16sp" android:textStyle="italic" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Lỗi thường gặp" android:textSize="16sp" android:textStyle="bold" android:layout_marginTop="16dp" />
+            <TextView android:id="@+id/tvMistakes" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textSize="16sp" android:textStyle="normal" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnDone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Đánh dấu hoàn thành" />
+            <Button android:id="@+id/btnPractice" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Luyện tập bằng bài kiểm tra" />
+            <Button android:id="@+id/btnAskAi" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Hỏi AI Tutor về bài này" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

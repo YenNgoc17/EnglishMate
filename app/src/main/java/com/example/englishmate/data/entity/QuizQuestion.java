@@ -44,4 +44,23 @@ public class QuizQuestion {
             default: return optionD;
         }
     }
+    public long getId() { return id; }
+    public void setId(long id) { this.id = id; }
+    @NonNull public String getTopic() { return topic; }
+    public void setTopic(@NonNull String topic) { this.topic = topic; }
+    @NonNull public String getQuestion() { return question; }
+    public void setQuestion(@NonNull String question) { this.question = question; }
+    public void setOptionA(@NonNull String optionA) { this.optionA = optionA; }
+    public void setOptionB(@NonNull String optionB) { this.optionB = optionB; }
+    public void setOptionC(@NonNull String optionC) { this.optionC = optionC; }
+    public void setOptionD(@NonNull String optionD) { this.optionD = optionD; }
+    @NonNull public String getOptionA() { return optionA; }
+    @NonNull public String getOptionB() { return optionB; }
+    @NonNull public String getOptionC() { return optionC; }
+    @NonNull public String getOptionD() { return optionD; }
+    public int getCorrectIndex() { return correctIndex; }
+    public void setCorrectIndex(int correctIndex) { this.correctIndex = correctIndex; }
+    public String getExplanation() { return explanation; }
+    public void setExplanation(String explanation) { this.explanation = explanation; }
+
 }

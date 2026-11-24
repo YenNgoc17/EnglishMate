@@ -1,30 +1,49 @@
 package com.example.englishmate.ui.auth;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.example.englishmate.R;
 import com.example.englishmate.data.AuthManager;
 import com.example.englishmate.util.UiUtils;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.switchmaterial.SwitchMaterial;
+
 public class SettingsActivity extends AppCompatActivity {
     private AuthManager authManager;
+    private SharedPreferences prefs;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_settings);
         UiUtils.applyInsets(findViewById(R.id.root), true);
         authManager = AuthManager.getInstance();
+        prefs = getSharedPreferences("app_settings", MODE_PRIVATE);
+
         // Nút back
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
-        // Mục Điều khoản (tạm thời hiển thị Toast)
+
+        // Nút tự động phát âm & Nhắc nhở
+        SwitchMaterial swAutoSpeech = findViewById(R.id.swAutoSpeech);
+        swAutoSpeech.setChecked(prefs.getBoolean("auto_speech", true));
+        swAutoSpeech.setOnCheckedChangeListener((btn, isChecked) ->
+                prefs.edit().putBoolean("auto_speech", isChecked).apply());
+
+        SwitchMaterial swDailyRemind = findViewById(R.id.swDailyRemind);
+        swDailyRemind.setChecked(prefs.getBoolean("daily_remind", true));
+        swDailyRemind.setOnCheckedChangeListener((btn, isChecked) ->
+                prefs.edit().putBoolean("daily_remind", isChecked).apply());
+
+        // Mục Điều khoản & Chính sách
         findViewById(R.id.rowTerms).setOnClickListener(v ->
-                android.widget.Toast.makeText(this, "Điều khoản & Chính sách EnglishMate", android.widget.Toast.LENGTH_SHORT).show()
-        );
+                Toast.makeText(this, "Điều khoản & Chính sách EnglishMate", Toast.LENGTH_SHORT).show());
+
         // Nút Đăng xuất
         findViewById(R.id.btnLogout).setOnClickListener(v -> confirmLogout());
     }
     private void confirmLogout() {
-        // Hiện hộp thoại xác nhận trước khi đăng xuất
         new MaterialAlertDialogBuilder(this)
                 .setTitle("Đăng xuất")
                 .setMessage("Bạn có chắc chắn muốn đăng xuất khỏi tài khoản này không?")
@@ -32,7 +51,7 @@ public class SettingsActivity extends AppCompatActivity {
                 .setPositiveButton("Đăng xuất", (dialog, which) -> {
                     // Gọi đăng xuất qua AuthManager
                     authManager.signOut();
-                    // Chuyển về màn hình Đăng nhập, xóa sạch toàn bộ stack Activity
+                    // Chuyển về màn hình Đăng nhập
                     Intent intent = new Intent(SettingsActivity.this, LoginActivity.class);
                     intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     startActivity(intent);
@@ -40,5 +59,4 @@ public class SettingsActivity extends AppCompatActivity {
                 })
                 .show();
     }
-
 }

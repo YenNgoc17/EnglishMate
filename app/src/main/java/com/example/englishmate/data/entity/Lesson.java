@@ -31,4 +31,21 @@ public class Lesson {
         this.example = example;
         this.commonMistakes = commonMistakes;
     }
+    public long getId() { return id; }
+    public void setId(long id) { this.id = id; }
+    @NonNull public String getTitle() { return title; }
+    public void setTitle(@NonNull String title) { this.title = title; }
+    @NonNull public String getCategory() { return category; }
+    public void setCategory(@NonNull String category) { this.category = category; }
+    @NonNull public String getLevel() { return level; }
+    public void setLevel(@NonNull String level) { this.level = level; }
+    public String getContent() { return content; }
+    public void setContent(String content) { this.content = content; }
+    public String getExample() { return example; }
+    public void setExample(String example) { this.example = example; }
+    public String getCommonMistakes() { return commonMistakes; }
+    public void setCommonMistakes(String commonMistakes) { this.commonMistakes = commonMistakes; }
+    public boolean isCompleted() { return isCompleted; }
+    public void setCompleted(boolean completed) { this.isCompleted = completed; }
+
 }

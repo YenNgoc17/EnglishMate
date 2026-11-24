@@ -36,6 +36,7 @@ public class AuthManager {
         return INSTANCE;
     }
 
+    // Kiểm tra trạng thái đăng nhập tự động
     public boolean isLoggedIn() {
         return mAuth.getCurrentUser() != null;
     }
@@ -50,6 +51,7 @@ public class AuthManager {
         return user != null && user.getEmail() != null ? user.getEmail() : "";
     }
 
+    // Đăng ký tài khoản và khởi tạo hồ sơ trên Firestore
     public void signUp(String email, String password, String fullName, AuthCallBack callback) {
         mAuth.createUserWithEmailAndPassword(email, password)
                 .addOnCompleteListener(task -> {
@@ -71,27 +73,30 @@ public class AuthManager {
                     mFirestore.collection("users").document(uid)
                             .set(newProfile)
                             .addOnSuccessListener(unused -> notifySuccess(callback))
-                            .addOnFailureListener(error -> notifyFailure(
-                                    callback, "Tạo hồ sơ thất bại: " + error.getMessage()));
+                            .addOnFailureListener(error -> notifyFailure(callback, "Tạo hồ sơ thất bại: " + error.getMessage()));
                 });
     }
 
+    // Đăng nhập
     public void signIn(String email, String password, AuthCallBack callback) {
         mAuth.signInWithEmailAndPassword(email, password)
                 .addOnSuccessListener(result -> notifySuccess(callback))
                 .addOnFailureListener(error -> notifyFailure(callback, error.getMessage()));
     }
 
+    // Quên mật khẩu
     public void sendPasswordResetEmail(String email, AuthCallBack callback) {
         mAuth.sendPasswordResetEmail(email)
                 .addOnSuccessListener(unused -> notifySuccess(callback))
                 .addOnFailureListener(error -> notifyFailure(callback, error.getMessage()));
     }
 
+    // Đăng xuất
     public void signOut() {
         mAuth.signOut();
     }
 
+    // Lấy thông tin hồ sơ từ Firestore
     public void getUserProfile(String uid, ProfileCallBack callback) {
         if (uid == null || uid.trim().isEmpty()) {
             notifyProfileFailure(callback, "UID không hợp lệ.");
@@ -115,6 +120,7 @@ public class AuthManager {
                 .addOnFailureListener(error -> notifyProfileFailure(callback, error.getMessage()));
     }
 
+    // Cập nhật hồ sơ lên Firestore
     public void updateUserProfile(UserProfile profile, AuthCallBack callback) {
         if (profile == null || profile.userId == null || profile.userId.trim().isEmpty()) {
             notifyFailure(callback, "Thông tin người dùng không hợp lệ.");
