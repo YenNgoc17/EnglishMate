@@ -24,8 +24,8 @@ import java.util.concurrent.Executors;
  *
  * Bản cập nhật học liệu không thay đổi cấu trúc bảng nên giữ VERSION = 2.
  * Seed bổ sung theo từng mục khi mở DB, không xóa dữ liệu học tập đang có.
- * Nếu thay đổi entity/cột trong các lần sau, cần tăng VERSION và khai báo Migration
- * thay vì dựa vào destructive migration để tránh mất dữ liệu người dùng.
+ * Khi thay đổi entity/cột, bắt buộc tăng VERSION và khai báo Migration cụ thể
+ * thay vì dùng destructive migration để tránh mất dữ liệu người dùng.
  */
 @Database(
         entities = {Word.class, Lesson.class, QuizQuestion.class, QuizResult.class},
@@ -50,7 +50,6 @@ public abstract class AppDatabase extends RoomDatabase {
                                     context.getApplicationContext(),
                                     AppDatabase.class,
                                     "englishmate.db")
-                            .fallbackToDestructiveMigration()
                             .addCallback(seedCallback)
                             .build();
                 }
