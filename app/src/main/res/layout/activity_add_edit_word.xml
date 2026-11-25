@@ -1,63 +1,28 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/root" android:layout_width="match_parent"
-    android:layout_height="match_parent" android:orientation="vertical">
-
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar" android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        app:navigationIcon="@drawable/ic_arrow_back" app:title="Thêm từ" />
-
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/brand_surface" android:orientation="vertical">
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" app:navigationIcon="@drawable/ic_arrow_back" app:title="Thêm từ"/>
     <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="vertical" android:padding="16dp">
-
-            <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilWord"
-                android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="8dp" android:hint="Từ tiếng Anh *">
-                <com.google.android.material.textfield.TextInputEditText android:id="@+id/etWord"
-                    android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:inputType="text" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilWord" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:hint="Từ tiếng Anh *">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/etWord" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text"/>
             </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="8dp" android:hint="Phiên âm">
-                <com.google.android.material.textfield.TextInputEditText android:id="@+id/etPron"
-                    android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:inputType="text" />
+            <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="Phiên âm">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/etPron" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text"/>
             </com.google.android.material.textfield.TextInputLayout>
-
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginTop="12dp" android:text="Loại từ" android:textSize="13sp" />
-            <Spinner android:id="@+id/spPos" android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
-
-            <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilMeaning"
-                android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="8dp" android:hint="Nghĩa tiếng Việt *">
-                <com.google.android.material.textfield.TextInputEditText android:id="@+id/etMeaning"
-                    android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:inputType="text" />
+            <TextView style="@style/EmLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="LOẠI TỪ"/>
+            <FrameLayout android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="6dp" android:background="@drawable/bg_field">
+                <Spinner android:id="@+id/spPos" android:layout_width="match_parent" android:layout_height="match_parent"/>
+            </FrameLayout>
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilMeaning" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:hint="Nghĩa tiếng Việt *">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/etMeaning" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text"/>
             </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="8dp" android:hint="Ví dụ">
-                <com.google.android.material.textfield.TextInputEditText android:id="@+id/etExample"
-                    android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:inputType="text" />
+            <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="Ví dụ">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/etExample" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text"/>
             </com.google.android.material.textfield.TextInputLayout>
-
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginTop="12dp" android:text="Chủ đề" android:textSize="13sp" />
-            <Spinner android:id="@+id/spTopic" android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
-
-            <com.google.android.material.button.MaterialButton android:id="@+id/btnSave"
-                android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="16dp" android:text="Lưu" />
+            <TextView style="@style/EmLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="CHỦ ĐỀ"/>
+            <FrameLayout android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="6dp" android:background="@drawable/bg_field">
+                <Spinner android:id="@+id/spTopic" android:layout_width="match_parent" android:layout_height="match_parent"/>
+            </FrameLayout>
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnSave" android:layout_width="match_parent" android:layout_height="54dp" android:layout_marginTop="24dp" android:text="Lưu" android:textStyle="bold"/>
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

@@ -1,12 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:layout_marginHorizontal="4dp">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:padding="14dp">
-        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-            <TextView android:id="@+id/tvTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textSize="17sp" android:textStyle="bold" />
-            <TextView android:id="@+id/tvMeta" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textSize="13sp" android:textStyle="normal" />
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:padding="16dp">
+        <FrameLayout android:layout_width="44dp" android:layout_height="44dp" android:background="@drawable/bg_tile_soft">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:layout_gravity="center" android:importantForAccessibility="no" android:src="@drawable/ic_ai_spellcheck" android:tint="@color/ai_primary"/>
+        </FrameLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="14dp" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/tvTitle" style="@style/EmCardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text=""/>
+            <TextView android:id="@+id/tvMeta" style="@style/EmMuted" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="" android:textStyle="normal"/>
         </LinearLayout>
-        <ImageView android:id="@+id/ivDone" android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_check_circle" android:visibility="gone" android:contentDescription="Đã hoàn thành" />
+        <ImageView android:id="@+id/ivDone" android:layout_width="24dp" android:layout_height="24dp" android:contentDescription="Đã hoàn thành" android:src="@drawable/ic_check_circle" android:tint="@color/ai_correct" android:visibility="gone"/>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>
-

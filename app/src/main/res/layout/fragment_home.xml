@@ -1,197 +1,53 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp">
-
-        <TextView
-            android:id="@+id/tvGreeting"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Xin chào"
-            android:textSize="22sp"
-            android:textStyle="bold" />
-
-        <!-- Mục tiêu hôm nay -->
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Mục tiêu hôm nay"
-                    android:textSize="13sp" />
-
-                <TextView
-                    android:id="@+id/tvGoal"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="Hôm nay: 0 / 10 từ"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <com.google.android.material.progressindicator.LinearProgressIndicator
-                    android:id="@+id/pbGoal"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp" />
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/brand_surface">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="EnglishMate" android:textColor="@color/ai_primary" android:textSize="14sp" android:textStyle="bold"/>
+        <TextView android:id="@+id/tvGreeting" style="@style/EmTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Xin chào"/>
+        <!--  Thẻ AI Tutor  -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:background="@drawable/bg_em_hero" android:orientation="vertical" android:padding="20dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_hero_pill" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="4dp" android:paddingBottom="4dp" android:text="AI TUTOR" android:textColor="@color/white" android:textSize="11sp" android:textStyle="bold"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Luyện nói tiếng Anh cùng AI" android:textColor="@color/white" android:textSize="22sp" android:textStyle="bold"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Trò chuyện bằng giọng nói, được sửa ngữ pháp và phát âm ngay khi bạn nói." android:textColor="@color/ai_on_hero_soft" android:textSize="13sp"/>
+            <Button android:id="@+id/btnGoAi" style="@style/Widget.EnglishMate.Button.OnHero" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="16dp" android:text="Bắt đầu với AI Tutor" android:textStyle="bold" app:icon="@drawable/ic_ai_mic" app:iconGravity="textStart"/>
+        </LinearLayout>
+        <!--  Mục tiêu hôm nay  -->
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                <TextView style="@style/EmLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="MỤC TIÊU HÔM NAY"/>
+                <TextView android:id="@+id/tvGoal" style="@style/EmCardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Hôm nay: 0 / 10 từ"/>
+                <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/pbGoal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" app:trackCornerRadius="4dp" app:trackThickness="8dp"/>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
-
-        <!-- Từ của hôm nay -->
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Từ của hôm nay"
-                    android:textSize="13sp" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical">
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tvDailyWord"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="..."
-                            android:textSize="24sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvDailyPron"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text=""
-                            android:textSize="14sp" />
+        <!--  Từ của hôm nay  -->
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                <TextView style="@style/EmLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="TỪ CỦA HÔM NAY"/>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:gravity="center_vertical">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:id="@+id/tvDailyWord" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="..." android:textColor="@color/ai_primary" android:textSize="26sp" android:textStyle="bold"/>
+                        <TextView android:id="@+id/tvDailyPron" style="@style/EmMuted" android:layout_width="match_parent" android:layout_height="wrap_content" android:text=""/>
                     </LinearLayout>
-
-                    <ImageButton
-                        android:id="@+id/btnDailySpeak"
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        android:contentDescription="Phát âm"
-                        android:src="@drawable/ic_volume" />
+                    <ImageButton android:id="@+id/btnDailySpeak" android:layout_width="44dp" android:layout_height="44dp" android:background="@drawable/bg_ai_circle_soft" android:contentDescription="Phát âm" android:padding="10dp" android:src="@drawable/ic_volume" android:tint="@color/ai_primary"/>
                 </LinearLayout>
-
-                <TextView
-                    android:id="@+id/tvDailyMeaning"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text=""
-                    android:textSize="16sp" />
+                <TextView android:id="@+id/tvDailyMeaning" style="@style/EmBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="" android:textSize="16sp"/>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
-
-        <!-- Tiến độ chung + gợi ý -->
-        <TextView
-            android:id="@+id/tvProgress"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Đã thuộc 0 / 0 từ"
-            android:textSize="14sp" />
-
-        <com.google.android.material.progressindicator.LinearProgressIndicator
-            android:id="@+id/pbWords"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp" />
-
-        <TextView
-            android:id="@+id/tvSuggest"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text=""
-            android:textSize="14sp"
-            android:textStyle="italic" />
-
-        <Button
-            android:id="@+id/btnContinue"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="Làm tiếp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="Truy cập nhanh"
-            android:textSize="13sp" />
-
-        <Button
-            android:id="@+id/btnGoVocab"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Từ vựng" />
-
-        <Button
-            android:id="@+id/btnGoGrammar"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Ngữ pháp" />
-
-        <Button
-            android:id="@+id/btnGoQuiz"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Bài kiểm tra" />
-
-        <Button
-            android:id="@+id/btnGoAi"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="AI Tutor" />
-
-        <Button
-            android:id="@+id/btnGoProgress"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Tiến độ" />
+        <!--  Tiến độ từ vựng + gợi ý + Làm tiếp  -->
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                <TextView style="@style/EmLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="TIẾN ĐỘ TỪ VỰNG"/>
+                <TextView android:id="@+id/tvProgress" style="@style/EmCardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Đã thuộc 0 / 0 từ" android:textSize="15sp"/>
+                <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/pbWords" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" app:trackCornerRadius="4dp" app:trackThickness="8dp"/>
+                <TextView android:id="@+id/tvSuggest" style="@style/EmMuted" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="" android:textSize="14sp"/>
+                <Button android:id="@+id/btnContinue" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="12dp" android:text="Làm tiếp" android:textStyle="bold"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <!--  Lối tắt  -->
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="Lối tắt nhanh" android:textColor="@color/ai_ink" android:textSize="17sp" android:textStyle="bold"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="horizontal">
+            <Button android:id="@+id/btnGoVocab" style="@style/Widget.EnglishMate.QuickTile" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:layout_weight="1" android:text="Từ vựng" app:icon="@drawable/ic_ai_edit_note"/>
+            <Button android:id="@+id/btnGoGrammar" style="@style/Widget.EnglishMate.QuickTile" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_marginEnd="4dp" android:layout_weight="1" android:text="Ngữ pháp" app:icon="@drawable/ic_ai_spellcheck"/>
+            <Button android:id="@+id/btnGoQuiz" style="@style/Widget.EnglishMate.QuickTile" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_marginEnd="4dp" android:layout_weight="1" android:text="Kiểm tra" app:icon="@drawable/ic_ai_checklist"/>
+            <Button android:id="@+id/btnGoProgress" style="@style/Widget.EnglishMate.QuickTile" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_weight="1" android:text="Tiến độ" app:icon="@drawable/ic_ai_trend"/>
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

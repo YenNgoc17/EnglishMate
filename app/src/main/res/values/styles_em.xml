@@ -1,0 +1,87 @@
+<resources>
+    <!--  ===== Thành phần dùng chung =====  -->
+    <style name="Widget.EnglishMate.Card" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardCornerRadius">20dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="cardBackgroundColor">@color/ai_surface</item>
+        <item name="strokeColor">@color/ai_stroke</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+    <style name="Widget.EnglishMate.Button" parent="Widget.Material3.Button">
+        <item name="cornerRadius">16dp</item>
+    </style>
+    <style name="Widget.EnglishMate.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="cornerRadius">16dp</item>
+        <item name="strokeColor">@color/em_outline</item>
+        <item name="android:textColor">@color/ai_primary</item>
+    </style>
+    <style name="Widget.EnglishMate.Button.OnHero" parent="Widget.EnglishMate.Button">
+        <item name="backgroundTint">@color/white</item>
+        <item name="android:textColor">@color/ai_primary</item>
+        <item name="iconTint">@color/ai_primary</item>
+    </style>
+    <style name="Widget.EnglishMate.QuickTile" parent="Widget.Material3.Button.TonalButton">
+        <item name="backgroundTint">@color/ai_surface</item>
+        <item name="strokeColor">@color/ai_stroke</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cornerRadius">18dp</item>
+        <item name="iconGravity">textTop</item>
+        <item name="iconTint">@color/ai_primary</item>
+        <item name="iconPadding">6dp</item>
+        <item name="android:textColor">@color/ai_ink</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">14dp</item>
+        <item name="android:paddingStart">4dp</item>
+        <item name="android:paddingEnd">4dp</item>
+        <item name="android:minHeight">0dp</item>
+    </style>
+    <style name="Widget.EnglishMate.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="backgroundTint">@color/ai_surface</item>
+        <item name="itemIconTint">@color/nav_item_color</item>
+        <item name="itemTextColor">@color/nav_item_color</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.EnglishMate.BottomNav.Indicator</item>
+        <item name="android:elevation">8dp</item>
+    </style>
+    <style name="Widget.EnglishMate.BottomNav.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/ai_primary_soft</item>
+    </style>
+    <style name="Widget.EnglishMate.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+        <item name="boxBackgroundColor">@color/ai_surface</item>
+    </style>
+    <!--  ===== Kiểu chữ =====  -->
+    <style name="EmTitle">
+        <item name="android:textColor">@color/ai_ink</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="EmSubtitle">
+        <item name="android:textColor">@color/ai_muted</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+    <style name="EmLabel">
+        <item name="android:textColor">@color/ai_muted</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.06</item>
+    </style>
+    <style name="EmCardTitle">
+        <item name="android:textColor">@color/ai_ink</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="EmBody">
+        <item name="android:textColor">@color/ai_ink</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+    <style name="EmMuted">
+        <item name="android:textColor">@color/ai_muted</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+</resources>

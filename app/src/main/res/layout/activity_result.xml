@@ -1,17 +1,17 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
-        app:navigationIcon="@drawable/ic_arrow_back" app:title="Kết quả" />
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/brand_surface" android:orientation="vertical">
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" app:navigationIcon="@drawable/ic_arrow_back" app:title="Kết quả"/>
     <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
-            <TextView android:id="@+id/tvScore" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textSize="36sp" android:textStyle="bold" android:gravity="center" />
-            <TextView android:id="@+id/tvSummary" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textSize="16sp" android:textStyle="normal" android:gravity="center" />
-            <TextView android:id="@+id/tvFeedback" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textSize="15sp" android:textStyle="italic" android:gravity="center" android:layout_marginTop="8dp" />
-            <LinearLayout android:id="@+id/reviewContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="16dp" />
-            <Button android:id="@+id/btnRetry" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Làm lại" />
-            <Button android:id="@+id/btnClose" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Đóng" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_em_hero" android:gravity="center_horizontal" android:orientation="vertical" android:padding="24dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_hero_pill" android:paddingStart="12dp" android:paddingTop="4dp" android:paddingEnd="12dp" android:paddingBottom="4dp" android:text="KẾT QUẢ BÀI KIỂM TRA" android:textColor="@color/white" android:textSize="11sp" android:textStyle="bold"/>
+                <TextView android:id="@+id/tvScore" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center" android:text="" android:textColor="@color/white" android:textSize="44sp" android:textStyle="bold"/>
+                <TextView android:id="@+id/tvSummary" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="" android:textColor="@color/white" android:textSize="15sp"/>
+                <TextView android:id="@+id/tvFeedback" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:gravity="center" android:text="" android:textColor="@color/ai_on_hero_soft" android:textSize="14sp"/>
+            </LinearLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="Phân tích câu hỏi" android:textColor="@color/ai_ink" android:textSize="17sp" android:textStyle="bold"/>
+            <LinearLayout android:id="@+id/reviewContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="vertical"/>
+            <Button android:id="@+id/btnRetry" android:layout_width="match_parent" android:layout_height="54dp" android:layout_marginTop="8dp" android:text="Làm lại" android:textStyle="bold"/>
+            <Button android:id="@+id/btnClose" style="@style/Widget.EnglishMate.Button.Outlined" android:layout_width="match_parent" android:layout_height="54dp" android:layout_marginTop="8dp" android:text="Đóng"/>
         </LinearLayout>
     </ScrollView>
 </LinearLayout>
