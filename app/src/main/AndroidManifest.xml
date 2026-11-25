@@ -3,7 +3,15 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Hiền: AI Tutor nói chuyện bằng micro (Gemini Live) -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Android 11+ (API 30+): phải khai báo thì TextToSpeech mới tìm thấy engine đọc trên máy -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
 
     <application
         android:allowBackup="true"
@@ -15,17 +23,18 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.EnglishMate">
 
+        <!-- AI (Hiền) -->
         <activity
             android:name=".ui.ai.AiTutorActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
-
         <activity
             android:name=".ui.ai.AiExerciseActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
 
-        <activity android:name=".ui.auth.LoginActivity"
+        <activity
+            android:name=".ui.auth.LoginActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -38,18 +47,18 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
-        <activity
-            android:name=".ui.auth.RegisterActivity"
-            android:exported="false" />
+        <activity android:name=".ui.auth.RegisterActivity" android:exported="false" />
+        <activity android:name=".ui.auth.ForgotPasswordActivity" android:exported="false" />
+        <activity android:name=".ui.auth.SettingsActivity" android:exported="false" />
 
-        <activity
-            android:name=".ui.auth.ForgotPasswordActivity"
-            android:exported="false" />
+        <!-- Từ vựng (Kim Ngân) -->
+        <activity android:name=".ui.vocab.WordDetailActivity" android:exported="false" />
+        <activity android:name=".ui.vocab.AddEditWordActivity" android:exported="false" />
+        <activity android:name=".ui.vocab.MyWordsActivity" android:exported="false" />
 
-        <activity
-            android:name=".ui.auth.SettingsActivity"
-            android:exported="false" />
-
+        <!-- Ngữ pháp + Quiz (Quỳnh Như) -->
+        <activity android:name=".ui.grammar.LessonDetailActivity" android:exported="false" />
+        <activity android:name=".ui.quiz.QuizActivity" android:exported="false" />
+        <activity android:name=".ui.quiz.ResultActivity" android:exported="false" />
     </application>
-
 </manifest>

@@ -1,6 +1,18 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Theme Material 3, KHÔNG có ActionBar mặc định (dùng MaterialToolbar trong layout) -->
-    <style name="Base.Theme.EnglishMate" parent="Theme.Material3.DayNight.NoActionBar" />
+    <!--
+      Theme Material 3 bản sáng, không ActionBar (dùng MaterialToolbar trong layout).
+      Dùng bản Light (không DayNight) để giao diện luôn giống Figma, kể cả khi máy bật chế độ tối.
+    -->
+    <style name="Base.Theme.EnglishMate" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/brand_primary</item>
+        <item name="colorOnPrimary">@color/brand_on_primary</item>
+        <item name="colorPrimaryContainer">@color/brand_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/brand_on_primary_container</item>
+        <item name="colorSecondary">@color/brand_secondary</item>
+        <item name="colorSecondaryContainer">@color/brand_secondary_container</item>
+        <item name="colorSurface">@color/brand_surface</item>
+        <item name="android:colorBackground">@color/brand_surface</item>
+    </style>
 
     <style name="Theme.EnglishMate" parent="Base.Theme.EnglishMate" />
 </resources>

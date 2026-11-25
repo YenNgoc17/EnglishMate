@@ -89,16 +89,7 @@ public class LoginActivity extends AppCompatActivity {
             @Override
             public void onFailure(String errorMessage) {
                 setLoading(false);
-                String error = errorMessage != null ? errorMessage : "Không rõ nguyên nhân.";
-                String message;
-                if (error.contains("invalid-credential") || error.contains("wrong-password")
-                        || error.contains("user-not-found")) {
-                    message = "Sai tài khoản hoặc mật khẩu, vui lòng kiểm tra lại!";
-                } else if (error.toLowerCase().contains("network")) {
-                    message = "Lỗi kết nối mạng, vui lòng kiểm tra kết nối Internet!";
-                } else {
-                    message = "Đăng nhập thất bại: " + error;
-                }
+                String message = errorMessage != null ? errorMessage : "Đăng nhập thất bại, không rõ nguyên nhân.";
                 Toast.makeText(LoginActivity.this, message, Toast.LENGTH_LONG).show();
             }
         });

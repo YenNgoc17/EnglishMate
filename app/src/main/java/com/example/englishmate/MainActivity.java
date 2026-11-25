@@ -1,22 +1,177 @@
 package com.example.englishmate;
 
-import android.os.Bundle;
 import android.content.Intent;
-import androidx.appcompat.app.AppCompatActivity;
-import com.example.englishmate.ui.auth.RegisterActivity;
-import com.example.englishmate.ui.profile.ProfileFragment;
+import android.os.Bundle;
 
+import androidx.activity.OnBackPressedCallback;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+
+import com.example.englishmate.data.AuthManager;
+import com.example.englishmate.ui.auth.LoginActivity;
+import com.example.englishmate.ui.category.CategoryFragment;
+import com.example.englishmate.ui.common.AiHubFragment;
+import com.example.englishmate.ui.grammar.GrammarFragment;
+import com.example.englishmate.ui.home.HomeFragment;
+import com.example.englishmate.ui.profile.ProfileFragment;
+import com.example.englishmate.ui.progress.ProgressFragment;
+import com.example.englishmate.ui.quiz.QuizFragment;
+import com.example.englishmate.ui.vocab.FavoriteFragment;
+import com.example.englishmate.ui.vocab.VocabFragment;
+import com.example.englishmate.util.Constants;
+import com.example.englishmate.util.LearnPrefs;
+import com.example.englishmate.util.UiUtils;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
+
+/**
+ * Activity duy nhất chứa thanh điều hướng dưới (5 tab: Trang chủ, Học tập, AI Tutor, Tiến độ, Hồ sơ)
+ * và các Fragment chính. Mục con của tab Học tập được đẩy vào back stack: bấm Back sẽ về danh mục.
+ * File dùng chung do Yến Ngọc giữ.
+ */
 public class MainActivity extends AppCompatActivity {
+
+    private BottomNavigationView bottomNav;
+    private String pendingAiContext;   // câu hỏi gửi từ màn hình khác sang AI Tutor
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // Chưa đăng nhập thì quay về màn hình đăng nhập, không dựng giao diện chính
+        if (!AuthManager.getInstance().isLoggedIn()) {
+            goToLogin();
+            return;
+        }
+
         setContentView(R.layout.activity_main);
+        // BottomNavigationView tự xử lý inset phía dưới nên root chỉ cần trên/trái/phải (+ bàn phím)
+        UiUtils.applyInsets(findViewById(R.id.main_root), false);
+
+        bottomNav = findViewById(R.id.bottom_nav);
+        bottomNav.setOnItemSelectedListener(item -> {
+            showTab(item.getItemId());
+            return true;
+        });
+        // Bấm lại tab đang mở: thoát mục con, về màn gốc của tab
+        bottomNav.setOnItemReselectedListener(item ->
+                getSupportFragmentManager().popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE));
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                FragmentManager fm = getSupportFragmentManager();
+                if (fm.getBackStackEntryCount() > 0) {
+                    fm.popBackStack();                                   // thoát mục con
+                } else if (bottomNav.getSelectedItemId() != R.id.nav_home) {
+                    bottomNav.setSelectedItemId(R.id.nav_home);          // về Trang chủ trước
+                } else {
+                    finish();
+                }
+            }
+        });
 
         if (savedInstanceState == null) {
-            getSupportFragmentManager().beginTransaction()
-                    .replace(android.R.id.content, new ProfileFragment())
-                    .commit();
+            if (!handleIntent(getIntent())) bottomNav.setSelectedItemId(R.id.nav_home);
         }
     }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        if (bottomNav != null) handleIntent(intent);
+    }
+
+    /** Mở tab được yêu cầu từ màn hình khác (ví dụ nút "Hỏi AI" trong bài ngữ pháp). */
+    private boolean handleIntent(Intent intent) {
+        int tab = intent.getIntExtra(Constants.EXTRA_OPEN_TAB, 0);
+        if (tab == 0) return false;
+        pendingAiContext = intent.getStringExtra(Constants.EXTRA_AI_CONTEXT);
+        intent.removeExtra(Constants.EXTRA_OPEN_TAB);
+        intent.removeExtra(Constants.EXTRA_AI_CONTEXT);
+        navigateTo(tab);
+        return true;
+    }
+
+    // ------------------------------------------------------------------
+    //  Điều hướng (các Fragment con gọi các hàm public bên dưới)
+    // ------------------------------------------------------------------
+
+    /** Hiện Fragment gốc của một tab và bỏ các mục con còn trong back stack. */
+    private void showTab(int menuId) {
+        FragmentManager fm = getSupportFragmentManager();
+        fm.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+        fm.beginTransaction().replace(R.id.fragment_container, fragmentFor(menuId)).commit();
+    }
+
+    /** Chuyển sang một tab (đồng thời tô sáng icon tương ứng). */
+    public void navigateTo(int menuId) {
+        if (bottomNav.getSelectedItemId() == menuId) {
+            showTab(menuId);                       // đã ở tab này: dựng lại màn gốc
+        } else {
+            bottomNav.setSelectedItemId(menuId);   // listener sẽ gọi showTab
+        }
+    }
+
+    /** Mở một mục con của tab Học tập (đẩy vào back stack) và ghi nhớ cho nút "Làm tiếp". */
+    public void openSection(int section) {
+        LearnPrefs.setLastSection(this, section);
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.fragment_container, sectionFragment(section))
+                .addToBackStack(null)
+                .commit();
+    }
+
+    /** Dùng từ Trang chủ: chuyển sang tab Học tập rồi mở thẳng mục con. */
+    public void openLearnSection(int section) {
+        navigateTo(R.id.nav_learn);
+        openSection(section);
+    }
+
+    private void goToLogin() {
+        Intent i = new Intent(this, LoginActivity.class);
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(i);
+        finish();
+    }
+
+    // ------------------------------------------------------------------
+    //  Tạo Fragment cho từng tab / mục
+    // ------------------------------------------------------------------
+
+    @NonNull
+    private Fragment fragmentFor(int menuId) {
+        if (menuId == R.id.nav_learn) return createCategory();
+        if (menuId == R.id.nav_ai) {
+            Fragment f = createAiTutor(pendingAiContext);
+            pendingAiContext = null;
+            return f;
+        }
+        if (menuId == R.id.nav_progress) return new ProgressFragment();
+        if (menuId == R.id.nav_profile) return new ProfileFragment();
+        return new HomeFragment();
+    }
+
+    @NonNull
+    private Fragment sectionFragment(int section) {
+        if (section == Constants.SECTION_VOCAB) return new VocabFragment();
+        if (section == Constants.SECTION_GRAMMAR) return createGrammar();
+        if (section == Constants.SECTION_QUIZ) return createQuiz();
+        return new FavoriteFragment();
+    }
+
+    // ------------------------------------------------------------------
+    //  Tạo Fragment của các thành viên (đã ghép xong)
+    // ------------------------------------------------------------------
+
+    private Fragment createCategory() { return new CategoryFragment(); }   // Quỳnh Như
+
+    private Fragment createGrammar() { return new GrammarFragment(); }     // Quỳnh Như
+
+    private Fragment createQuiz() { return new QuizFragment(); }           // Quỳnh Như
+
+    /** Hiền: AI Tutor và Bài tập AI là 2 Activity riêng, tab chỉ là cửa vào. */
+    private Fragment createAiTutor(String context) { return AiHubFragment.newInstance(context); }
 }

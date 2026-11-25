@@ -18,6 +18,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 public class WordDetailActivity extends AppCompatActivity {
     private EnglishRepository repo;
     private TtsHelper tts;
+    private boolean autoSpoken = false;   // chỉ tự đọc một lần mỗi lần mở màn
     private Word current;
     private long wordId;
     private MaterialToolbar toolbar;
@@ -78,7 +79,15 @@ public class WordDetailActivity extends AppCompatActivity {
             if (w == null) return;
             current = w;
             bind(w);
+            if (!autoSpoken) {
+                autoSpoken = true;
+                boolean auto = getSharedPreferences("app_settings", MODE_PRIVATE)
+                        .getBoolean("auto_speech", true);
+                // Đợi 700 ms để bộ đọc khởi tạo xong rồi mới đọc
+                if (auto) tvWord.postDelayed(() -> { if (tts != null) tts.speak(w.getWord()); }, 700);
+            }
         });
+
     }
 
     private void bind(Word w) {

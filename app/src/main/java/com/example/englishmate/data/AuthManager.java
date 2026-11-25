@@ -4,6 +4,12 @@ import com.example.englishmate.data.entity.UserProfile;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.FirebaseNetworkException;
+import com.google.firebase.FirebaseTooManyRequestsException;
+import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException;
+import com.google.firebase.auth.FirebaseAuthInvalidUserException;
+import com.google.firebase.auth.FirebaseAuthUserCollisionException;
+import com.google.firebase.auth.FirebaseAuthWeakPasswordException;
 
 public class AuthManager {
     public interface AuthCallBack {
@@ -56,9 +62,7 @@ public class AuthManager {
         mAuth.createUserWithEmailAndPassword(email, password)
                 .addOnCompleteListener(task -> {
                     if (!task.isSuccessful() || task.getResult() == null) {
-                        notifyFailure(callback, task.getException() != null
-                                ? task.getException().getMessage()
-                                : "Đăng ký thất bại.");
+                        notifyFailure(callback, toVietnamese(task.getException(), MODE_SIGNUP));
                         return;
                     }
 
@@ -73,7 +77,10 @@ public class AuthManager {
                     mFirestore.collection("users").document(uid)
                             .set(newProfile)
                             .addOnSuccessListener(unused -> notifySuccess(callback))
-                            .addOnFailureListener(error -> notifyFailure(callback, "Tạo hồ sơ thất bại: " + error.getMessage()));
+                            .addOnFailureListener(error -> {
+                                user.delete();   // xóa tài khoản vừa tạo để người dùng đăng ký lại được
+                                notifyFailure(callback, "Tạo hồ sơ thất bại: " + error.getMessage());
+                            });
                 });
     }
 
@@ -81,14 +88,14 @@ public class AuthManager {
     public void signIn(String email, String password, AuthCallBack callback) {
         mAuth.signInWithEmailAndPassword(email, password)
                 .addOnSuccessListener(result -> notifySuccess(callback))
-                .addOnFailureListener(error -> notifyFailure(callback, error.getMessage()));
+                .addOnFailureListener(error -> notifyFailure(callback, toVietnamese(error, MODE_LOGIN)));
     }
 
     // Quên mật khẩu
     public void sendPasswordResetEmail(String email, AuthCallBack callback) {
         mAuth.sendPasswordResetEmail(email)
                 .addOnSuccessListener(unused -> notifySuccess(callback))
-                .addOnFailureListener(error -> notifyFailure(callback, error.getMessage()));
+                .addOnFailureListener(error -> notifyFailure(callback, toVietnamese(error, MODE_RESET)));
     }
 
     // Đăng xuất
@@ -144,6 +151,38 @@ public class AuthManager {
             callback.onFailure(message != null ? message : "Đã xảy ra lỗi.");
         }
     }
+
+    private static final int MODE_LOGIN = 0, MODE_SIGNUP = 1, MODE_RESET = 2;
+
+    /** Đổi lỗi của Firebase thành câu tiếng Việt dễ hiểu theo ngữ cảnh. */
+    private static String toVietnamese(Exception e, int mode) {
+        if (e instanceof FirebaseNetworkException) {
+            return "Lỗi kết nối mạng, vui lòng kiểm tra Internet!";
+        }
+        if (e instanceof FirebaseTooManyRequestsException) {
+            return "Bạn thử quá nhiều lần, vui lòng đợi một lúc rồi thử lại.";
+        }
+        if (mode == MODE_SIGNUP) {
+            if (e instanceof FirebaseAuthUserCollisionException) {
+                return "Email này đã được sử dụng bởi một tài khoản khác!";
+            }
+            if (e instanceof FirebaseAuthWeakPasswordException) {
+                return "Mật khẩu quá yếu, hãy dùng ít nhất 6 ký tự.";
+            }
+        } else if (mode == MODE_RESET) {
+            if (e instanceof FirebaseAuthInvalidUserException) {
+                return "Email này chưa được đăng ký trong hệ thống!";
+            }
+        } else { // MODE_LOGIN
+            if (e instanceof FirebaseAuthInvalidCredentialsException
+                    || e instanceof FirebaseAuthInvalidUserException) {
+                return "Sai tài khoản hoặc mật khẩu, vui lòng kiểm tra lại!";
+            }
+        }
+        String m = e != null ? e.getMessage() : null;
+        return m != null ? m : "Đã xảy ra lỗi.";
+    }
+
 
     private static void notifyProfileFailure(ProfileCallBack callback, String message) {
         if (callback != null) {

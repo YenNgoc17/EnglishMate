@@ -1,23 +1,30 @@
 package com.example.englishmate.ui.progress;
+
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
+
 import com.example.englishmate.R;
 import com.example.englishmate.data.entity.QuizResult;
 import com.example.englishmate.util.UiUtils;
+
 import java.util.Locale;
 
-public class HistoryAdapter extends ListAdapter<QuizResult, HistoryAdapter.VN> {
+/** Danh sách lịch sử làm bài kiểm tra (bấm vào một dòng để xem lại chi tiết). */
+public class HistoryAdapter extends ListAdapter<QuizResult, HistoryAdapter.VH> {
+
     public interface Listener {
         void onClick(QuizResult result);
     }
 
     private final Listener listener;
+
     public HistoryAdapter(Listener listener) {
         super(DIFF);
         this.listener = listener;
@@ -28,11 +35,13 @@ public class HistoryAdapter extends ListAdapter<QuizResult, HistoryAdapter.VN> {
         public boolean areItemsTheSame(@NonNull QuizResult a, @NonNull QuizResult b) {
             return a.getId() == b.getId();
         }
+
         @Override
         public boolean areContentsTheSame(@NonNull QuizResult a, @NonNull QuizResult b) {
             return a.getScore() == b.getScore() && a.getCompletedAt() == b.getCompletedAt();
         }
     };
+
     @NonNull
     @Override
     public VH onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {

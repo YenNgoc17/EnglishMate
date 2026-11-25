@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Bảng màu tạm. Khi có Figma của Yến Ngọc: chỉ cần đổi mã màu ở đây,
+  toàn app đổi theo (themes.xml tham chiếu các tên này).
+-->
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <color name="brand_primary">#FF1E6FD9</color>
+    <color name="brand_on_primary">#FFFFFFFF</color>
+    <color name="brand_primary_container">#FFD8E6FF</color>
+    <color name="brand_on_primary_container">#FF001B3F</color>
+    <color name="brand_secondary">#FF00897B</color>
+    <color name="brand_secondary_container">#FFC8EFE9</color>
+    <color name="brand_surface">#FFFAFBFF</color>
 </resources>
