@@ -119,4 +119,18 @@ public class EnglishRepository {
     }
     public LiveData<List<QuizResult>> getResults() { return quizDao.getAllResults(); }
     public LiveData<Double> getAverageScore() { return quizDao.averageScore(); }
+
+    // =============== ĐĂNG XUẤT ===============
+    /** Xóa dữ liệu học cục bộ (từ cá nhân, tiến độ, bookmark, lịch sử quiz)
+     *  rồi gọi onDone ở main thread. */
+    public void clearUserData(Runnable onDone) {
+        executor.execute(() -> {
+            wordDao.deleteCustomWords();
+            wordDao.resetProgress();
+            lessonDao.resetProgress();
+            quizDao.deleteAllResults();
+            post(onDone);
+        });
+    }
+
 }

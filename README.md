@@ -1,24 +1,48 @@
-phần của Ngân:
+# EnglishMate
 
-Java (app/src/main/java/com/example/englishmate/):
-data/entity/Word.java
-data/dao/WordDao.java
-util/TtsHelper.java
-ui/vocab/: WordAdapter, WordViewModel, VocabFragment, WordDetailActivity, AddEditWordActivity, FavoriteFragment, MyWordsActivity
+Ứng dụng học tiếng Anh trên Android (Java + XML, Room, Firebase, Spring Boot, Gemini).
 
-Resource (app/src![img.png](img.png)/main/res/):
+## Chức năng
+- Đăng ký, đăng nhập, quên mật khẩu, hồ sơ cá nhân (Firebase Authentication + Cloud Firestore)
+- Từ vựng: tìm kiếm, lọc theo chủ đề và loại từ, bookmark, đánh dấu đã thuộc, phát âm (TextToSpeech), CRUD từ cá nhân (Room)
+- Ngữ pháp: danh sách bài, chi tiết, đánh dấu hoàn thành
+- Quiz: chọn đáp án, chấm điểm, xem đáp án và giải thích, lịch sử làm bài
+- Tiến độ: thống kê, lịch sử, đồng bộ bản tóm tắt lên Firestore
+- AI Tutor: hội thoại giọng nói với Gemini Live; bài tập AI do backend tạo
 
-layout/: fragment_vocab.xml, item_word.xml, activity_word_detail.xml, activity_add_edit_word.xml, fragment_favorite.xml, activity_my_words.xml
-menu/menu_word_detail.xml
-drawable/: ic_volume, ic_star, ic_star_border, ic_check_circle, ic_add, ic_edit, ic_delete, ic_arrow_back (chỉ khi repo chưa có)
-Không đẩy, mà gửi riêng cho Yến Ngọc
+## Kiến trúc
+Android App -> Repository -> Room (dữ liệu cục bộ)
+Android App -> Firebase (tài khoản, hồ sơ, tóm tắt tiến độ)
+Android App -> Spring Boot backend -> Gemini API (key chỉ nằm ở backend)
 
-thêm vào file chung, nhắn Yến Ngọc tự thêm vào bản của cô ấy:
+## Chạy backend
+Cần JDK 25. Trong PowerShell:
 
-EnglishRepository: hàm isDuplicate(...)
-SeedData.words(): 16 từ mới thêm
-Constants: WORD_TOPICS, WORD_POS, EXTRA_WORD_ID, withAll
-AndroidManifest.xml: 3 Activity (WordDetailActivity, AddEditWordActivity, MyWordsActivity)
-Không đẩy (file tạm của bạn)
+    cd backend
+    $env:GEMINI_API_KEY = "<key Gemini của bạn>"
+    .\gradlew.bat bootRun
 
-AppDatabase, UiU![img_1.png](img_1.png)tils, build.gradle.kts (bạn đã hạ AGP), libs.versions.toml, local.properties, .idea, .gradle.
+Hoặc chạy `run_backend.bat` ở thư mục gốc. Không commit API key lên GitHub.
+Danh sách endpoint và cách kiểm thử: xem `backend/README_AI_LIVE.md`.
+
+## Chạy app
+1. Mở thư mục gốc bằng Android Studio.
+2. Đảm bảo có `app/google-services.json` của project Firebase.
+3. Chạy bản **debug** (bản release không cho phép HTTP thường).
+4. Địa chỉ backend sửa tại `app/src/main/java/com/example/englishmate/ai/ApiConfig.java`:
+    - Máy ảo: `http://10.0.2.2:8080` (mặc định)
+    - Máy thật cùng Wi-Fi: `http://<IPv4 của laptop>:8080` và mở cổng 8080 trên firewall
+
+## Hạn chế đã biết
+- Backend chưa xác thực người dùng (cần kiểm tra Firebase ID token khi triển khai thật).
+- Dữ liệu học trong Room là dữ liệu cục bộ của thiết bị và bị xóa khi đăng xuất; Firestore chỉ lưu bản tóm tắt tiến độ.
+- Bookmark hiện chỉ áp dụng cho từ vựng; bài tập AI chưa lưu vào lịch sử Tiến độ.
+
+## Thành viên
+| Thành viên | Phụ trách |
+|---|---|
+| Thùy Dương | Tài khoản, hồ sơ |
+| Kim Ngân | Từ vựng |
+| Quỳnh Như | Danh mục học, ngữ pháp, bài kiểm tra |
+| Hiền | AI Tutor, bài tập AI, backend |
+| Yến Ngọc | Trang chủ, tiến độ, tích hợp |

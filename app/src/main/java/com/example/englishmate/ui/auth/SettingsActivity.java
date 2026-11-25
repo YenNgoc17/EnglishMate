@@ -6,6 +6,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.example.englishmate.R;
 import com.example.englishmate.data.AuthManager;
+import com.example.englishmate.data.repository.EnglishRepository;
 import com.example.englishmate.util.UiUtils;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.switchmaterial.SwitchMaterial;
@@ -48,14 +49,16 @@ public class SettingsActivity extends AppCompatActivity {
                 .setMessage("Bạn có chắc chắn muốn đăng xuất khỏi tài khoản này không?")
                 .setNegativeButton("Hủy", null)
                 .setPositiveButton("Đăng xuất", (dialog, which) -> {
-                    // Gọi đăng xuất qua AuthManager
-                    authManager.signOut();
-                    // Chuyển về màn hình Đăng nhập
-                    Intent intent = new Intent(SettingsActivity.this, LoginActivity.class);
-                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                    startActivity(intent);
-                    finish();
+                    // Xóa dữ liệu học cục bộ, rồi đăng xuất và về màn hình Đăng nhập
+                    EnglishRepository.getInstance(this).clearUserData(() -> {
+                        authManager.signOut();
+                        Intent intent = new Intent(SettingsActivity.this, LoginActivity.class);
+                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                        startActivity(intent);
+                        finish();
+                    });
                 })
                 .show();
     }
+
 }

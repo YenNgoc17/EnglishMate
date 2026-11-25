@@ -28,4 +28,9 @@ public interface LessonDao {
 
     @Query("SELECT COUNT(*) FROM lessons WHERE isCompleted = 1")
     LiveData<Integer> countCompleted();
+
+    // Dùng khi đăng xuất
+    @Query("UPDATE lessons SET isCompleted = 0")
+    void resetProgress();
+
 }

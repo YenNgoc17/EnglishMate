@@ -50,4 +50,12 @@ public interface WordDao {
     void toggleLearned(long id);
 
     @Delete void delete(Word word);
+
+    // Dùng khi đăng xuất: xóa dữ liệu học của tài khoản cũ trên máy
+    @Query("UPDATE words SET isLearned = 0, isBookmarked = 0")
+    void resetProgress();
+
+    @Query("DELETE FROM words WHERE isCustom = 1")
+    void deleteCustomWords();
+
 }

@@ -58,7 +58,10 @@
 
         <!-- Ngữ pháp + Quiz (Quỳnh Như) -->
         <activity android:name=".ui.grammar.LessonDetailActivity" android:exported="false" />
-        <activity android:name=".ui.quiz.QuizActivity" android:exported="false" />
+        <activity
+            android:name=".ui.quiz.QuizActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
         <activity android:name=".ui.quiz.ResultActivity" android:exported="false" />
     </application>
 </manifest>

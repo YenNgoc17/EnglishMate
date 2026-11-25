@@ -30,4 +30,9 @@ public interface QuizDao {
 
     @Query("SELECT AVG(score) FROM quiz_results")
     LiveData<Double> averageScore();
+
+    // Dùng khi đăng xuất
+    @Query("DELETE FROM quiz_results")
+    void deleteAllResults();
+
 }
