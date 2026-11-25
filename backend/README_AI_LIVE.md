@@ -8,7 +8,7 @@
 
 ## Chạy backend (PowerShell)
 ```powershell
-cd D:\EnglishMate_final\backend -> cd backend
+cd backend
 $env:GEMINI_API_KEY = "KEY_MOI_TAO"
 .\gradlew.bat bootRun
 ```
