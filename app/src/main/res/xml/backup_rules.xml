@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <full-backup-content>
-    <!-- Keep device-local learning progress and the local avatar out of cloud backup. -->
-    <exclude domain="database" path="englishmate.db" />
-    <exclude domain="database" path="englishmate.db-shm" />
-    <exclude domain="database" path="englishmate.db-wal" />
+    <!-- Keep Room learning data eligible for backup; avatar is only a local cache. -->
     <exclude domain="file" path="avatar_user.jpg" />
 </full-backup-content>
