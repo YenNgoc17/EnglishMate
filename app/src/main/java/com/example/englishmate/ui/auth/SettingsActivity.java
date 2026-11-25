@@ -32,9 +32,8 @@ public class SettingsActivity extends AppCompatActivity {
                 prefs.edit().putBoolean("auto_speech", isChecked).apply());
 
         SwitchMaterial swDailyRemind = findViewById(R.id.swDailyRemind);
-        swDailyRemind.setChecked(prefs.getBoolean("daily_remind", true));
-        swDailyRemind.setOnCheckedChangeListener((btn, isChecked) ->
-                prefs.edit().putBoolean("daily_remind", isChecked).apply());
+        swDailyRemind.setChecked(false);
+        swDailyRemind.setEnabled(false);   // chưa có chức năng nhắc, tạm khóa
 
         // Mục Điều khoản & Chính sách
         findViewById(R.id.rowTerms).setOnClickListener(v ->

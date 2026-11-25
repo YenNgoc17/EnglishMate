@@ -32,6 +32,7 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import com.example.englishmate.util.Constants;
 
 public class AiTutorActivity extends AppCompatActivity implements GeminiLiveClient.Listener {
     private static final String SPEAKER_USER = "Bạn";
@@ -135,6 +136,13 @@ public class AiTutorActivity extends AppCompatActivity implements GeminiLiveClie
         findViewById(R.id.cardSug3).setOnClickListener(v ->
                 sendPrompt("Correct my last sentence",
                         "Please correct my last sentence and briefly explain the mistakes in Vietnamese."));
+        // Câu hỏi gửi từ bài ngữ pháp: điền sẵn vào ô chat, người dùng bấm Gửi sau khi kết nối
+        String aiContext = getIntent().getStringExtra(Constants.EXTRA_AI_CONTEXT);
+        if (aiContext != null && !aiContext.isEmpty()) {
+            inputRow.setVisibility(View.VISIBLE);
+            etMessage.setText(aiContext);
+            etMessage.setSelection(etMessage.length());
+        }
     }
 
     private void onMicClicked() {

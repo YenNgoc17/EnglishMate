@@ -216,7 +216,7 @@ public class ProfileFragment extends Fragment {
         if (imagePath != null && !imagePath.isEmpty()) {
             java.io.File file = new java.io.File(imagePath);
             if (file.exists()) {
-                android.graphics.Bitmap bitmap = android.graphics.BitmapFactory.decodeFile(file.getAbsolutePath());
+                android.graphics.Bitmap bitmap = decodeSampled(file.getAbsolutePath(), 512);
                 imgAvatar.setImageBitmap(bitmap);
                 imgAvatar.setVisibility(View.VISIBLE);
                 tvAvatarLetter.setVisibility(View.GONE);
@@ -226,4 +226,19 @@ public class ProfileFragment extends Fragment {
         imgAvatar.setVisibility(View.GONE);
         tvAvatarLetter.setVisibility(View.VISIBLE);
     }
+
+    /** Đọc ảnh đã thu nhỏ để đỡ tốn bộ nhớ. */
+    private android.graphics.Bitmap decodeSampled(String path, int reqSize) {
+        android.graphics.BitmapFactory.Options o = new android.graphics.BitmapFactory.Options();
+        o.inJustDecodeBounds = true;                       // chỉ đọc kích thước
+        android.graphics.BitmapFactory.decodeFile(path, o);
+        int sample = 1;
+        while ((o.outWidth / sample) > reqSize * 2 || (o.outHeight / sample) > reqSize * 2) {
+            sample *= 2;
+        }
+        o.inJustDecodeBounds = false;
+        o.inSampleSize = sample;
+        return android.graphics.BitmapFactory.decodeFile(path, o);
+    }
+
 }

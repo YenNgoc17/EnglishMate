@@ -101,15 +101,10 @@ public class RegisterActivity extends AppCompatActivity {
             @Override
             public void onFailure(String errorMessage) {
                 setLoading(false);
-                String error = errorMessage != null ? errorMessage : "Không rõ nguyên nhân.";
-                String message = error;
-                if (error.contains("already in use")) {
-                    message = "Email này đã được sử dụng bởi một tài khoản khác!";
-                } else if (error.toLowerCase().contains("network")) {
-                    message = "Lỗi kết nối mạng, vui lòng kiểm tra lại Internet!";
-                }
+                String message = errorMessage != null ? errorMessage : "Đăng ký thất bại, không rõ nguyên nhân.";
                 Toast.makeText(RegisterActivity.this, message, Toast.LENGTH_LONG).show();
             }
+
         });
     }
 

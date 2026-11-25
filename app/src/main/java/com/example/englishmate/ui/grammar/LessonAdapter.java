@@ -12,7 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.englishmate.R;
 import com.example.englishmate.data.entity.Lesson;
 
-public class LessonAdapter extends ListApdapter<Lesson, LessonAdapter.VH> {
+public class LessonAdapter extends ListAdapter<Lesson, LessonAdapter.VH> {
     public interface Listener {
         void onClick(Lesson lesson);
     }

@@ -3,23 +3,43 @@ package com.example.englishmate.data.repository;
 import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
+
 import androidx.lifecycle.LiveData;
+
 import com.example.englishmate.data.AppDatabase;
+import com.example.englishmate.data.dao.LessonDao;
+import com.example.englishmate.data.dao.QuizDao;
 import com.example.englishmate.data.dao.WordDao;
+import com.example.englishmate.data.entity.Lesson;
+import com.example.englishmate.data.entity.QuizQuestion;
+import com.example.englishmate.data.entity.QuizResult;
 import com.example.englishmate.data.entity.Word;
+
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 
+/**
+ * Repository: lớp trung gian giữa giao diện (UI) và nguồn dữ liệu (Room).
+ * UI chỉ gọi Repository, không biết dữ liệu đến từ đâu. Cũng là SINGLETON.
+ * Bản ghép: giữ phần từ vựng của Ngân (có isDuplicate) + thêm phần ngữ pháp, quiz.
+ */
 public class EnglishRepository {
+
     public interface Callback<T> { void onResult(T result); }
 
     private static volatile EnglishRepository INSTANCE;
     private final WordDao wordDao;
+    private final LessonDao lessonDao;
+    private final QuizDao quizDao;
     private final ExecutorService executor = AppDatabase.databaseWriteExecutor;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
 
     private EnglishRepository(Context context) {
-        wordDao = AppDatabase.getInstance(context).wordDao();
+        AppDatabase db = AppDatabase.getInstance(context);
+        wordDao = db.wordDao();
+        lessonDao = db.lessonDao();
+        quizDao = db.quizDao();
     }
 
     public static EnglishRepository getInstance(Context context) {
@@ -35,6 +55,7 @@ public class EnglishRepository {
 
     private void post(Runnable r) { if (r != null) mainHandler.post(r); }
 
+    // =============== WORD (CRUD) ===============
     public LiveData<List<Word>> searchWords(String keyword, String topic, String pos, boolean onlyBookmarked) {
         return wordDao.search(keyword, topic, pos, onlyBookmarked);
     }
@@ -60,10 +81,42 @@ public class EnglishRepository {
     public void toggleLearned(long id) { executor.execute(() -> wordDao.toggleLearned(id)); }
     public LiveData<Integer> countWords() { return wordDao.countAll(); }
     public LiveData<Integer> countLearnedWords() { return wordDao.countLearned(); }
+
+    /** Kiểm tra trùng từ (không phân biệt hoa thường), bỏ qua từ có id = excludeId. */
     public void isDuplicate(String w, long excludeId, Callback<Boolean> cb) {
         executor.execute(() -> {
             boolean dup = wordDao.countDuplicate(w, excludeId) > 0;
             mainHandler.post(() -> cb.onResult(dup));
         });
     }
+
+    // =============== LESSON ===============
+    public LiveData<List<Lesson>> getLessons() { return lessonDao.getAll(); }
+    public LiveData<Lesson> getLesson(long id) { return lessonDao.observeById(id); }
+    public void toggleLessonCompleted(long id) {
+        executor.execute(() -> lessonDao.toggleCompleted(id));
+    }
+    public LiveData<Integer> countLessons() { return lessonDao.countAll(); }
+    public LiveData<Integer> countCompletedLessons() { return lessonDao.countCompleted(); }
+
+    // =============== QUIZ ===============
+    public void getRandomQuestions(String topic, int count, Callback<List<QuizQuestion>> cb) {
+        executor.execute(() -> {
+            List<QuizQuestion> list = quizDao.getRandomQuestions(topic, count);
+            mainHandler.post(() -> cb.onResult(list));
+        });
+    }
+    public void getQuestionsByIds(long[] ids, Callback<List<QuizQuestion>> cb) {
+        executor.execute(() -> {
+            List<Long> idList = new ArrayList<>();
+            for (long id : ids) idList.add(id);
+            List<QuizQuestion> list = quizDao.getQuestionsByIds(idList);
+            mainHandler.post(() -> cb.onResult(list));
+        });
+    }
+    public void saveResult(QuizResult result, Runnable onDone) {
+        executor.execute(() -> { quizDao.insertResult(result); post(onDone); });
+    }
+    public LiveData<List<QuizResult>> getResults() { return quizDao.getAllResults(); }
+    public LiveData<Double> getAverageScore() { return quizDao.averageScore(); }
 }
