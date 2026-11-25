@@ -2,7 +2,7 @@ package com.example.englishmate.util;
 public final class Constants {
     private Constants() { }
     public static final String ALL = "ALL";
-    public static final String[] WORD_TOPICS = {"Học tập", "Công việc", "Du lịch", "Giao tiếp"};
+    public static final String[] WORD_TOPICS = {"Học tập", "Công việc", "Du lịch", "Giao tiếp", "Ẩm thực", "Đời sống", "Ngữ pháp"};
     public static final String[] QUIZ_TOPICS = {"Từ vựng", "Ngữ pháp"};
     public static final String EXTRA_WORD_ID = "extra_word_id";
     public static final String EXTRA_LESSON_ID = "extra_lesson_id";

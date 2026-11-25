@@ -30,6 +30,7 @@ public class QuizActivity extends AppCompatActivity {
     private long startMillis;
     private String topic;
     private int count;
+    private long lessonId = -1L;
     private TextView tvProgress, tvQuestion;
     private LinearProgressIndicator progressBar;
     private RadioGroup rg;
@@ -44,6 +45,7 @@ public class QuizActivity extends AppCompatActivity {
         topic = getIntent().getStringExtra(Constants.EXTRA_TOPIC);
         if (topic == null) topic = Constants.ALL;
         count = getIntent().getIntExtra(Constants.EXTRA_COUNT, 5);
+        lessonId = getIntent().getLongExtra(Constants.EXTRA_LESSON_ID, -1L);
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
         tvProgress = findViewById(R.id.tvProgress);
@@ -58,9 +60,12 @@ public class QuizActivity extends AppCompatActivity {
         btnNext = findViewById(R.id.btnNext);
         // Mỗi lần chọn đáp án -> ghi nhận ngay vào mảng answers
         rg.setOnCheckedChangeListener((group, checkedId) -> {
-            if (questions.isEmpty()) return;
+            if (questions.isEmpty() || checkedId == -1) return;
             for (int i = 0; i < 4; i++) {
-                if (rbs[i].getId() == checkedId) answers[index] = i;
+                if (rbs[i].getId() == checkedId) {
+                    answers[index] = i;
+                    break;
+                }
             }
         });
         btnPrev.setOnClickListener(v -> {
@@ -103,13 +108,27 @@ public class QuizActivity extends AppCompatActivity {
         tvProgress.setText("Câu " + (index + 1) + " / " + n);
         progressBar.setProgressCompat(index + 1, true);
         tvQuestion.setText(q.getQuestion());
-        for (int i = 0; i < 4; i++) {
-            rbs[i].setText(q.getOption(i));
-        }
+        // Reset trạng thái hiển thị trước khi bind câu mới để không giữ màu lựa chọn cũ.
+        rg.setOnCheckedChangeListener(null);
         rg.clearCheck();
+        for (int i = 0; i < 4; i++) {
+            rbs[i].setChecked(false);
+            rbs[i].setText(q.getOption(i));
+            rbs[i].setBackgroundResource(R.drawable.bg_option);
+            rbs[i].refreshDrawableState();
+        }
         if (answers[index] != -1) {
             rbs[answers[index]].setChecked(true);
         }
+        rg.setOnCheckedChangeListener((group, checkedId) -> {
+            if (questions.isEmpty() || checkedId == -1) return;
+            for (int i = 0; i < 4; i++) {
+                if (rbs[i].getId() == checkedId) {
+                    answers[index] = i;
+                    break;
+                }
+            }
+        });
         btnPrev.setVisibility(index == 0 ? android.view.View.INVISIBLE : android.view.View.VISIBLE);
         btnNext.setText(index == n - 1 ? "Nộp bài" : "Câu tiếp");
     }
@@ -143,13 +162,19 @@ public class QuizActivity extends AppCompatActivity {
                 duration, System.currentTimeMillis(), ids, answers);
         final String finalTopic = topic;
         repo.saveResult(result, () -> {
-            Intent i = new Intent(this, ResultActivity.class);
-            i.putExtra(Constants.EXTRA_QUESTION_IDS, ids);
-            i.putExtra(Constants.EXTRA_ANSWERS, answers);
-            i.putExtra(Constants.EXTRA_TOPIC, finalTopic);
-            i.putExtra(Constants.EXTRA_DURATION, duration);
-            startActivity(i);
-            finish();
+            // Chỉ mở màn hình kết quả sau khi đã ghi nhận trạng thái bài học.
+            Runnable openResult = () -> {
+                Intent i = new Intent(this, ResultActivity.class);
+                i.putExtra(Constants.EXTRA_QUESTION_IDS, ids);
+                i.putExtra(Constants.EXTRA_ANSWERS, answers);
+                i.putExtra(Constants.EXTRA_TOPIC, finalTopic);
+                i.putExtra(Constants.EXTRA_DURATION, duration);
+                startActivity(i);
+                finish();
+            };
+            // Quiz được mở từ chi tiết một bài ngữ pháp thì đồng bộ hoàn thành.
+            if (lessonId > 0) repo.setLessonCompleted(lessonId, true, openResult);
+            else openResult.run();
         });
     }
 }

@@ -9,6 +9,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import android.widget.TextView;
 import com.example.englishmate.R;
 import com.example.englishmate.data.repository.EnglishRepository;
 import com.example.englishmate.util.Constants;
@@ -32,9 +33,20 @@ public class GrammarFragment extends Fragment{
         RecyclerView rv = v.findViewById(R.id.rvLessons);
         rv.setLayoutManager(new LinearLayoutManager(requireContext()));
         rv.setAdapter(adapter);
-        EnglishRepository.getInstance(requireContext())
-                .getLessons()
-                .observe(getViewLifecycleOwner(), adapter::submitList);
+        EnglishRepository repository = EnglishRepository.getInstance(requireContext());
+        repository.getLessons().observe(getViewLifecycleOwner(), adapter::submitList);
+        TextView tvProgress = v.findViewById(R.id.tvGrammarProgress);
+        final int[] counts = {0, 0}; // [đã hoàn thành, tổng số]
+        Runnable renderProgress = () -> tvProgress.setText(
+                "Đã hoàn thành " + counts[0] + "/" + counts[1] + " bài ngữ pháp");
+        repository.countCompletedLessons().observe(getViewLifecycleOwner(), completed -> {
+            counts[0] = completed == null ? 0 : completed;
+            renderProgress.run();
+        });
+        repository.countLessons().observe(getViewLifecycleOwner(), total -> {
+            counts[1] = total == null ? 0 : total;
+            renderProgress.run();
+        });
     }
 
 }

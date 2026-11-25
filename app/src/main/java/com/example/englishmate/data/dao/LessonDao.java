@@ -14,6 +14,12 @@ public interface LessonDao {
     @Insert
     void insertAll(List<Lesson> lessons);
 
+    @Insert
+    long insert(Lesson lesson);
+
+    @Query("SELECT COUNT(*) FROM lessons WHERE title = :title")
+    int countByTitle(String title);
+
     @Query("SELECT * FROM lessons ORDER BY id ASC")
     LiveData<List<Lesson>> getAll();
 
@@ -22,6 +28,9 @@ public interface LessonDao {
 
     @Query("UPDATE lessons SET isCompleted = NOT isCompleted WHERE id = :id")
     void toggleCompleted(long id);
+
+    @Query("UPDATE lessons SET isCompleted = :completed WHERE id = :id")
+    void setCompleted(long id, boolean completed);
 
     @Query("SELECT COUNT(*) FROM lessons")
     LiveData<Integer> countAll();

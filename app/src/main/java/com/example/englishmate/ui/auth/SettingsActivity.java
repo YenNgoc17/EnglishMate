@@ -38,7 +38,7 @@ public class SettingsActivity extends AppCompatActivity {
 
         // Mục Điều khoản & Chính sách
         findViewById(R.id.rowTerms).setOnClickListener(v ->
-                Toast.makeText(this, "Điều khoản & Chính sách EnglishMate", Toast.LENGTH_SHORT).show());
+                startActivity(new Intent(this, TermsActivity.class)));
 
         // Nút Đăng xuất
         findViewById(R.id.btnLogout).setOnClickListener(v -> confirmLogout());

@@ -13,6 +13,8 @@ import java.util.List;
 public interface WordDao {
     @Insert long insert(Word word);
     @Insert void insertAll(List<Word> words);
+    @Query("SELECT COUNT(*) FROM words WHERE LOWER(word) = LOWER(:word)")
+    int countByWord(String word);
 
     @Query("SELECT * FROM words WHERE id = :id")
     LiveData<Word> observeById(long id);

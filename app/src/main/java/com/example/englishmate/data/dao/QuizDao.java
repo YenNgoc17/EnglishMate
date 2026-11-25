@@ -16,6 +16,12 @@ public interface QuizDao {
     @Insert
     void insertQuestions(List<QuizQuestion> questions);
 
+    @Insert
+    long insertQuestion(QuizQuestion question);
+
+    @Query("SELECT COUNT(*) FROM quiz_questions WHERE question = :question")
+    int countByQuestion(String question);
+
     @Query("SELECT * FROM quiz_questions WHERE (:topic = 'ALL' OR topic = :topic) ORDER BY RANDOM() LIMIT :limit")
     List<QuizQuestion> getRandomQuestions(String topic, int limit);
 

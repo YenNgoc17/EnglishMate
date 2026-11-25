@@ -96,6 +96,15 @@ public class EnglishRepository {
     public void toggleLessonCompleted(long id) {
         executor.execute(() -> lessonDao.toggleCompleted(id));
     }
+    public void setLessonCompleted(long id, boolean completed) {
+        setLessonCompleted(id, completed, null);
+    }
+    public void setLessonCompleted(long id, boolean completed, Runnable onDone) {
+        executor.execute(() -> {
+            lessonDao.setCompleted(id, completed);
+            post(onDone);
+        });
+    }
     public LiveData<Integer> countLessons() { return lessonDao.countAll(); }
     public LiveData<Integer> countCompletedLessons() { return lessonDao.countCompleted(); }
 

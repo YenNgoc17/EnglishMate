@@ -20,14 +20,12 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Room Database - mẫu SINGLETON (một kết nối DB duy nhất trong toàn app).
+ * Room Database - mẫu SINGLETON.
  *
- * File dùng chung do Yến Ngọc giữ: ai cần thêm bảng/cột thì báo trước để tăng VERSION.
- *
- * VERSION = 2: bản 1 trước đây chỉ có bảng words. Máy đã cài bản cũ sẽ được Room tự xóa
- * và tạo lại DB (fallbackToDestructiveMigration) rồi nạp lại dữ liệu mẫu, nên không bị crash.
- * Lưu ý: từ vựng cá nhân đã thêm trên máy đó sẽ mất. Khi nộp bài nên thay bằng Migration thật
- * nếu muốn giữ dữ liệu.
+ * Bản cập nhật học liệu không thay đổi cấu trúc bảng nên giữ VERSION = 2.
+ * Seed bổ sung theo từng mục khi mở DB, không xóa dữ liệu học tập đang có.
+ * Nếu thay đổi entity/cột trong các lần sau, cần tăng VERSION và khai báo Migration
+ * thay vì dựa vào destructive migration để tránh mất dữ liệu người dùng.
  */
 @Database(
         entities = {Word.class, Lesson.class, QuizQuestion.class, QuizResult.class},
@@ -62,25 +60,20 @@ public abstract class AppDatabase extends RoomDatabase {
     }
 
     private static final RoomDatabase.Callback seedCallback = new RoomDatabase.Callback() {
-        /** DB mới hoàn toàn (cài lần đầu). */
+        /**
+         * Bổ sung học liệu mẫu khi mở DB. Cách seed theo từng mục và kiểm tra trước khi
+         * insert giúp bản cập nhật thêm nội dung mà không xóa từ cá nhân/tiến độ cũ.
+         */
         @Override
-        public void onCreate(@NonNull SupportSQLiteDatabase db) {
-            super.onCreate(db);
-            seed();
-        }
-
-        /** DB cũ bị xóa và tạo lại do nâng version: onCreate không được gọi nên nạp ở đây. */
-        @Override
-        public void onDestructiveMigration(@NonNull SupportSQLiteDatabase db) {
-            super.onDestructiveMigration(db);
+        public void onOpen(@NonNull SupportSQLiteDatabase db) {
+            super.onOpen(db);
             seed();
         }
     };
 
-    /** Nạp dữ liệu mẫu trong một transaction, chạy ở luồng nền. */
+    /** Seed bổ sung, an toàn khi chạy nhiều lần và không ghi đè tiến độ hiện có. */
     private static void seed() {
         databaseWriteExecutor.execute(() -> {
-            // getInstance() giữ lock lúc build; chờ lock để chắc chắn INSTANCE đã được gán.
             AppDatabase database;
             synchronized (AppDatabase.class) {
                 database = INSTANCE;
@@ -88,9 +81,21 @@ public abstract class AppDatabase extends RoomDatabase {
             if (database == null) return;
 
             database.runInTransaction(() -> {
-                database.wordDao().insertAll(SeedData.words());
-                database.lessonDao().insertAll(SeedData.lessons());
-                database.quizDao().insertQuestions(SeedData.questions());
+                for (com.example.englishmate.data.entity.Word word : SeedData.words()) {
+                    if (database.wordDao().countByWord(word.getWord()) == 0) {
+                        database.wordDao().insert(word);
+                    }
+                }
+                for (com.example.englishmate.data.entity.Lesson lesson : SeedData.lessons()) {
+                    if (database.lessonDao().countByTitle(lesson.getTitle()) == 0) {
+                        database.lessonDao().insert(lesson);
+                    }
+                }
+                for (com.example.englishmate.data.entity.QuizQuestion question : SeedData.questions()) {
+                    if (database.quizDao().countByQuestion(question.getQuestion()) == 0) {
+                        database.quizDao().insertQuestion(question);
+                    }
+                }
             });
         });
     }

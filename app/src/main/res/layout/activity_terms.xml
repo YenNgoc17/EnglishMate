@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:background="#F6F7FF"
+    android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar" android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize" app:navigationIcon="@drawable/ic_arrow_back"
+            app:title="Điều khoản &amp; Chính sách"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:text="ĐIỀU KHOẢN SỬ DỤNG ENGLISHMATE"
+            android:textColor="#1E293B" android:textSize="20sp" android:textStyle="bold"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:text="Cập nhật: 25/11/2026"
+            android:textColor="#64748B" android:textSize="12sp"/>
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" app:cardCornerRadius="16dp"
+            app:cardElevation="0dp" app:strokeColor="#E2E8F0" app:strokeWidth="1dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="1. Phạm vi dịch vụ" android:textColor="#1E293B"
+                    android:textSize="16sp" android:textStyle="bold"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:textColor="#475569" android:textSize="14sp"
+                    android:lineSpacingExtra="4dp"
+                    android:text="EnglishMate là ứng dụng hỗ trợ tự học tiếng Anh thông qua từ vựng, ngữ pháp, bài kiểm tra, theo dõi tiến độ và các tiện ích học tập có hỗ trợ AI. Nội dung trong ứng dụng nhằm mục đích tham khảo và luyện tập, không thay thế giáo trình hoặc đánh giá chuyên môn."/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp" android:text="2. Trách nhiệm người dùng"
+                    android:textColor="#1E293B" android:textSize="16sp" android:textStyle="bold"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:textColor="#475569" android:textSize="14sp"
+                    android:lineSpacingExtra="4dp"
+                    android:text="Người dùng cần cung cấp thông tin phù hợp, tự bảo quản thông tin đăng nhập và không sử dụng ứng dụng cho mục đích vi phạm pháp luật. Người dùng chịu trách nhiệm với nội dung tự thêm vào, bao gồm từ vựng và ghi chú cá nhân."/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp" android:text="3. Quyền riêng tư và dữ liệu"
+                    android:textColor="#1E293B" android:textSize="16sp" android:textStyle="bold"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:textColor="#475569" android:textSize="14sp"
+                    android:lineSpacingExtra="4dp"
+                    android:text="Ứng dụng có thể lưu thông tin hồ sơ, từ vựng cá nhân, trạng thái bài học và lịch sử kiểm tra để cung cấp các chức năng học tập. Dữ liệu cục bộ được lưu trên thiết bị. Một số tính năng AI/dịch thuật có thể gửi nội dung người dùng nhập đến dịch vụ máy chủ tương ứng để xử lý. Không nhập mật khẩu, dữ liệu tài chính hoặc thông tin nhạy cảm vào nội dung trò chuyện."/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp" android:text="4. Dịch vụ bên thứ ba và AI"
+                    android:textColor="#1E293B" android:textSize="16sp" android:textStyle="bold"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:textColor="#475569" android:textSize="14sp"
+                    android:lineSpacingExtra="4dp"
+                    android:text="Kết quả do AI tạo ra có thể chưa chính xác hoặc chưa đầy đủ. Người học nên đối chiếu với tài liệu đáng tin cậy trước khi sử dụng cho mục đích quan trọng. Việc sử dụng tính năng bên thứ ba còn phụ thuộc vào tình trạng kết nối và điều khoản của nhà cung cấp."/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp" android:text="5. Lưu trữ và xóa dữ liệu"
+                    android:textColor="#1E293B" android:textSize="16sp" android:textStyle="bold"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:textColor="#475569" android:textSize="14sp"
+                    android:lineSpacingExtra="4dp"
+                    android:text="Người dùng có thể đăng xuất hoặc xóa dữ liệu học tập theo chức năng được cung cấp trong ứng dụng. Việc gỡ cài đặt ứng dụng có thể làm mất dữ liệu chỉ lưu trên thiết bị. Hãy cân nhắc sao lưu thông tin cần thiết trước khi xóa dữ liệu."/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp" android:text="6. Thay đổi điều khoản"
+                    android:textColor="#1E293B" android:textSize="16sp" android:textStyle="bold"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:textColor="#475569" android:textSize="14sp"
+                    android:lineSpacingExtra="4dp"
+                    android:text="Điều khoản có thể được cập nhật khi ứng dụng bổ sung tính năng hoặc thay đổi cách xử lý dữ liệu. Phiên bản mới sẽ được hiển thị tại màn hình này."/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp" android:text="7. Liên hệ"
+                    android:textColor="#1E293B" android:textSize="16sp" android:textStyle="bold"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:textColor="#475569" android:textSize="14sp"
+                    android:lineSpacingExtra="4dp"
+                    android:text="Nếu phát hiện lỗi hoặc có câu hỏi về nội dung ứng dụng, người dùng có thể liên hệ nhóm phát triển thông qua kênh hỗ trợ được cung cấp trong phiên bản phát hành."/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:layout_marginBottom="20dp"
+            android:text="EnglishMate • Học mỗi ngày, tiến bộ mỗi ngày."
+            android:textColor="#64748B" android:textSize="13sp" android:gravity="center"/>
+    </LinearLayout>
+</ScrollView>

@@ -41,6 +41,7 @@ public class LessonDetailActivity extends  AppCompatActivity{
             Intent i = new Intent(this, QuizActivity.class);
             i.putExtra(Constants.EXTRA_TOPIC, "Ngữ pháp");
             i.putExtra(Constants.EXTRA_COUNT, 5);
+            i.putExtra(Constants.EXTRA_LESSON_ID, lessonId);
             startActivity(i);
         });
         // Hỏi AI Tutor: mở tab AI Tutor và điền sẵn câu hỏi về bài đang xem
