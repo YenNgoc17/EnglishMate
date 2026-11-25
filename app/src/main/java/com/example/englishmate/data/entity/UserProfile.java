@@ -4,7 +4,7 @@ public class UserProfile {
     public String userId;
     public String fullName;
     public String email;
-    public String level;
+    public String level; // "A1 - Mới bắt đầu", "A2 - Cơ bản", "B1 - Trung cấp", "B2 - Nâng cao"
     public int dailyGoal;
     public String avatarUrl;
     public long createdAt;

@@ -40,23 +40,50 @@
                 android:gravity="center_vertical">
 
                 <com.google.android.material.card.MaterialCardView
-                    android:layout_width="64dp"
-                    android:layout_height="64dp"
-                    app:cardCornerRadius="32dp"
+                    android:id="@+id/cardAvatar"
+                    android:layout_width="68dp"
+                    android:layout_height="68dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    app:cardCornerRadius="34dp"
                     app:cardElevation="0dp"
                     app:strokeWidth="2dp"
                     app:strokeColor="#4361EE"
                     app:cardBackgroundColor="#E7ECFC">
-
-                    <TextView
-                        android:id="@+id/tvAvatarLetter"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:text="U"
-                        android:textColor="#4361EE"
-                        android:textSize="24sp"
-                        android:textStyle="bold" />
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent">
+                        <TextView
+                            android:id="@+id/tvAvatarLetter"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:text="U"
+                            android:textColor="#4361EE"
+                            android:textSize="24sp"
+                            android:textStyle="bold" />
+                        <ImageView
+                            android:id="@+id/imgAvatar"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:scaleType="centerCrop"
+                            android:visibility="gone"
+                            android:contentDescription="Ảnh đại diện" />
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="#22000000" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="bottom|center_horizontal"
+                            android:layout_marginBottom="2dp"
+                            android:text="Đổi"
+                            android:textSize="9sp"
+                            android:textColor="#FFFFFF"
+                            android:textStyle="bold" />
+                    </FrameLayout>
                 </com.google.android.material.card.MaterialCardView>
 
                 <LinearLayout
@@ -90,6 +117,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
                         android:background="@drawable/bg_badge"
+                        android:backgroundTint="@null"
                         android:paddingStart="10dp"
                         android:paddingEnd="10dp"
                         android:paddingTop="3dp"
