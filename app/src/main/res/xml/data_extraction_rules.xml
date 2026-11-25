@@ -1,19 +1,17 @@
-<?xml version="1.0" encoding="utf-8"?><!--
-   Sample data extraction rules file; uncomment and customize as necessary.
-   See https://developer.android.com/about/versions/12/backup-restore#xml-changes
-   for details.
--->
+<?xml version="1.0" encoding="utf-8"?>
 <data-extraction-rules>
     <cloud-backup>
-        <!-- TODO: Use <include> and <exclude> to control what is backed up.
-        <include .../>
-        <exclude .../>
-        -->
+        <!-- Keep device-local learning progress and avatar out of Android cloud backup. -->
+        <exclude domain="database" path="englishmate.db" />
+        <exclude domain="database" path="englishmate.db-shm" />
+        <exclude domain="database" path="englishmate.db-wal" />
+        <exclude domain="file" path="avatar_user.jpg" />
     </cloud-backup>
-    <!--
     <device-transfer>
-        <include .../>
-        <exclude .../>
+        <!-- Keep local learning data device-specific; cloud data is managed by Firestore. -->
+        <exclude domain="database" path="englishmate.db" />
+        <exclude domain="database" path="englishmate.db-shm" />
+        <exclude domain="database" path="englishmate.db-wal" />
+        <exclude domain="file" path="avatar_user.jpg" />
     </device-transfer>
-    -->
 </data-extraction-rules>
