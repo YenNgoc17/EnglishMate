@@ -1,13 +1,28 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/brand_surface" android:orientation="vertical" android:padding="20dp">
-    <TextView style="@style/EmTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Bài kiểm tra"/>
-    <TextView style="@style/EmSubtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Chọn chủ đề và số câu rồi bắt đầu làm bài"/>
-    <TextView style="@style/EmLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="CHỦ ĐỀ"/>
-    <FrameLayout android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="6dp" android:background="@drawable/bg_field">
-        <Spinner android:id="@+id/spQuizTopic" android:layout_width="match_parent" android:layout_height="match_parent"/>
-    </FrameLayout>
-    <TextView style="@style/EmLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="SỐ CÂU"/>
-    <FrameLayout android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="6dp" android:background="@drawable/bg_field">
-        <Spinner android:id="@+id/spQuizCount" android:layout_width="match_parent" android:layout_height="match_parent"/>
-    </FrameLayout>
-    <Button android:id="@+id/btnStartQuiz" android:layout_width="match_parent" android:layout_height="54dp" android:layout_marginTop="28dp" android:text="Bắt đầu làm bài" android:textStyle="bold"/>
-</LinearLayout>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/brand_surface">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <TextView style="@style/EmTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Bài kiểm tra"/>
+        <TextView style="@style/EmSubtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Đề thi mô phỏng theo kỹ năng, có tính giờ"/>
+
+        <TextView style="@style/EmLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="KỸ NĂNG"/>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="6dp" android:background="@drawable/bg_field">
+            <Spinner android:id="@+id/spSkill" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        </FrameLayout>
+
+        <TextView style="@style/EmLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="TRÌNH ĐỘ"/>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="6dp" android:background="@drawable/bg_field">
+            <Spinner android:id="@+id/spLevel" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        </FrameLayout>
+
+        <Button android:id="@+id/btnExamList" android:layout_width="match_parent" android:layout_height="54dp" android:layout_marginTop="24dp" android:text="Xem danh sách đề" android:textStyle="bold"/>
+
+        <TextView style="@style/EmLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="32dp" android:text="LUYỆN NHANH (KHÔNG GIỚI HẠN THỜI GIAN)"/>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="6dp" android:background="@drawable/bg_field">
+            <Spinner android:id="@+id/spQuizTopic" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        </FrameLayout>
+        <TextView style="@style/EmLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="SỐ CÂU"/>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="6dp" android:background="@drawable/bg_field">
+            <Spinner android:id="@+id/spQuizCount" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        </FrameLayout>
+        <Button android:id="@+id/btnStartQuiz" android:layout_width="match_parent" android:layout_height="54dp" android:layout_marginTop="16dp" android:text="Bắt đầu luyện nhanh"/>
+    </LinearLayout>
+</ScrollView>

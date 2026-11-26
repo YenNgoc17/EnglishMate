@@ -5,7 +5,13 @@ import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 
-/** Bảng quiz_questions: câu hỏi trắc nghiệm 4 đáp án. */
+/**
+ * Bảng quiz_questions.
+ * - Câu trắc nghiệm: qType = "MCQ" (4 đáp án).
+ * - Câu tự luận: qType = "ESSAY" (question = đề bài, explanation = bài mẫu, passage = tiêu chí chấm).
+ * - examId rỗng = câu hỏi luyện nhanh; examId khác rỗng = thuộc một đề thi có giới hạn thời gian.
+ * DB version 3 (xem AppDatabase.MIGRATION_2_3).
+ */
 @Entity(tableName = "quiz_questions")
 public class QuizQuestion {
     @PrimaryKey(autoGenerate = true)
@@ -19,6 +25,14 @@ public class QuizQuestion {
     @NonNull public String optionD = "";
     public int correctIndex;       // 0..3
     public String explanation;
+
+    // ---- Bổ sung cho đề thi (DB v3) ----
+    @NonNull public String skill = "";     // VOCAB, GRAMMAR, LISTENING, SPEAKING, READING, WRITING
+    @NonNull public String level = "";     // A2, B1, ...
+    @NonNull public String qType = "MCQ"; // MCQ | ESSAY
+    @NonNull public String examId = "";    // "" = luyện nhanh
+    public int examOrder;                  // thứ tự câu trong đề
+    public String passage;                 // đoạn đọc / script nghe / tiêu chí chấm bài viết
 
     public QuizQuestion() { }
 
@@ -34,6 +48,7 @@ public class QuizQuestion {
         this.optionD = d;
         this.correctIndex = correctIndex;
         this.explanation = explanation;
+        this.skill = "Ngữ pháp".equals(topic) ? "GRAMMAR" : "VOCAB";
     }
 
     public String getOption(int i) {
@@ -63,4 +78,16 @@ public class QuizQuestion {
     public String getExplanation() { return explanation; }
     public void setExplanation(String explanation) { this.explanation = explanation; }
 
+    @NonNull public String getSkill() { return skill; }
+    public void setSkill(@NonNull String skill) { this.skill = skill; }
+    @NonNull public String getLevel() { return level; }
+    public void setLevel(@NonNull String level) { this.level = level; }
+    @NonNull public String getQType() { return qType; }
+    public void setQType(@NonNull String qType) { this.qType = qType; }
+    @NonNull public String getExamId() { return examId; }
+    public void setExamId(@NonNull String examId) { this.examId = examId; }
+    public int getExamOrder() { return examOrder; }
+    public void setExamOrder(int examOrder) { this.examOrder = examOrder; }
+    public String getPassage() { return passage; }
+    public void setPassage(String passage) { this.passage = passage; }
 }

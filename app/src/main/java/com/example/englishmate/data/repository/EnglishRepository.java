@@ -123,6 +123,18 @@ public class EnglishRepository {
             mainHandler.post(() -> cb.onResult(list));
         });
     }
+    public void getQuestionsByExam(String examId, Callback<List<QuizQuestion>> cb) {
+        executor.execute(() -> {
+            List<QuizQuestion> list = quizDao.getQuestionsByExam(examId);
+            mainHandler.post(() -> cb.onResult(list));
+        });
+    }
+    public void getExamIds(String skill, String level, Callback<List<String>> cb) {
+        executor.execute(() -> {
+            List<String> list = quizDao.getExamIds(skill, level);
+            mainHandler.post(() -> cb.onResult(list));
+        });
+    }
     public void saveResult(QuizResult result, Runnable onDone) {
         executor.execute(() -> { quizDao.insertResult(result); post(onDone); });
     }

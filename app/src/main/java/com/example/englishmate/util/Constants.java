@@ -11,12 +11,34 @@ public final class Constants {
     public static final String EXTRA_QUESTION_IDS = "extra_question_ids";
     public static final String EXTRA_ANSWERS = "extra_answers";
     public static final String EXTRA_DURATION = "extra_duration";
+
+    // ---- Đề thi (bổ sung) ----
+    public static final String EXTRA_EXAM_ID = "extra_exam_id";
+    public static final String EXTRA_SKILL = "extra_skill";        // mã: LISTENING, SPEAKING, READING, WRITING
+    public static final String EXTRA_LEVEL = "extra_level";        // A2, B1
+    public static final String EXTRA_MINUTES = "extra_minutes";    // thời gian làm bài (phút)
+    public static final String EXTRA_ESSAYS = "extra_essays";      // String[] bài tự luận
+
+    /** Mã kỹ năng dùng trong DB và nhãn hiển thị tương ứng. */
+    public static final String[] SKILL_CODES = {"LISTENING", "SPEAKING", "READING", "WRITING"};
+    public static final String[] SKILL_LABELS = {"Nghe", "Nói", "Đọc", "Viết"};
+    /** Trình độ có đề thi. Muốn thêm B2 thì thêm vào đây và thêm đề vào ExamSeed. */
+    public static final String[] EXAM_LEVELS = {"A2", "B1"};
+
     /** Thêm mục "Tất cả" vào đầu mảng (dùng cho Spinner lọc). */
     public static String[] withAll(String[] items) {
         String[] out = new String[items.length + 1];
         out[0] = "Tất cả";
         System.arraycopy(items, 0, out, 1, items.length);
         return out;
+    }
+
+    /** Nhãn kỹ năng (Nghe/Nói/Đọc/Viết) từ mã trong DB. */
+    public static String skillLabel(String code) {
+        for (int i = 0; i < SKILL_CODES.length; i++) {
+            if (SKILL_CODES[i].equals(code)) return SKILL_LABELS[i];
+        }
+        return code == null ? "" : code;
     }
 
     // ---- Bổ sung cho bản 5 tab ----

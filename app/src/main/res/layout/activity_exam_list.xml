@@ -1,0 +1,6 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/brand_surface" android:orientation="vertical">
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" app:navigationIcon="@drawable/ic_arrow_back" app:title="Đề thi"/>
+    <TextView android:id="@+id/tvInfo" style="@style/EmSubtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:text=""/>
+    <TextView android:id="@+id/tvEmpty" style="@style/EmMuted" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:text="Chưa có đề cho trình độ này." android:visibility="gone"/>
+    <ListView android:id="@+id/lvExams" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:divider="@null" android:dividerHeight="10dp" android:paddingStart="16dp" android:paddingEnd="16dp" android:clipToPadding="false"/>
+</LinearLayout>

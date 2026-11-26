@@ -89,4 +89,10 @@ public class QuizResult {
     public void setQuestionIds(@NonNull String questionIds) { this.questionIds = questionIds; }
     @NonNull public String getAnswers() { return answers; }
     public void setAnswers(@NonNull String answers) { this.answers = answers; }
+    @NonNull public String getExamId() { return examId; }
+    public void setExamId(@NonNull String examId) { this.examId = examId; }
+    public String getEssayAnswers() { return essayAnswers; }
+    public void setEssayAnswers(String essayAnswers) { this.essayAnswers = essayAnswers; }
+    @NonNull public String examId = "";        // "" = luyện nhanh, khác rỗng = mã đề thi
+    public String essayAnswers;                // bài tự luận, ngăn cách bằng \u001E
 }

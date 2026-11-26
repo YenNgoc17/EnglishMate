@@ -6,6 +6,7 @@ import androidx.annotation.NonNull;
 import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
+import androidx.room.migration.Migration;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
 import com.example.englishmate.data.dao.LessonDao;
@@ -22,14 +23,14 @@ import java.util.concurrent.Executors;
 /**
  * Room Database - mẫu SINGLETON.
  *
- * Bản cập nhật học liệu không thay đổi cấu trúc bảng nên giữ VERSION = 2.
- * Seed bổ sung theo từng mục khi mở DB, không xóa dữ liệu học tập đang có.
- * Khi thay đổi entity/cột, bắt buộc tăng VERSION và khai báo Migration cụ thể
- * thay vì dùng destructive migration để tránh mất dữ liệu người dùng.
+ * VERSION 3: thêm cột cho đề thi (skill, level, qType, examId, examOrder, passage)
+ * và cột examId / essayAnswers cho quiz_results. Dùng Migration thủ công để
+ * KHÔNG mất lịch sử học của người dùng (không dùng destructive migration).
+ * Seed bổ sung theo từng mục, kiểm tra trùng trước khi insert.
  */
 @Database(
         entities = {Word.class, Lesson.class, QuizQuestion.class, QuizResult.class},
-        version = 2,
+        version = 3,
         exportSchema = false)
 public abstract class AppDatabase extends RoomDatabase {
 
@@ -42,6 +43,25 @@ public abstract class AppDatabase extends RoomDatabase {
     /** Luồng nền dùng chung cho mọi thao tác ghi DB (Room không cho chạy trên main thread). */
     public static final ExecutorService databaseWriteExecutor = Executors.newFixedThreadPool(2);
 
+    /** 2 -> 3: thêm cột cho đề thi, giữ nguyên dữ liệu cũ. */
+    static final Migration MIGRATION_2_3 = new Migration(2, 3) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase db) {
+            db.execSQL("ALTER TABLE quiz_questions ADD COLUMN skill TEXT NOT NULL DEFAULT ''");
+            db.execSQL("ALTER TABLE quiz_questions ADD COLUMN level TEXT NOT NULL DEFAULT ''");
+            db.execSQL("ALTER TABLE quiz_questions ADD COLUMN qType TEXT NOT NULL DEFAULT 'MCQ'");
+            db.execSQL("ALTER TABLE quiz_questions ADD COLUMN examId TEXT NOT NULL DEFAULT ''");
+            db.execSQL("ALTER TABLE quiz_questions ADD COLUMN examOrder INTEGER NOT NULL DEFAULT 0");
+            db.execSQL("ALTER TABLE quiz_questions ADD COLUMN passage TEXT");
+            // Gán skill cho các câu luyện nhanh đã có
+            db.execSQL("UPDATE quiz_questions SET skill = 'VOCAB' WHERE topic = 'Từ vựng'");
+            db.execSQL("UPDATE quiz_questions SET skill = 'GRAMMAR' WHERE topic = 'Ngữ pháp'");
+
+            db.execSQL("ALTER TABLE quiz_results ADD COLUMN examId TEXT NOT NULL DEFAULT ''");
+            db.execSQL("ALTER TABLE quiz_results ADD COLUMN essayAnswers TEXT");
+        }
+    };
+
     public static AppDatabase getInstance(Context context) {
         if (INSTANCE == null) {
             synchronized (AppDatabase.class) {
@@ -50,6 +70,7 @@ public abstract class AppDatabase extends RoomDatabase {
                                     context.getApplicationContext(),
                                     AppDatabase.class,
                                     "englishmate.db")
+                            .addMigrations(MIGRATION_2_3)
                             .addCallback(seedCallback)
                             .build();
                 }
@@ -59,10 +80,6 @@ public abstract class AppDatabase extends RoomDatabase {
     }
 
     private static final RoomDatabase.Callback seedCallback = new RoomDatabase.Callback() {
-        /**
-         * Bổ sung học liệu mẫu khi mở DB. Cách seed theo từng mục và kiểm tra trước khi
-         * insert giúp bản cập nhật thêm nội dung mà không xóa từ cá nhân/tiến độ cũ.
-         */
         @Override
         public void onOpen(@NonNull SupportSQLiteDatabase db) {
             super.onOpen(db);
@@ -80,17 +97,25 @@ public abstract class AppDatabase extends RoomDatabase {
             if (database == null) return;
 
             database.runInTransaction(() -> {
-                for (com.example.englishmate.data.entity.Word word : SeedData.words()) {
+                // Nội dung gốc + nội dung bổ sung
+                java.util.List<Word> words = new java.util.ArrayList<>(SeedDataExtra.words());
+                words.addAll(SeedDataExtra.words());
+                for (Word word : words) {
                     if (database.wordDao().countByWord(word.getWord()) == 0) {
                         database.wordDao().insert(word);
                     }
                 }
-                for (com.example.englishmate.data.entity.Lesson lesson : SeedData.lessons()) {
+                java.util.List<Lesson> lessons = new java.util.ArrayList<>(SeedDataExtra.lessons());
+                lessons.addAll(SeedDataExtra.lessons());
+                for (Lesson lesson : lessons) {
                     if (database.lessonDao().countByTitle(lesson.getTitle()) == 0) {
                         database.lessonDao().insert(lesson);
                     }
                 }
-                for (com.example.englishmate.data.entity.QuizQuestion question : SeedData.questions()) {
+                java.util.List<QuizQuestion> questions = new java.util.ArrayList<>(SeedDataExtra.questions());
+                questions.addAll(SeedDataExtra.questions());
+                questions.addAll(ExamSeed.questions());
+                for (QuizQuestion question : questions) {
                     if (database.quizDao().countByQuestion(question.getQuestion()) == 0) {
                         database.quizDao().insertQuestion(question);
                     }

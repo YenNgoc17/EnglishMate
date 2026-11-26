@@ -64,5 +64,6 @@
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity android:name=".ui.quiz.ResultActivity" android:exported="false" />
+        <activity android:name=".ui.quiz.ExamListActivity" android:exported="false" android:screenOrientation="portrait" />
     </application>
 </manifest>
