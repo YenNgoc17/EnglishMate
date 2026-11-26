@@ -48,6 +48,7 @@ public class GeminiLiveClient {
     private WebSocket webSocket;
     private AudioRecord audioRecord;
     private AudioTrack audioTrack;
+    private volatile boolean voiceEnabled = false;
 
     private static final int MIC_GAIN = 6;
 
@@ -205,7 +206,7 @@ public class GeminiLiveClient {
                     if (part.has("inlineData")) {
                         String encoded = part.getAsJsonObject("inlineData")
                                 .get("data").getAsString();
-                        playAudio(Base64.decode(encoded, Base64.DEFAULT));
+                        if (voiceEnabled) playAudio(Base64.decode(encoded, Base64.DEFAULT));
                     }
                 }
             }
@@ -361,6 +362,11 @@ public class GeminiLiveClient {
         }
         stopRecording();
         listener.onStatus("Đã tạm dừng microphone");
+    }
+
+    public void setVoiceEnabled(boolean enabled) {
+        voiceEnabled = enabled;
+        if (!enabled) flushPlayback();
     }
 
     private void playAudio(byte[] pcm) {
