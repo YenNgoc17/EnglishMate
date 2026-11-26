@@ -55,8 +55,16 @@ public class MainActivity extends AppCompatActivity {
             return true;
         });
         // Bấm lại tab đang mở: thoát mục con, về màn gốc của tab
-        bottomNav.setOnItemReselectedListener(item ->
-                getSupportFragmentManager().popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE));
+        bottomNav.setOnItemReselectedListener(item -> {
+            FragmentManager fm = getSupportFragmentManager();
+            while (fm.getBackStackEntryCount() > 0) {
+                fm.popBackStackImmediate();
+            }
+            // Bảo đảm màn hình gốc của tab vẫn được hiển thị khi bấm lại tab đang chọn.
+            if (fm.findFragmentById(R.id.fragment_container) == null) {
+                showTab(item.getItemId());
+            }
+        });
 
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
@@ -109,8 +117,15 @@ public class MainActivity extends AppCompatActivity {
     /** Hiện Fragment gốc của một tab và bỏ các mục con còn trong back stack. */
     private void showTab(int menuId) {
         FragmentManager fm = getSupportFragmentManager();
-        fm.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
-        fm.beginTransaction().replace(R.id.fragment_container, fragmentFor(menuId)).commitNow();
+        // Pop đồng bộ trước khi thay Fragment. Pop bất đồng bộ rồi commitNow() có thể
+        // khiến lần chạm đầu chỉ xử lý back stack cũ, tạo cảm giác phải bấm tab lần hai.
+        while (fm.getBackStackEntryCount() > 0) {
+            fm.popBackStackImmediate();
+        }
+        fm.beginTransaction()
+                .replace(R.id.fragment_container, fragmentFor(menuId))
+                .setReorderingAllowed(true)
+                .commitNow();
     }
 
     /** Chuyển sang một tab (đồng thời tô sáng icon tương ứng). */
@@ -125,9 +140,11 @@ public class MainActivity extends AppCompatActivity {
     /** Mở một mục con của tab Học tập (đẩy vào back stack) và ghi nhớ cho nút "Làm tiếp". */
     public void openSection(int section) {
         LearnPrefs.setLastSection(this, section);
-        getSupportFragmentManager().beginTransaction()
+        FragmentManager fm = getSupportFragmentManager();
+        fm.beginTransaction()
                 .replace(R.id.fragment_container, sectionFragment(section))
-                .addToBackStack(null)
+                .setReorderingAllowed(true)
+                .addToBackStack("learn_section_" + section)
                 .commit();
     }
 

@@ -44,7 +44,7 @@ public final class SeedDataExtra {
         l.add(new Word("expensive", "/ɪkˈspensɪv/", "adjective", "đắt tiền", "Living in the city is expensive.", "Đời sống", false));
         l.add(new Word("pollution", "/pəˈluːʃn/", "noun", "ô nhiễm", "Air pollution is a serious problem.", "Đời sống", false));
         l.add(new Word("recycle", "/ˌriːˈsaɪkl/", "verb", "tái chế", "Please recycle plastic bottles.", "Đời sống", false));
-        // Từ vựng mở rộng theo CEFR (lọc theo chủ đề A1-C1 trong màn hình Từ vựng).
+        // Từ vựng mở rộng theo nhiều mức độ. Mức CEFR không dùng làm chủ đề lọc từ vựng.
         String[][] levels = {
                 {"A1","school","/skuːl/","noun","trường học","My school is near my house.","A1"},
                 {"A1","pencil","/ˈpensl/","noun","bút chì","I write with a pencil.","A1"},
@@ -97,8 +97,27 @@ public final class SeedDataExtra {
                 {"C1","scrutinize","/ˈskruːtənaɪz/","verb","xem xét kỹ lưỡng","Experts scrutinized the evidence.","C1"},
                 {"C1","substantiate","/səbˈstænʃieɪt/","verb","chứng minh, củng cố","Further data must substantiate the claim.","C1"}
         };
-        for (String[] w : levels) l.add(new Word(w[1].trim(), w[2], w[3], w[4], w[5], w[6], false));
+        for (String[] w : levels) l.add(new Word(w[1].trim(), w[2], w[3], w[4], w[5], topicForWord(w[1]), false));
+
+        // Nạp thêm kho từ vựng mở rộng (hơn 500 từ gốc riêng biệt).
+        // AppDatabase kiểm tra trùng theo từ trước khi insert nên không tạo bản ghi lặp.
+        l.addAll(VocabularyExpansion.words());
         return l;
+    }
+
+
+    /** Phân loại từ mở rộng theo chủ đề thực tế; CEFR chỉ là mức độ học, không phải chủ đề. */
+    private static String topicForWord(String word) {
+        switch (word) {
+            case "appointment": case "recommend": return "Giao tiếp";
+            case "reservation": case "traffic": return "Du lịch";
+            case "neighbourhood": return "Đời sống";
+            case "available": case "achievement": case "efficient": case "contribute":
+            case "reliable": case "maintain": case "priority": case "flexible":
+            case "negotiate": case "retain": case "allocate": return "Công việc";
+            case "traditional": return "Ẩm thực";
+            default: return "Học tập";
+        }
     }
 
     public static List<Lesson> lessons() {
@@ -207,6 +226,38 @@ public final class SeedDataExtra {
                 "Cleft sentences: It is/was + thành phần nhấn mạnh + that/who... Inversion: Under no circumstances, Not until, Only when + trợ động từ + chủ ngữ + động từ.",
                 "It was the lack of evidence that delayed the decision. / Not until midnight did they reach an agreement.",
                 "Chỉ đảo mệnh đề chính sau cụm trạng từ; không đảo trong mệnh đề phụ bắt đầu bằng when/that."));
+
+        // Bộ bài học mở rộng theo CEFR: mỗi trình độ có thêm nhiều chủ điểm riêng.
+        String[][] moreGrammar = {
+                {"A1","Danh từ số ít và số nhiều","Danh từ","Quy tắc cơ bản: thêm -s; thêm -es sau -s, -sh, -ch, -x, -z. Một số danh từ bất quy tắc: child–children, man–men, foot–feet.","one box – two boxes; one child – three children","Không thêm -s với danh từ bất quy tắc theo quy tắc thường: childs → children."},
+                {"A1","Mạo từ a, an và the","Mạo từ","a đứng trước âm phụ âm; an đứng trước âm nguyên âm. the dùng khi người nghe đã biết đối tượng hoặc đối tượng xác định.","She is a teacher. He ate an apple. The sun is bright.","Chọn theo âm, không chỉ theo chữ cái: an hour nhưng a university."},
+                {"A1","Đại từ nhân xưng và tính từ sở hữu","Đại từ","I–my, you–your, he–his, she–her, it–its, we–our, they–their. Đại từ nhân xưng làm chủ ngữ/tân ngữ; tính từ sở hữu đứng trước danh từ.","They love their new house. I called him yesterday.","Không dùng my đứng một mình thay cho mine khi không có danh từ."},
+                {"A1","Giới từ chỉ thời gian in, on, at","Giới từ","at + giờ; on + ngày/thứ; in + tháng, năm, mùa và khoảng thời gian dài.","at 7 o’clock; on Monday; in July; in 2026","Không dùng at Monday; dùng on Monday."},
+                {"A1","Can và can’t diễn tả khả năng","Động từ khuyết thiếu","Can + động từ nguyên mẫu để nói khả năng hoặc xin phép. Phủ định: cannot/can’t. Câu hỏi: Can + chủ ngữ + V?","She can swim. Can you help me?","Sau can không thêm to hoặc chia -s: can sings → can sing."},
+                {"A2","Quá khứ đơn với động từ có quy tắc và bất quy tắc","Thì","S + V2/ed; phủ định did not + V; nghi vấn Did + S + V? Dùng cho hành động đã kết thúc trong quá khứ.","We visited Hue last summer. She went home early.","Sau did/didn’t dùng động từ nguyên mẫu, không dùng V2."},
+                {"A2","Tương lai gần với be going to","Thì","S + am/is/are + going to + V dùng cho dự định đã có hoặc dự đoán có căn cứ.","They are going to move next month. Look at the clouds! It is going to rain.","Không bỏ động từ be: She going to study → She is going to study."},
+                {"A2","Danh từ đếm được và không đếm được","Danh từ","Danh từ đếm được có dạng số ít/số nhiều; danh từ không đếm được thường không thêm -s. Dùng many/few với danh từ đếm được, much/little với không đếm được.","many books; much water; a little sugar","Không nói informations; dùng some information."},
+                {"A2","Too và enough","Trạng từ","too + tính từ/trạng từ mang nghĩa quá mức; tính từ + enough; enough + danh từ.","The bag is too heavy. She is old enough to drive. We have enough time.","Vị trí enough khác nhau: tall enough nhưng enough money."},
+                {"A2","Động từ theo sau bởi V-ing hoặc to-V","Động từ","Một số động từ theo sau bởi V-ing (enjoy, avoid, finish); một số theo sau bởi to-V (want, decide, hope). Học theo cụm động từ.","I enjoy reading. They decided to leave.","Không dùng enjoy to read trong cấu trúc thông dụng."},
+                {"B1","Quá khứ hoàn thành (Past Perfect)","Thì","S + had + V3 diễn tả hành động xảy ra trước một thời điểm/hành động khác trong quá khứ.","The train had left before we arrived.","Không dùng past perfect cho mọi hành động quá khứ; cần quan hệ trước–sau rõ ràng."},
+                {"B1","Tương lai tiếp diễn (Future Continuous)","Thì","S + will be + V-ing diễn tả hành động đang diễn ra tại một thời điểm xác định trong tương lai.","At this time tomorrow, I will be flying to Singapore.","Không nhầm will be doing với will do khi muốn nhấn mạnh tiến trình tại thời điểm tương lai."},
+                {"B1","Câu hỏi đuôi (Tag Questions)","Cấu trúc câu","Mệnh đề khẳng định thường đi với đuôi phủ định và ngược lại. Lặp trợ động từ/modal và đại từ chủ ngữ.","You are tired, aren’t you? She can drive, can’t she?","I am thường đi với aren’t I? trong câu hỏi đuôi thông dụng."},
+                {"B1","So và such","Cấu trúc câu","so + tính từ/trạng từ; such + (a/an) + tính từ + danh từ. Dùng để nhấn mạnh mức độ.","It was so cold. It was such a difficult test.","Không dùng so a difficult test; dùng such a difficult test."},
+                {"B1","Although, despite và in spite of","Liên từ","Although + mệnh đề; despite/in spite of + danh từ hoặc V-ing. Có thể dùng despite the fact that + mệnh đề.","Although it rained, we went out. Despite the rain, we went out.","Không viết although ... but trong cùng cấu trúc."},
+                {"B2","Mệnh đề danh từ với that, whether và từ để hỏi","Mệnh đề","Mệnh đề danh từ có thể làm chủ ngữ, tân ngữ hoặc bổ ngữ. Dùng trật tự câu khẳng định bên trong mệnh đề.","I believe that she is right. What he said surprised us.","Không đảo trợ động từ trong mệnh đề danh từ: I wonder where is he → where he is."},
+                {"B2","Mệnh đề nhượng bộ với even though và whereas","Liên từ","Even though + mệnh đề nhấn mạnh sự tương phản; whereas/while dùng đối chiếu hai sự việc hoặc quan điểm.","Even though the task was difficult, they finished it. City life is fast, whereas village life is quieter.","Whereas nối hai vế tương phản, không dùng như giới từ trước danh từ."},
+                {"B2","Cấu trúc wish và if only","Cấu trúc nâng cao","wish/if only + quá khứ đơn diễn tả điều trái với hiện tại; + past perfect diễn tả tiếc nuối quá khứ; + would diễn tả mong muốn thay đổi.","I wish I knew the answer. If only we had booked earlier.","Không dùng will ngay sau wish để nói điều trái hiện tại."},
+                {"B2","Câu chẻ (Cleft Sentences)","Cấu trúc nâng cao","It is/was + thành phần nhấn mạnh + that/who... dùng để nhấn mạnh người, vật, thời gian hoặc lý do.","It was Anna who found the solution. It was yesterday that I met him.","Giữ đúng thành phần được nhấn mạnh và hòa hợp thì trong câu."},
+                {"B2","Liên từ kép either...or, neither...nor, not only...but also","Liên từ","Các cặp liên từ nối hai thành phần tương đương. Với not only đặt đầu câu có thể cần đảo ngữ.","You can either call me or send an email. Neither Tom nor Jack was ready.","Hai thành phần nối với nhau cần song song về cấu trúc."},
+                {"C1","Đảo ngữ với Only và Not until","Cấu trúc nâng cao","Only + trạng từ/cụm trạng từ đặt đầu câu: đảo trợ động từ ở mệnh đề chính. Not until cũng yêu cầu đảo ở mệnh đề chính.","Only after the meeting did I understand. Not until midnight did they arrive.","Không đảo trong mệnh đề phụ theo sau only when/after."},
+                {"C1","Rút gọn mệnh đề quan hệ","Mệnh đề","Có thể lược đại từ quan hệ và dùng V-ing cho nghĩa chủ động, V3 cho nghĩa bị động; dùng to-V trong một số cấu trúc sau the first/only/superlative.","The woman talking to John is my manager. The documents signed yesterday are here.","Chỉ rút gọn khi chủ thể và quan hệ nghĩa phù hợp."},
+                {"C1","Cấu trúc đảo ngữ với So và Such","Cấu trúc nâng cao","So + tính từ + be/trợ động từ + chủ ngữ + that...; Such + be + danh từ/cụm danh từ + that... dùng nhấn mạnh.","So difficult was the exam that few passed. Such was her influence that everyone listened.","Đảo trợ động từ trước chủ ngữ trong cấu trúc nhấn mạnh."},
+                {"C1","Thức giả định trong mệnh đề điều kiện trang trọng","Cấu trúc nâng cao","Were/Had/Should có thể đảo lên đầu mệnh đề điều kiện để thay If trong văn phong trang trọng.","Were I in your position, I would reconsider. Had they known, they would have acted.","Không dùng đồng thời If và đảo ngữ: If had I known → Had I known."},
+                {"C1","Danh hóa (Nominalisation) trong văn học thuật","Cấu trúc học thuật","Chuyển động từ/tính từ thành danh từ để tạo văn phong cô đọng, thường gặp trong báo cáo và bài luận học thuật.","The company expanded rapidly → The company experienced rapid expansion.","Tránh danh hóa quá mức khiến câu nặng nề hoặc thiếu động từ chính."}
+        };
+        for (String[] g : moreGrammar) {
+            l.add(new Lesson(g[1], g[2], g[0], g[3], g[4], g[5]));
+        }
 
         return l;
     }

@@ -30,7 +30,7 @@ import java.util.concurrent.Executors;
  */
 @Database(
         entities = {Word.class, Lesson.class, QuizQuestion.class, QuizResult.class},
-        version = 4,
+        version = 5,
         exportSchema = false)
 public abstract class AppDatabase extends RoomDatabase {
 
@@ -47,6 +47,19 @@ public abstract class AppDatabase extends RoomDatabase {
     static final Migration MIGRATION_3_4 = new Migration(3, 4) {
         @Override public void migrate(@NonNull SupportSQLiteDatabase db) {
             // Seed được chạy trong callback onOpen sau khi nâng phiên bản.
+        }
+    };
+
+    /** 4 -> 5: chuyển các từ đã bị gán nhầm topic A1-C1 về chủ đề thực tế. */
+    static final Migration MIGRATION_4_5 = new Migration(4, 5) {
+        @Override public void migrate(@NonNull SupportSQLiteDatabase db) {
+            // Mặc định đưa các từ từng mang topic là CEFR về Học tập.
+            db.execSQL("UPDATE words SET topic = 'Học tập' WHERE topic IN ('A1','A2','B1','B2','C1')");
+            db.execSQL("UPDATE words SET topic = 'Giao tiếp' WHERE LOWER(word) IN ('appointment','recommend')");
+            db.execSQL("UPDATE words SET topic = 'Du lịch' WHERE LOWER(word) IN ('reservation','traffic')");
+            db.execSQL("UPDATE words SET topic = 'Đời sống' WHERE LOWER(word) = 'neighbourhood'");
+            db.execSQL("UPDATE words SET topic = 'Công việc' WHERE LOWER(word) IN ('available','achievement','efficient','contribute','reliable','maintain','priority','flexible','negotiate','retain','allocate')");
+            db.execSQL("UPDATE words SET topic = 'Ẩm thực' WHERE LOWER(word) = 'traditional'");
         }
     };
 
@@ -77,7 +90,7 @@ public abstract class AppDatabase extends RoomDatabase {
                                     context.getApplicationContext(),
                                     AppDatabase.class,
                                     "englishmate.db")
-                            .addMigrations(MIGRATION_2_3, MIGRATION_3_4)
+                            .addMigrations(MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
                             .addCallback(seedCallback)
                             .build();
                 }

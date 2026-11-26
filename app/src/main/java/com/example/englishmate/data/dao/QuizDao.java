@@ -22,6 +22,10 @@ public interface QuizDao {
     @Query("SELECT COUNT(*) FROM quiz_questions WHERE question = :question AND examId = :examId")
     int countByQuestionAndExam(String question, String examId);
 
+    // Kiểm tra câu hỏi đã tồn tại trước khi seed dữ liệu bổ sung
+    @Query("SELECT COUNT(*) FROM quiz_questions WHERE question = :question")
+    int countByQuestion(String question);
+
     // Chỉ lấy câu luyện nhanh (examId rỗng), không lẫn câu của đề thi
     @Query("SELECT * FROM quiz_questions WHERE examId = '' AND (:topic = 'ALL' OR topic = :topic) ORDER BY RANDOM() LIMIT :limit")
     List<QuizQuestion> getRandomQuestions(String topic, int limit);

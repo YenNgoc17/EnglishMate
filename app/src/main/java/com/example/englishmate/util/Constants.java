@@ -2,7 +2,7 @@ package com.example.englishmate.util;
 public final class Constants {
     private Constants() { }
     public static final String ALL = "ALL";
-    public static final String[] WORD_TOPICS = {"Học tập", "Công việc", "Du lịch", "Giao tiếp", "Ẩm thực", "Đời sống", "Ngữ pháp", "A1", "A2", "B1", "B2", "C1"};
+    public static final String[] WORD_TOPICS = {"Học tập", "Công việc", "Du lịch", "Giao tiếp", "Ẩm thực", "Đời sống", "Ngữ pháp"};
     public static final String[] QUIZ_TOPICS = {"Từ vựng", "Ngữ pháp"};
     public static final String EXTRA_WORD_ID = "extra_word_id";
     public static final String EXTRA_LESSON_ID = "extra_lesson_id";
@@ -43,7 +43,6 @@ public final class Constants {
 
     // ---- Bổ sung cho bản 5 tab ----
     public static final String[] WORD_POS = {"noun", "verb", "adjective", "adverb"};
-    public static final String[] LEVELS = {"A1", "A2", "B1", "B2", "C1"};
     public static final String EXTRA_OPEN_TAB = "extra_open_tab";
     public static final String EXTRA_AI_CONTEXT = "extra_ai_context";
     // Các mục con của tab Học tập
