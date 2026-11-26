@@ -55,6 +55,8 @@ public class AiTutorActivity extends AppCompatActivity implements GeminiLiveClie
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
     private boolean uk = true;
+    private boolean voiceOn = false;
+    private TextView tvVoice;
     private boolean connecting = false;
     private boolean connected = false;
     private boolean pendingMicStart = false;
@@ -107,6 +109,19 @@ public class AiTutorActivity extends AppCompatActivity implements GeminiLiveClie
                     }
                 });
 
+        tvVoice = findViewById(R.id.tvVoice);
+        updateVoiceChip();
+        tvVoice.setOnClickListener(v -> {
+            voiceOn = !voiceOn;
+            if (liveClient != null) liveClient.setVoiceEnabled(voiceOn);
+            if (!voiceOn) {
+                novaSpeaking = false;
+                waveform.setActive(microphoneActive);
+            }
+            updateVoiceChip();
+            toast(voiceOn ? "Đã bật giọng đọc của AI." : "Đã tắt giọng đọc. Bấm loa trên từng tin nhắn để nghe lại.");
+        });
+
         btnMic.setOnClickListener(v -> onMicClicked());
         findViewById(R.id.btnKeyboard).setOnClickListener(v -> inputRow.setVisibility(
                 inputRow.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE));
@@ -136,7 +151,6 @@ public class AiTutorActivity extends AppCompatActivity implements GeminiLiveClie
         findViewById(R.id.cardSug3).setOnClickListener(v ->
                 sendPrompt("Correct my last sentence",
                         "Please correct my last sentence and briefly explain the mistakes in Vietnamese."));
-        // Câu hỏi gửi từ bài ngữ pháp: điền sẵn vào ô chat, người dùng bấm Gửi sau khi kết nối
         String aiContext = getIntent().getStringExtra(Constants.EXTRA_AI_CONTEXT);
         if (aiContext != null && !aiContext.isEmpty()) {
             inputRow.setVisibility(View.VISIBLE);
@@ -169,6 +183,7 @@ public class AiTutorActivity extends AppCompatActivity implements GeminiLiveClie
                 runOnUiThread(() -> {
                     if (isFinishing() || isDestroyed()) return;
                     liveClient = new GeminiLiveClient(this);
+                    liveClient.setVoiceEnabled(voiceOn);
                     liveClient.connect(token.token, token.model, uk);
                 });
             } catch (Exception ex) {
@@ -246,12 +261,32 @@ public class AiTutorActivity extends AppCompatActivity implements GeminiLiveClie
         curNovaViRow = v.findViewById(R.id.viRow);
         v.findViewById(R.id.btnSpeak).setOnClickListener(x -> {
             tts.setUk(uk);
-            String t = english.getText().toString();
-            if (t.isEmpty() || "...".equals(t)) toast("Chưa có câu nào để nghe lại.");
+            String t = speakableEnglish(english.getText().toString());
+            if (t.isEmpty()) toast("Chưa có câu tiếng Anh nào để nghe lại.");
             else if (!tts.speak(t)) toast("Thiết bị chưa sẵn sàng giọng đọc tiếng Anh.");
         });
         chatList.addView(v);
         scrollToBottom();
+    }
+
+    private static String speakableEnglish(String raw) {
+        String cleaned = raw.replaceAll("[*_#`>~|\\[\\]()]", " ")
+                .replaceAll("[\\p{So}\\p{Cs}]", " ");
+        StringBuilder out = new StringBuilder();
+        for (String part : cleaned.split("(?<=[.!?:;])\\s+|\\n+")) {
+            String sentence = part.trim();
+            if (sentence.isEmpty() || "...".equals(sentence)) continue;
+            if (sentence.matches(".*[ăâđêôơưĂÂĐÊÔƠƯàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ].*")) {
+                continue;
+            }
+            out.append(sentence).append(' ');
+        }
+        return out.toString().trim();
+    }
+
+    private void updateVoiceChip() {
+        tvVoice.setText(voiceOn ? "Giọng AI: Bật" : "Giọng AI: Tắt");
+        tvVoice.setAlpha(voiceOn ? 1f : 0.6f);
     }
 
     private void hideEmpty() {
@@ -314,8 +349,8 @@ public class AiTutorActivity extends AppCompatActivity implements GeminiLiveClie
                 novaText = merge(novaText, text);
                 curNovaEnglish.setText(novaText.trim());
                 scrollToBottom();
-                novaSpeaking = true;
-                waveform.setActive(true);
+                novaSpeaking = voiceOn;
+                waveform.setActive(voiceOn || microphoneActive);
             }
         });
     }
