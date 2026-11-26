@@ -39,6 +39,7 @@ public class HomeFragment extends Fragment {
 
     private int wordTotal, wordLearned, lessonTotal, lessonDone;
     private int todayLearned = 0;
+    private int todayActivities = 0;
     private boolean learnedLoaded = false;   // đã nhận số "đã thuộc" thật từ Room chưa
     private int dailyGoal = DEFAULT_GOAL;
     private String userName = "";
@@ -98,6 +99,7 @@ public class HomeFragment extends Fragment {
         repo.countCompletedLessons().observe(getViewLifecycleOwner(), n -> {
             lessonDone = n == null ? 0 : n;
             updateSuggest();
+            updateGoal();
         });
 
         // Lối tắt: Từ vựng, Ngữ pháp, Bài kiểm tra nằm trong tab Học tập
@@ -110,6 +112,12 @@ public class HomeFragment extends Fragment {
         // Làm tiếp: mở lại mục học gần nhất (mặc định là Từ vựng)
         btnContinue.setOnClickListener(x -> main().openLearnSection(
                 LearnPrefs.getLastSection(requireContext(), Constants.SECTION_VOCAB)));
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (isAdded() && getView() != null) updateGoal();
     }
 
     private MainActivity main() {
@@ -188,17 +196,18 @@ public class HomeFragment extends Fragment {
     private void updateGoal() {
         if (getView() == null) return;
         if (!learnedLoaded) {   // chưa có số thật thì chưa tính, tránh đặt mốc sai
-            tvGoal.setText("Hôm nay: 0 / " + dailyGoal + " từ");
+            tvGoal.setText("Hôm nay: " + LearnPrefs.activitiesToday(requireContext()) + " / " + dailyGoal + " hoạt động");
             pbGoal.setMax(Math.max(dailyGoal, 1));
-            pbGoal.setProgress(0);
+            pbGoal.setProgress(Math.min(LearnPrefs.activitiesToday(requireContext()), dailyGoal));
             return;
         }
-        todayLearned = Math.max(0, LearnPrefs.learnedToday(requireContext(), wordLearned));
-        String text = "Hôm nay: " + todayLearned + " / " + dailyGoal + " từ";
-        if (todayLearned >= dailyGoal) text += ". Bạn đã đạt mục tiêu!";
+        todayActivities = LearnPrefs.activitiesToday(requireContext());
+        todayLearned = todayActivities;
+        String text = "Hôm nay: " + todayActivities + " / " + dailyGoal + " hoạt động";
+        if (todayActivities >= dailyGoal) text += ". Bạn đã đạt mục tiêu!";
         tvGoal.setText(text);
         pbGoal.setMax(Math.max(dailyGoal, 1));
-        pbGoal.setProgress(Math.min(todayLearned, dailyGoal));
+        pbGoal.setProgress(Math.min(todayActivities, dailyGoal));
         updateSuggest();
     }
 
@@ -208,7 +217,7 @@ public class HomeFragment extends Fragment {
         String s;
         if (learnedLoaded && wordLearned < wordTotal && todayLearned < dailyGoal) {
             s = "Gợi ý: còn " + (dailyGoal - todayLearned)
-                    + " từ nữa là đạt mục tiêu hôm nay, vào Từ vựng nhé.";
+                    + " hoạt động nữa là đạt mục tiêu hôm nay. Hãy tiếp tục học từ vựng, ngữ pháp hoặc luyện tập nhé.";
         } else if (lessonTotal > 0 && lessonDone < lessonTotal) {
             s = "Gợi ý: học tiếp ngữ pháp, còn " + (lessonTotal - lessonDone) + " bài chưa hoàn thành.";
         } else if (wordTotal > 0 && wordLearned < wordTotal) {

@@ -12,6 +12,7 @@ import androidx.fragment.app.Fragment;
 import com.example.englishmate.MainActivity;
 import com.example.englishmate.R;
 import com.example.englishmate.ui.vocab.MyWordsActivity;
+import com.example.englishmate.ui.skills.SkillPracticeFragment;
 import com.example.englishmate.util.Constants;
 
 
@@ -28,6 +29,10 @@ public class CategoryFragment extends Fragment {
     public void onViewCreated(@NonNull View v, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(v, savedInstanceState);
         MainActivity main = (MainActivity) requireActivity();
+        v.findViewById(R.id.cardSkillPractice).setOnClickListener(x ->
+                getParentFragmentManager().beginTransaction()
+                        .replace(R.id.fragment_container, new SkillPracticeFragment())
+                        .addToBackStack("skill_practice").commit());
         v.findViewById(R.id.cardVocab).setOnClickListener(x -> main.openSection(Constants.SECTION_VOCAB));
         v.findViewById(R.id.cardGrammar).setOnClickListener(x -> main.openSection(Constants.SECTION_GRAMMAR));
         v.findViewById(R.id.cardQuiz).setOnClickListener(x -> main.openSection(Constants.SECTION_QUIZ));

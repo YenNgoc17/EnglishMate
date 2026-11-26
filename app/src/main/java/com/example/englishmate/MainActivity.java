@@ -73,7 +73,14 @@ public class MainActivity extends AppCompatActivity {
         });
 
         if (savedInstanceState == null) {
-            if (!handleIntent(getIntent())) bottomNav.setSelectedItemId(R.id.nav_home);
+            if (!handleIntent(getIntent())) {
+                bottomNav.setSelectedItemId(R.id.nav_home);
+                // setSelectedItemId() may not invoke the listener when Home is already selected.
+                // Install the first fragment synchronously so the home screen is visible on launch.
+                if (getSupportFragmentManager().findFragmentById(R.id.fragment_container) == null) {
+                    showTab(R.id.nav_home);
+                }
+            }
         }
     }
 
@@ -103,7 +110,7 @@ public class MainActivity extends AppCompatActivity {
     private void showTab(int menuId) {
         FragmentManager fm = getSupportFragmentManager();
         fm.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
-        fm.beginTransaction().replace(R.id.fragment_container, fragmentFor(menuId)).commit();
+        fm.beginTransaction().replace(R.id.fragment_container, fragmentFor(menuId)).commitNow();
     }
 
     /** Chuyển sang một tab (đồng thời tô sáng icon tương ứng). */

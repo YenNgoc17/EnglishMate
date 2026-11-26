@@ -14,6 +14,7 @@ import com.example.englishmate.data.entity.Lesson;
 import com.example.englishmate.data.entity.QuizQuestion;
 import com.example.englishmate.data.entity.QuizResult;
 import com.example.englishmate.data.entity.Word;
+import com.example.englishmate.util.LearnPrefs;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,6 +30,7 @@ public class EnglishRepository {
     public interface Callback<T> { void onResult(T result); }
 
     private static volatile EnglishRepository INSTANCE;
+    private final Context appContext;
     private final WordDao wordDao;
     private final LessonDao lessonDao;
     private final QuizDao quizDao;
@@ -36,6 +38,7 @@ public class EnglishRepository {
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
 
     private EnglishRepository(Context context) {
+        appContext = context.getApplicationContext();
         AppDatabase db = AppDatabase.getInstance(context);
         wordDao = db.wordDao();
         lessonDao = db.lessonDao();
@@ -78,7 +81,13 @@ public class EnglishRepository {
         executor.execute(() -> { wordDao.delete(w); post(onDone); });
     }
     public void toggleBookmark(long id) { executor.execute(() -> wordDao.toggleBookmark(id)); }
-    public void toggleLearned(long id) { executor.execute(() -> wordDao.toggleLearned(id)); }
+    public void toggleLearned(long id) {
+        executor.execute(() -> {
+            Word current = wordDao.getByIdSync(id);
+            wordDao.toggleLearned(id);
+            if (current != null && !current.isLearned()) LearnPrefs.addDailyActivity(appContext);
+        });
+    }
     public LiveData<Integer> countWords() { return wordDao.countAll(); }
     public LiveData<Integer> countLearnedWords() { return wordDao.countLearned(); }
 
@@ -94,13 +103,20 @@ public class EnglishRepository {
     public LiveData<List<Lesson>> getLessons() { return lessonDao.getAll(); }
     public LiveData<Lesson> getLesson(long id) { return lessonDao.observeById(id); }
     public void toggleLessonCompleted(long id) {
-        executor.execute(() -> lessonDao.toggleCompleted(id));
+        executor.execute(() -> {
+            boolean wasCompleted = lessonDao.isCompleted(id);
+            lessonDao.toggleCompleted(id);
+            if (!wasCompleted) LearnPrefs.addDailyActivity(appContext);
+        });
     }
     public void setLessonCompleted(long id, boolean completed) {
         setLessonCompleted(id, completed, null);
     }
     public void setLessonCompleted(long id, boolean completed, Runnable onDone) {
         executor.execute(() -> {
+            // Phương thức này được gọi sau khi người học nộp bài quiz của bài học.
+            // saveResult() đã ghi nhận hoạt động quiz, vì vậy không cộng thêm lần nữa
+            // khi đánh dấu bài học hoàn thành.
             lessonDao.setCompleted(id, completed);
             post(onDone);
         });
@@ -129,14 +145,14 @@ public class EnglishRepository {
             mainHandler.post(() -> cb.onResult(list));
         });
     }
-    public void getExamIds(String skill, String level, Callback<List<String>> cb) {
+    public void getExamIdsForLevel(String level, Callback<List<String>> cb) {
         executor.execute(() -> {
-            List<String> list = quizDao.getExamIds(skill, level);
+            List<String> list = quizDao.getExamIdsForLevel(level);
             mainHandler.post(() -> cb.onResult(list));
         });
     }
     public void saveResult(QuizResult result, Runnable onDone) {
-        executor.execute(() -> { quizDao.insertResult(result); post(onDone); });
+        executor.execute(() -> { quizDao.insertResult(result); LearnPrefs.addDailyActivity(appContext); post(onDone); });
     }
     public LiveData<List<QuizResult>> getResults() { return quizDao.getAllResults(); }
     public LiveData<Double> getAverageScore() { return quizDao.averageScore(); }

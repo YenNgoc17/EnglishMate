@@ -44,6 +44,60 @@ public final class SeedDataExtra {
         l.add(new Word("expensive", "/ɪkˈspensɪv/", "adjective", "đắt tiền", "Living in the city is expensive.", "Đời sống", false));
         l.add(new Word("pollution", "/pəˈluːʃn/", "noun", "ô nhiễm", "Air pollution is a serious problem.", "Đời sống", false));
         l.add(new Word("recycle", "/ˌriːˈsaɪkl/", "verb", "tái chế", "Please recycle plastic bottles.", "Đời sống", false));
+        // Từ vựng mở rộng theo CEFR (lọc theo chủ đề A1-C1 trong màn hình Từ vựng).
+        String[][] levels = {
+                {"A1","school","/skuːl/","noun","trường học","My school is near my house.","A1"},
+                {"A1","pencil","/ˈpensl/","noun","bút chì","I write with a pencil.","A1"},
+                {"A1","market","/ˈmɑːrkɪt/","noun","chợ","We buy vegetables at the market.","A1"},
+                {"A1","doctor","/ˈdɑːktər/","noun","bác sĩ","The doctor helps sick people.","A1"},
+                {"A1","beautiful","/ˈbjuːtɪfl/","adjective","đẹp","It is a beautiful day.","A1"},
+                {"A1","thirsty","/ˈθɜːrsti/","adjective","khát nước","I am thirsty after the game.","A1"},
+                {"A1","usually","/ˈjuːʒuəli/","adverb","thường xuyên","She usually walks to work.","A1"},
+                {"A1","breakfast","/ˈbrekfəst/","noun","bữa sáng","We have breakfast at seven.","A1"},
+                {"A1","borrow","/ˈbɑːroʊ/","verb","mượn","May I borrow your book?","A1"},
+                {"A1","weekend","/ˌwiːkˈend/","noun","cuối tuần","I visit my grandparents at the weekend.","A1"},
+                {"A2","appointment","/əˈpɔɪntmənt/","noun","cuộc hẹn","I have a doctor's appointment tomorrow.","A2"},
+                {"A2","recommend","/ˌrekəˈmend/","verb","đề xuất, giới thiệu","Can you recommend a good café?","A2"},
+                {"A2","reservation","/ˌrezərˈveɪʃn/","noun","sự đặt chỗ","I made a reservation for two.","A2"},
+                {"A2","neighbourhood","/ˈneɪbərhʊd/","noun","khu dân cư","Our neighbourhood is quiet.","A2"},
+                {"A2","improve","/ɪmˈpruːv/","verb","cải thiện","Reading helps improve your vocabulary.","A2"},
+                {"A2","available","/əˈveɪləbl/","adjective","có sẵn, rảnh","Are you available this afternoon?","A2"},
+                {"A2","solution","/səˈluːʃn/","noun","giải pháp","We need a simple solution.","A2"},
+                {"A2","traffic","/ˈtræfɪk/","noun","giao thông","There is heavy traffic today.","A2"},
+                {"A2","prepare","/prɪˈper/","verb","chuẩn bị","Please prepare for the interview.","A2"},
+                {"A2","traditional","/trəˈdɪʃənl/","adjective","truyền thống","We tried traditional food.","A2"},
+                {"B1","achievement","/əˈtʃiːvmənt/","noun","thành tựu","Graduation was a major achievement.","B1"},
+                {"B1","efficient","/ɪˈfɪʃnt/","adjective","hiệu quả","The new system is more efficient.","B1"},
+                {"B1","contribute","/kənˈtrɪbjuːt/","verb","đóng góp","Everyone can contribute ideas.","B1"},
+                {"B1","consequence","/ˈkɑːnsɪkwens/","noun","hậu quả","Every action has a consequence.","B1"},
+                {"B1","reliable","/rɪˈlaɪəbl/","adjective","đáng tin cậy","Use information from reliable sources.","B1"},
+                {"B1","maintain","/meɪnˈteɪn/","verb","duy trì","It is important to maintain a balance.","B1"},
+                {"B1","priority","/praɪˈɔːrəti/","noun","sự ưu tiên","Safety is our top priority.","B1"},
+                {"B1","significant","/sɪɡˈnɪfɪkənt/","adjective","đáng kể","There was a significant improvement.","B1"},
+                {"B1","flexible","/ˈfleksəbl/","adjective","linh hoạt","Flexible hours help employees.","B1"},
+                {"B1","prevent","/prɪˈvent/","verb","ngăn chặn","Exercise can help prevent illness.","B1"},
+                {"B2","ambiguous","/æmˈbɪɡjuəs/","adjective","mơ hồ, đa nghĩa","The wording of the rule is ambiguous.","B2"},
+                {"B2","compelling","/kəmˈpelɪŋ/","adjective","đầy sức thuyết phục","She presented a compelling argument.","B2"},
+                {"B2","enhance","/ɪnˈhæns/","verb","nâng cao, tăng cường","Technology can enhance learning.","B2"},
+                {"B2","inevitable","/ɪnˈevɪtəbl/","adjective","không thể tránh khỏi","Some changes are inevitable.","B2"},
+                {"B2","negotiate","/nɪˈɡoʊʃieɪt/","verb","đàm phán","The teams will negotiate a deal.","B2"},
+                {"B2","obstacle","/ˈɑːbstəkl/","noun","trở ngại","Lack of funding is a major obstacle.","B2"},
+                {"B2","retain","/rɪˈteɪn/","verb","giữ lại, duy trì","The company hopes to retain its staff.","B2"},
+                {"B2","feasible","/ˈfiːzəbl/","adjective","khả thi","The proposal is financially feasible.","B2"},
+                {"B2","allocate","/ˈæləkeɪt/","verb","phân bổ","We must allocate resources carefully.","B2"},
+                {"B2","comprehensive","/ˌkɑːmprɪˈhensɪv/","adjective","toàn diện","The report offers a comprehensive review.","B2"},
+                {"C1","alleviate","/əˈliːvieɪt/","verb","làm dịu, giảm nhẹ","The policy may alleviate poverty.","C1"},
+                {"C1","corroborate","/kəˈrɑːbəreɪt/","verb","xác nhận bằng chứng","The findings corroborate the theory.","C1"},
+                {"C1","detrimental","/ˌdetrɪˈmentl/","adjective","có hại","Excessive stress is detrimental to health.","C1"},
+                {"C1","exacerbate","/ɪɡˈzæsərbeɪt/","verb","làm trầm trọng thêm","Poor planning may exacerbate the problem.","C1"},
+                {"C1","meticulous","/məˈtɪkjələs/","adjective","tỉ mỉ, cẩn trọng","The researcher kept meticulous records.","C1"},
+                {"C1","mitigate","/ˈmɪtɪɡeɪt/","verb","giảm thiểu","New measures could mitigate the risk.","C1"},
+                {"C1","pervasive","/pərˈveɪsɪv/","adjective","lan rộng, phổ biến","Digital media has a pervasive influence.","C1"},
+                {"C1","pragmatic","/præɡˈmætɪk/","adjective","thực tế","We need a pragmatic approach.","C1"},
+                {"C1","scrutinize","/ˈskruːtənaɪz/","verb","xem xét kỹ lưỡng","Experts scrutinized the evidence.","C1"},
+                {"C1","substantiate","/səbˈstænʃieɪt/","verb","chứng minh, củng cố","Further data must substantiate the claim.","C1"}
+        };
+        for (String[] w : levels) l.add(new Word(w[1].trim(), w[2], w[3], w[4], w[5], w[6], false));
         return l;
     }
 
@@ -113,6 +167,47 @@ public final class SeedDataExtra {
                 "• Sai: He asked me where do I live. → Đúng: He asked me where I lived.\n"
                         + "• Không dùng dấu hỏi trong câu gián tiếp."));
 
+        l.add(new Lesson("Hiện tại đơn và trạng từ tần suất", "Thì", "A1",
+                "CÔNG THỨC\nS + V(s/es). Phủ định: do/does not + V. Nghi vấn: Do/Does + S + V?\n\nCÁCH DÙNG\nDiễn tả thói quen, sự thật hiển nhiên và lịch trình. Trạng từ usually, often, sometimes thường đứng trước động từ thường.",
+                "She usually walks to school. / Water boils at 100°C.",
+                "Không thêm -s sau does: Does he likes...? → Does he like...?"));
+        l.add(new Lesson("There is / There are và lượng từ", "Cấu trúc câu", "A1",
+                "There is + danh từ số ít/không đếm được. There are + danh từ số nhiều.\nSome thường dùng trong câu khẳng định; any thường dùng trong phủ định và câu hỏi; much đi với danh từ không đếm được, many đi với danh từ đếm được.",
+                "There are some books on the desk. / Is there any milk?",
+                "Không dùng there is với danh từ số nhiều: There is two chairs → There are two chairs."));
+        l.add(new Lesson("So sánh hơn và so sánh nhất", "Tính từ", "A2",
+                "Tính từ ngắn: adj-er / the adj-est. Tính từ dài: more + adj / the most + adj. Bất quy tắc: good–better–best; bad–worse–worst.",
+                "This route is shorter than the old one. / It is the most useful lesson.",
+                "Không dùng đồng thời more và -er: more easier → easier."));
+        l.add(new Lesson("Hiện tại hoàn thành", "Thì", "A2",
+                "S + have/has + V3. Dùng cho trải nghiệm, hành động vừa hoàn tất hoặc bắt đầu trong quá khứ và còn liên quan hiện tại. Since + mốc; for + khoảng thời gian.",
+                "I have visited Da Nang twice. / She has worked here for three years.",
+                "Không dùng present perfect với mốc quá khứ đã kết thúc như yesterday."));
+        l.add(new Lesson("Câu bị động và động từ khuyết thiếu", "Cấu trúc câu", "B1",
+                "Tân ngữ + be + V3 (+ by...). Với modal verbs: modal + be + V3. Chọn thì của be theo thì câu chủ động.",
+                "The report was published last week. / The form must be completed today.",
+                "Sau modal dùng be + V3, không dùng is/are: must be submit → must be submitted."));
+        l.add(new Lesson("Mệnh đề quan hệ xác định và không xác định", "Cấu trúc câu", "B1",
+                "Who/that cho người; which/that cho vật; whose cho sở hữu; where cho nơi chốn. Mệnh đề không xác định có dấu phẩy và không dùng that.",
+                "The student who won the prize is my friend. / My laptop, which I bought last year, is still fast.",
+                "Không lặp đại từ chủ ngữ sau đại từ quan hệ: The woman who she called → The woman who called."));
+        l.add(new Lesson("Đảo ngữ với trạng từ phủ định", "Cấu trúc nâng cao", "B2",
+                "Khi Never, Rarely, Seldom, Hardly, No sooner đứng đầu câu, đảo trợ động từ lên trước chủ ngữ. No sooner...than; Hardly/Scarcely...when.",
+                "Never have I seen such a view. / No sooner had we left than it rained.",
+                "Không giữ trật tự câu khẳng định sau trạng từ phủ định đặt đầu câu."));
+        l.add(new Lesson("Câu điều kiện hỗn hợp", "Câu điều kiện", "B2",
+                "Kết hợp điều kiện quá khứ với kết quả hiện tại: If + had + V3, would + V. Có thể đảo Had lên đầu câu để trang trọng.",
+                "If I had accepted the offer, I would be living abroad now.",
+                "Phân biệt mốc thời gian của điều kiện và kết quả; không máy móc dùng cùng một thì cho cả hai vế."));
+        l.add(new Lesson("Cấu trúc giả định (Subjunctive)", "Cấu trúc nâng cao", "C1",
+                "Sau suggest, recommend, insist, demand trong mệnh đề that có thể dùng S + (should) + V nguyên mẫu. Trong văn phong trang trọng, should thường được lược bỏ.",
+                "The committee recommended that he (should) revise the proposal.",
+                "Không chia động từ theo ngôi trong cấu trúc giả định: recommends that he revises → recommends that he revise."));
+        l.add(new Lesson("Nhấn mạnh và đảo ngữ nâng cao", "Cấu trúc nâng cao", "C1",
+                "Cleft sentences: It is/was + thành phần nhấn mạnh + that/who... Inversion: Under no circumstances, Not until, Only when + trợ động từ + chủ ngữ + động từ.",
+                "It was the lack of evidence that delayed the decision. / Not until midnight did they reach an agreement.",
+                "Chỉ đảo mệnh đề chính sau cụm trạng từ; không đảo trong mệnh đề phụ bắt đầu bằng when/that."));
+
         return l;
     }
 
@@ -154,6 +249,92 @@ public final class SeedDataExtra {
                 "If I had money, I would buy a car.",
                 "If I have money, I would buy a car.",
                 "If I had money, I will buy a car.", 1, "Điều kiện loại 2 dùng If + V2/ed, would + V."));
+
+        // Bổ sung ngân hàng để các mức luyện nhanh 20/30/50 câu có đủ câu hỏi.
+        String[][] extra = {
+                {V,"'Accommodation' nghĩa là gì?","phương tiện","chỗ ở","hành lý","hướng dẫn viên","1","accommodation = chỗ ở."},
+                {V,"'Currency' nghĩa là gì?","tiền tệ","hành trình","thời tiết","hóa đơn","0","currency = tiền tệ."},
+                {V,"Từ nào gần nghĩa với 'frequently'?","rarely","never","often","slowly","2","frequently = often = thường xuyên."},
+                {V,"'Temporary' trái nghĩa gần nhất với từ nào?","short-term","permanent","usual","limited","1","temporary (tạm thời) trái nghĩa permanent (lâu dài)."},
+                {V,"'Deliver' trong ngữ cảnh mua hàng nghĩa là gì?","giao hàng","hủy đơn","giảm giá","đổi tiền","0","deliver = giao hàng."},
+                {V,"'Spicy' mô tả món ăn như thế nào?","ngọt","mặn","cay","đắng","2","spicy = cay."},
+                {V,"'Recipe' là gì?","thực đơn","công thức nấu ăn","nhà hàng","nguyên liệu","1","recipe = công thức nấu ăn."},
+                {V,"'Reduce' gần nghĩa nhất với từ nào?","decrease","increase","approve","create","0","reduce = decrease = giảm."},
+                {V,"'Launch a product' có nghĩa là gì?","sửa sản phẩm","ra mắt sản phẩm","đóng cửa hàng","mua sản phẩm","1","launch = ra mắt."},
+                {V,"'Pollution' thường liên quan đến vấn đề nào?","môi trường","giải trí","thể thao","âm nhạc","0","pollution = ô nhiễm môi trường."},
+                {V,"'Familiar' nghĩa là gì?","xa lạ","quen thuộc","nguy hiểm","ồn ào","1","familiar = quen thuộc."},
+                {V,"'Budget' nghĩa là gì?","ngân sách","nhân viên","hợp đồng","lịch trình","0","budget = ngân sách."},
+                {V,"'Tourist' là ai?","hướng dẫn viên","khách du lịch","phi công","đầu bếp","1","tourist = khách du lịch."},
+                {V,"'Expensive' trái nghĩa với từ nào?","modern","cheap","useful","crowded","1","expensive (đắt) trái nghĩa cheap (rẻ)."},
+                {V,"'Consider' nghĩa là gì?","cân nhắc","quên","từ chối","di chuyển","0","consider = cân nhắc."},
+                {V,"'Advantage' có nghĩa là gì?","bất lợi","lợi thế","thất bại","trì hoãn","1","advantage = lợi thế."},
+                {V,"She usually ___ to school by bus.","go","goes","going","gone","1","Chủ ngữ số ít, hiện tại đơn: goes."},
+                {G,"They ___ dinner when I arrived.","have","had","were having","are having","2","Hành động đang diễn ra trong quá khứ: were having."},
+                {G,"I have lived here ___ 2020.","for","since","during","from","1","Since đi với mốc thời gian."},
+                {G,"There isn't ___ milk in the fridge.","many","a few","much","several","2","Milk không đếm được, dùng much trong câu phủ định."},
+                {G,"This book is ___ than that one.","interesting","more interesting","most interesting","the interesting","1","Tính từ dài dùng more để so sánh hơn."},
+                {G,"You ___ wear a seat belt in a car.","must","might","would","couldn’t","0","Must diễn tả sự bắt buộc."},
+                {G,"The emails ___ every morning.","check","are checked","checked","checking","1","Bị động hiện tại đơn: am/is/are + V3."},
+                {G,"If it rains, we ___ at home.","stay","stayed","will stay","would stayed","2","Điều kiện loại 1: If + hiện tại đơn, will + V."},
+                {G,"I enjoy ___ English podcasts.","listen","to listen","listening to","listened","2","enjoy + V-ing; listen đi với to."},
+                {G,"He has worked here ___ five years.","since","for","from","during","1","For + khoảng thời gian."},
+                {G,"Neither Tom nor his friends ___ ready.","is","are","was","be","1","Động từ hòa hợp với chủ ngữ gần nhất: friends."},
+                {G,"She asked me ___ I was tired.","what","whether","which","whose","1","Câu hỏi Yes/No gián tiếp dùng whether/if."},
+                {G,"I wish I ___ speak French fluently.","can","could","will","am","1","Wish hiện tại: wish + quá khứ đơn/could."},
+                {G,"The man ___ car was stolen called the police.","who","which","whose","where","2","Whose chỉ sở hữu."},
+                {G,"We arrived ___ the airport at 6 a.m.","in","on","at","to","2","Arrive at + địa điểm cụ thể."},
+                {G,"You don't have to come, ___?","do you","don't you","have you","haven't you","0","Câu hỏi đuôi: don't have to -> do you."},
+                {G,"By the time we arrived, the film ___. ","starts","has started","had started","will start","2","Hành động xảy ra trước một mốc quá khứ: quá khứ hoàn thành."},
+                {G,"I look forward to ___ from you.","hear","hearing","heard","be heard","1","Look forward to + V-ing."},
+                {G,"The exam was ___ difficult that many students failed.","so","such","too","enough","0","So + adjective + that."},
+                {G,"You should avoid ___ too much coffee.","drink","to drink","drinking","drank","2","Avoid + V-ing."}
+        };
+        for (String[] q : extra) {
+            l.add(new QuizQuestion(q[0], q[1], q[2], q[3], q[4], q[5],
+                    Integer.parseInt(q[6]), q[7]));
+        }
+        // Tạo thêm câu luyện từ vựng từ toàn bộ danh sách học liệu A1-C1.
+        List<Word> vocabulary = words();
+        for (int i = 0; i < vocabulary.size(); i++) {
+            Word w = vocabulary.get(i);
+            String[] distractors = new String[3];
+            for (int j = 0; j < 3; j++) distractors[j] = vocabulary.get((i + 1 + j * 7) % vocabulary.size()).getMeaning();
+            l.add(new QuizQuestion(V, "Chọn nghĩa đúng của từ '" + w.getWord() + "' (" + w.getPartOfSpeech() + ").",
+                    w.getMeaning(), distractors[0], distractors[1], distractors[2], 0,
+                    w.getWord() + " = " + w.getMeaning() + ". Ví dụ: " + w.getExample()));
+        }
+        // Bổ sung câu ngữ pháp ở nhiều mức độ để riêng bộ lọc Ngữ pháp cũng đủ 50 câu.
+        String[][] grammarMore = {
+                {"She has worked here ___ 2020.","for","since","during","from","1","Since + mốc thời gian."},
+                {"There are ___ apples in the basket.","much","a little","many","any of","2","Many đi với danh từ đếm được số nhiều."},
+                {"If I see him, I ___ him the news.","tell","told","will tell","would told","2","Điều kiện loại 1: If + hiện tại đơn, will + V."},
+                {"The room ___ every morning.","cleans","is cleaned","cleaned","cleaning","1","Bị động hiện tại đơn: is/am/are + V3."},
+                {"I would rather ___ at home tonight.","stay","staying","to stay","stayed","0","Would rather + V nguyên mẫu."},
+                {"He is the student ___ won the scholarship.","which","whose","who","where","2","Who thay thế cho người."},
+                {"By the time we arrived, the train ___.","leaves","has left","had left","will leave","2","Quá khứ hoàn thành diễn tả hành động xảy ra trước một mốc quá khứ."},
+                {"I suggest that she ___ a short break.","takes","take","took","taking","1","Suggest that + chủ ngữ + động từ nguyên mẫu trong cấu trúc giả định."},
+                {"The harder you work, ___ results you get.","good","the better","better","the best","1","So sánh kép: The + comparative, the + comparative."},
+                {"He apologized for ___ the meeting.","miss","to miss","missing","missed","2","Apologize for + V-ing."},
+                {"Neither answer ___ correct.","are","were","is","be","2","Neither + danh từ số ít thường đi với động từ số ít."},
+                {"I wish I ___ more confident.","am","were","will be","have been","1","Wish trái với hiện tại dùng quá khứ đơn; were dùng cho mọi chủ ngữ trong văn phong trang trọng."},
+                {"Not until the end ___ the truth.","he knew","did he know","he did know","knew he","1","Not until đầu câu cần đảo ngữ ở mệnh đề chính."},
+                {"The proposal needs ___ carefully.","review","to reviewing","reviewing","reviewed","2","Need + V-ing mang nghĩa bị động."},
+                {"She speaks as if she ___ the answer.","knows","knew","will know","has known","1","As if giả định trái thực tế hiện tại dùng quá khứ đơn."},
+                {"The book, ___ was published last year, became popular.","that","which","who","what","1","Mệnh đề quan hệ không xác định dùng which."},
+                {"You had better ___ a doctor.","see","to see","seeing","saw","0","Had better + động từ nguyên mẫu."},
+                {"I am looking forward to ___ you.","meet","meeting","met","be meet","1","Look forward to + V-ing."},
+                {"The task was too difficult for us ___.","finish","finishing","to finish","finished","2","Too + adjective + to-infinitive."},
+                {"She asked me where I ___.","live","do live","lived","am living","2","Câu hỏi gián tiếp dùng trật tự câu khẳng định và lùi thì khi cần."},
+                {"Despite ___ ill, he went to work.","be","being","was","to be","1","Despite + danh từ hoặc V-ing."},
+                {"No sooner had she arrived ___ the meeting began.","when","then","than","while","2","No sooner...than."},
+                {"The manager insisted that the report ___ revised.","is","be","was","being","1","Cấu trúc giả định sau insist that dùng be + V3."},
+                {"Were I in your position, I ___ the offer.","accept","accepted","would accept","will accept","2","Đảo ngữ điều kiện loại 2: Were I... = If I were..."},
+                {"The data ___ collected from three sources.","was","were","is","has","1","Data thường được xem là danh từ số nhiều trong văn phong học thuật."},
+                {"Only after checking the figures ___ the error.","they noticed","did they notice","they did notice","noticed they","1","Only after đầu câu yêu cầu đảo ngữ ở mệnh đề chính."}
+        };
+        for (String[] q : grammarMore) {
+            l.add(new QuizQuestion(G, q[0], q[1], q[2], q[3], q[4], Integer.parseInt(q[5]), q[6]));
+        }
         return l;
     }
 }

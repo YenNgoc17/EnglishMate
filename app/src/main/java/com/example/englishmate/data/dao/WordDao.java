@@ -51,6 +51,9 @@ public interface WordDao {
     @Query("UPDATE words SET isLearned = NOT isLearned WHERE id = :id")
     void toggleLearned(long id);
 
+    @Query("SELECT * FROM words WHERE id = :id")
+    Word getByIdSync(long id);
+
     @Delete void delete(Word word);
 
     // Dùng khi đăng xuất: xóa dữ liệu học của tài khoản cũ trên máy

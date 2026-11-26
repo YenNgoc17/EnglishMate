@@ -33,7 +33,7 @@ public class VocabFragment extends Fragment {
     private TextInputEditText etSearch;
     private Spinner spTopic, spPos;
     private Chip chipFav;
-    private TextView tvEmpty;
+    private TextView tvEmpty, tvWordCount;
 
     @Nullable
     @Override
@@ -52,6 +52,7 @@ public class VocabFragment extends Fragment {
         spPos = v.findViewById(R.id.spPos);
         chipFav = v.findViewById(R.id.chipFav);
         tvEmpty = v.findViewById(R.id.tvEmpty);
+        tvWordCount = v.findViewById(R.id.tvWordCount);
         RecyclerView rv = v.findViewById(R.id.rvWords);
         FloatingActionButton fab = v.findViewById(R.id.fabAdd);
 
@@ -83,7 +84,9 @@ public class VocabFragment extends Fragment {
 
         vm.getWords().observe(getViewLifecycleOwner(), list -> {
             adapter.submitList(list);
-            tvEmpty.setVisibility(list == null || list.isEmpty() ? View.VISIBLE : View.GONE);
+            int count = list == null ? 0 : list.size();
+            tvWordCount.setText("Đang hiển thị " + count + " từ vựng");
+            tvEmpty.setVisibility(count == 0 ? View.VISIBLE : View.GONE);
         });
 
         etSearch.addTextChangedListener(new TextWatcher() {

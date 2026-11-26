@@ -26,6 +26,9 @@ public interface LessonDao {
     @Query("SELECT * FROM lessons WHERE id = :id")
     LiveData<Lesson> observeById(long id);
 
+    @Query("SELECT isCompleted FROM lessons WHERE id = :id")
+    boolean isCompleted(long id);
+
     @Query("UPDATE lessons SET isCompleted = NOT isCompleted WHERE id = :id")
     void toggleCompleted(long id);
 

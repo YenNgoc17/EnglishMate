@@ -1,0 +1,69 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/brand_surface" android:fillViewport="true" android:id="@+id/skillPracticeScroll" android:clipToPadding="false" android:paddingBottom="120dp" android:descendantFocusability="afterDescendants">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+        <TextView style="@style/EmTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Luyện tập 4 kỹ năng"/>
+        <TextView style="@style/EmSubtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Chọn kỹ năng và làm từng đề theo dạng TOEIC · IELTS."/>
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                <TextView style="@style/EmCardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Kỹ năng luyện tập"/>
+                <Spinner android:id="@+id/spSkill" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="6dp"/>
+                <TextView style="@style/EmMuted" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Chọn đề (20 đề mỗi kỹ năng)" android:layout_marginTop="10dp"/>
+                <Spinner android:id="@+id/spLesson" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="4dp"/>
+                <TextView android:id="@+id/tvLessonMeta" style="@style/EmMuted" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Đề 01 · A2"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@+id/cardListening" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                <TextView style="@style/EmCardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="🎧 Listening · Nghe"/>
+                <TextView android:id="@+id/tvListenScript" style="@style/EmBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Audio script sẽ hiển thị tại đây sau khi bạn hoàn thành lượt nghe."/>
+                <TextView android:id="@+id/tvListenStatus" style="@style/EmMuted" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Audio tiếng Anh · Có thể nghe lại"/>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
+                    <Button android:id="@+id/btnListenPlay" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Phát audio" app:icon="@drawable/ic_volume"/>
+                    <Button android:id="@+id/btnListenStop" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp" android:text="Dừng"/>
+                </LinearLayout>
+                <LinearLayout android:id="@+id/listenQuestionsContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="12dp"/>
+                <Button android:id="@+id/btnListenCheck" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Kiểm tra đáp án"/>
+                <TextView android:id="@+id/tvListenAnswer" style="@style/EmMuted" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@+id/cardSpeaking" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                <TextView style="@style/EmCardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="🎙 Speaking · Nói"/>
+                <TextView android:id="@+id/tvSpeakPrompt" style="@style/EmBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp"/>
+                <Button android:id="@+id/btnSpeakStart" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Bắt đầu trả lời" app:icon="@drawable/ic_ai_mic"/>
+                <TextView android:id="@+id/tvSpeechResult" style="@style/EmMuted" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Kết quả nhận dạng sẽ hiển thị ở đây."/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@+id/cardReading" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                <TextView style="@style/EmCardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="📖 Reading · Đọc"/>
+                <TextView android:id="@+id/tvReadingPassage" style="@style/EmBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:lineSpacingExtra="4dp"/>
+                <LinearLayout android:id="@+id/readingQuestionsContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="12dp"/>
+                <Button android:id="@+id/btnReadingCheck" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Nộp câu trả lời"/>
+                <TextView android:id="@+id/tvReadingAnswer" style="@style/EmMuted" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@+id/cardWriting" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                <TextView style="@style/EmCardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="✍ Writing · Viết"/>
+                <TextView android:id="@+id/tvWritingPrompt" style="@style/EmBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp"/>
+                <EditText android:id="@+id/etWriting" android:layout_width="match_parent" android:layout_height="240dp" android:minHeight="220dp" android:layout_marginTop="10dp" android:gravity="top|start" android:hint="Nhập bài viết của bạn tại đây..." android:inputType="textCapSentences|textMultiLine" android:imeOptions="flagNoExtractUi|actionDone" android:importantForAutofill="no" android:overScrollMode="always" android:minLines="7" android:padding="12dp" android:background="@drawable/bg_field"/>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
+                    <Button android:id="@+id/btnWritingSave" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Lưu nháp"/>
+                    <Button android:id="@+id/btnWritingCheck" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp" android:text="Chấm bài"/>
+                </LinearLayout>
+                <TextView android:id="@+id/tvWritingFeedback" style="@style/EmBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:layout_marginBottom="20dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                <TextView style="@style/EmCardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="🔁 Ôn tập nhanh · Flashcards"/>
+                <TextView android:id="@+id/tvFlashWord" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center" android:text="opportunity" android:textColor="@color/ai_primary" android:textSize="26sp" android:textStyle="bold"/>
+                <TextView android:id="@+id/tvFlashMeaning" style="@style/EmBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:padding="8dp" android:visibility="gone"/>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <Button android:id="@+id/btnFlashReveal" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Xem nghĩa"/>
+                    <Button android:id="@+id/btnFlashNext" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_weight="1" android:text="Từ tiếp theo"/>
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</ScrollView>

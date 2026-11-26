@@ -30,8 +30,8 @@ public class ProfileFragment extends Fragment {
     private AuthManager authManager;
     private UserProfile currentProfile;
 
-    private final String[] levels = {"A1 - Mới bắt đầu", "A2 - Cơ bản", "B1 - Trung cấp", "B2 - Nâng cao"};
-    private final String[] goals = {"5 từ / ngày", "10 từ / ngày", "15 từ / ngày", "20 từ / ngày"};
+    private final String[] levels = {"A1 - Mới bắt đầu", "A2 - Cơ bản", "B1 - Trung cấp", "B2 - Nâng cao", "C1 - Thành thạo"};
+    private final String[] goals = {"5 hoạt động / ngày", "10 hoạt động / ngày", "15 hoạt động / ngày", "20 hoạt động / ngày"};
     private final int[] goalValues = {5, 10, 15, 20};
     private ImageView imgAvatar;
     private androidx.activity.result.ActivityResultLauncher<String> pickImageLauncher;

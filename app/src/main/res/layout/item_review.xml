@@ -1,8 +1,8 @@
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp">
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="11dp" app:cardBackgroundColor="@color/ai_surface" app:cardCornerRadius="17dp" app:cardElevation="0dp" app:strokeColor="#E4E9F4" app:strokeWidth="1dp">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
-        <TextView android:id="@+id/tvReviewQuestion" style="@style/EmCardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textSize="16sp"/>
-        <TextView android:id="@+id/tvReviewYour" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="" android:textSize="14sp" android:textStyle="bold"/>
-        <TextView android:id="@+id/tvReviewCorrect" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="" android:textColor="@color/ai_correct" android:textSize="14sp" android:textStyle="bold"/>
-        <TextView android:id="@+id/tvReviewExplain" style="@style/EmMuted" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text=""/>
+        <TextView android:id="@+id/tvReviewQuestion" style="@style/EmCardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textSize="15sp"/>
+        <TextView android:id="@+id/tvReviewYour" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="" android:textSize="13sp" android:textStyle="bold"/>
+        <TextView android:id="@+id/tvReviewCorrect" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="" android:textColor="@color/ai_correct" android:textSize="13sp" android:textStyle="bold"/>
+        <TextView android:id="@+id/tvReviewExplain" style="@style/EmMuted" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="9dp" android:lineSpacingExtra="3dp" android:text=""/>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

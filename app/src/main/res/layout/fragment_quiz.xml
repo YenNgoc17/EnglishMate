@@ -1,21 +1,15 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/brand_surface">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
         <TextView style="@style/EmTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Bài kiểm tra"/>
-        <TextView style="@style/EmSubtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Đề thi mô phỏng theo kỹ năng, có tính giờ"/>
-
-        <TextView style="@style/EmLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="KỸ NĂNG"/>
-        <FrameLayout android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="6dp" android:background="@drawable/bg_field">
-            <Spinner android:id="@+id/spSkill" android:layout_width="match_parent" android:layout_height="match_parent"/>
-        </FrameLayout>
-
-        <TextView style="@style/EmLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="TRÌNH ĐỘ"/>
+        <TextView style="@style/EmSubtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Mỗi đề gồm đủ 4 kỹ năng Nghe – Nói – Đọc – Viết"/>
+        <TextView style="@style/EmLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="TRÌNH ĐỘ"/>
         <FrameLayout android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="6dp" android:background="@drawable/bg_field">
             <Spinner android:id="@+id/spLevel" android:layout_width="match_parent" android:layout_height="match_parent"/>
         </FrameLayout>
-
-        <Button android:id="@+id/btnExamList" android:layout_width="match_parent" android:layout_height="54dp" android:layout_marginTop="24dp" android:text="Xem danh sách đề" android:textStyle="bold"/>
-
+        <TextView style="@style/EmMuted" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Mỗi đề là một bài thi duy nhất, được chia thành 4 phần: Listening · Speaking · Reading · Writing."/>
+        <Button android:id="@+id/btnExamList" android:layout_width="match_parent" android:layout_height="54dp" android:layout_marginTop="24dp" android:text="Xem đề thi tổng hợp" android:textStyle="bold"/>
         <TextView style="@style/EmLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="32dp" android:text="LUYỆN NHANH (KHÔNG GIỚI HẠN THỜI GIAN)"/>
+        <TextView style="@style/EmMuted" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Chọn số lượng câu phù hợp: 10, 20, 30 hoặc 50 câu."/>
         <FrameLayout android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="6dp" android:background="@drawable/bg_field">
             <Spinner android:id="@+id/spQuizTopic" android:layout_width="match_parent" android:layout_height="match_parent"/>
         </FrameLayout>

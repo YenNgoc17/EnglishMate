@@ -35,7 +35,7 @@ import java.util.Locale;
 
 /**
  * Màn làm bài. Hai chế độ:
- *  - Luyện nhanh (examId rỗng): ngẫu nhiên 5/10 câu, không giới hạn thời gian.
+ *  - Luyện nhanh (examId rỗng): ngẫu nhiên 10/20/30/50 câu, không giới hạn thời gian.
  *  - Đề thi (examId có giá trị): đúng thứ tự, có đồng hồ đếm ngược, hết giờ tự nộp bài,
  *    cho phép bỏ qua câu, có phần tự luận và phần nghe (đọc script bằng TTS).
  */
@@ -51,6 +51,7 @@ public class QuizActivity extends AppCompatActivity {
     private int index = 0;
     private long startMillis;
     private boolean finished = false;
+    private boolean bindingQuestion = false;
 
     // Tham số
     private String topic;
@@ -117,7 +118,7 @@ public class QuizActivity extends AppCompatActivity {
 
         // Chọn đáp án -> ghi nhận ngay. Listener đặt một lần; khi bind câu mới, giá trị ghi lại trùng với giá trị cũ nên an toàn.
         rg.setOnCheckedChangeListener((group, checkedId) -> {
-            if (questions.isEmpty() || checkedId == -1) return;
+            if (bindingQuestion || questions.isEmpty() || checkedId == -1) return;
             for (int i = 0; i < 4; i++) {
                 if (rbs[i].getId() == checkedId) {
                     answers[index] = i;
@@ -228,7 +229,8 @@ public class QuizActivity extends AppCompatActivity {
     private void showQuestion() {
         QuizQuestion q = questions.get(index);
         int n = questions.size();
-        tvProgress.setText("Câu " + (index + 1) + " / " + n);
+        String skillName = Constants.skillLabel(q.getSkill());
+        tvProgress.setText(skillName + "  •  Câu " + (index + 1) + " / " + n);
         progressBar.setProgressCompat(index + 1, true);
         tvQuestion.setText(q.getQuestion());
 
@@ -239,14 +241,23 @@ public class QuizActivity extends AppCompatActivity {
             etEssay.setText(essays[index]);
             etEssay.setSelection(etEssay.getText().length());
         } else {
+            // Đang bind câu mới: tạm khóa listener để việc bỏ chọn câu trước
+            // không làm thay đổi mảng đáp án đã lưu.
+            bindingQuestion = true;
             rg.clearCheck();
             for (int i = 0; i < 4; i++) {
+                rbs[i].setChecked(false);
+                rbs[i].setSelected(false);
+                rbs[i].setPressed(false);
                 rbs[i].setText(q.getOption(i));
                 rbs[i].setBackgroundResource(R.drawable.bg_option);
-                rbs[i].setChecked(false);
                 rbs[i].refreshDrawableState();
+                rbs[i].jumpDrawablesToCurrentState();
             }
-            if (answers[index] != -1) rbs[answers[index]].setChecked(true);
+            if (answers[index] >= 0 && answers[index] < 4) {
+                rbs[answers[index]].setChecked(true);
+            }
+            bindingQuestion = false;
         }
 
         // Phần nghe: ẩn script, chỉ có nút phát. Phần đọc/viết: hiện đoạn văn hoặc tiêu chí.

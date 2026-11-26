@@ -13,6 +13,7 @@
             </FrameLayout>
         </LinearLayout>
         <com.google.android.material.chip.Chip android:id="@+id/chipFav" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:checkable="true" android:text="Yêu thích"/>
+        <TextView android:id="@+id/tvWordCount" style="@style/EmMuted" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Đang tải kho từ vựng..."/>
         <TextView android:id="@+id/tvEmpty" style="@style/EmSubtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:padding="24dp" android:text="Không có từ nào" android:textSize="16sp" android:visibility="gone"/>
         <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvWords" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:clipToPadding="false" android:paddingBottom="88dp"/>
     </LinearLayout>

@@ -20,67 +20,59 @@ import com.google.android.material.appbar.MaterialToolbar;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Danh sách đề thi theo kỹ năng + trình độ. Bấm vào đề để bắt đầu làm bài có giới hạn thời gian. */
+/** Danh sách đề tổng hợp đủ bốn kỹ năng theo trình độ. */
 public class ExamListActivity extends AppCompatActivity {
-    private String skill;
     private String level;
     private int minutes;
-    private String skillLabel;
     private final List<String> examIds = new ArrayList<>();
     private final List<String> examTitles = new ArrayList<>();
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
+    @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_exam_list);
         UiUtils.applyInsets(findViewById(R.id.root), true);
 
-        skill = getIntent().getStringExtra(Constants.EXTRA_SKILL);
         level = getIntent().getStringExtra(Constants.EXTRA_LEVEL);
-        if (skill == null) skill = Constants.SKILL_CODES[0];
         if (level == null) level = Constants.EXAM_LEVELS[0];
-        minutes = ExamCatalog.minutesFor(skill, level);
-        skillLabel = Constants.skillLabel(skill);
+        minutes = ExamCatalog.minutesForLevel(level);
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setNavigationOnClickListener(v -> finish());
-        toolbar.setTitle(skillLabel + " · " + level);
+        toolbar.setTitle("Đề tổng hợp · " + level);
         ((TextView) findViewById(R.id.tvInfo)).setText(
-                "Thời gian làm bài: " + minutes + " phút. Hết giờ bài sẽ tự động nộp.");
+                "Mỗi đề có 100 câu, gồm Listening, Speaking, Reading và Writing trong cùng một lượt làm bài. Thời gian: "
+                        + minutes + " phút.");
 
-        ListView lv = findViewById(R.id.lvExams);
-        TextView tvEmpty = findViewById(R.id.tvEmpty);
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
-                android.R.layout.simple_list_item_1, examTitles);
-        lv.setAdapter(adapter);
-        lv.setOnItemClickListener((AdapterView<?> parent, View view, int pos, long id) -> {
-            String examId = examIds.get(pos);
-            String num = examNumber(examId);
-            Intent i = new Intent(this, QuizActivity.class);
-            i.putExtra(Constants.EXTRA_EXAM_ID, examId);
-            i.putExtra(Constants.EXTRA_SKILL, skill);
-            i.putExtra(Constants.EXTRA_LEVEL, level);
-            i.putExtra(Constants.EXTRA_MINUTES, minutes);
-            i.putExtra(Constants.EXTRA_TOPIC, skillLabel + " " + level + " · Đề " + num);
-            startActivity(i);
+        ListView list = findViewById(R.id.lvExams);
+        TextView empty = findViewById(R.id.tvEmpty);
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, examTitles);
+        list.setAdapter(adapter);
+        list.setOnItemClickListener((AdapterView<?> parent, View view, int position, long id) -> {
+            String examId = examIds.get(position);
+            Intent intent = new Intent(this, QuizActivity.class);
+            intent.putExtra(Constants.EXTRA_EXAM_ID, examId);
+            intent.putExtra(Constants.EXTRA_LEVEL, level);
+            intent.putExtra(Constants.EXTRA_MINUTES, minutes);
+            intent.putExtra(Constants.EXTRA_TOPIC, "Đề tổng hợp " + examNumber(examId) + " · " + level);
+            startActivity(intent);
         });
 
-        EnglishRepository.getInstance(this).getExamIds(skill, level, ids -> {
+        EnglishRepository.getInstance(this).getExamIdsForLevel(level, ids -> {
             examIds.clear();
             examTitles.clear();
             if (ids != null) {
                 for (String id : ids) {
                     examIds.add(id);
-                    examTitles.add("Đề " + examNumber(id) + "  •  " + minutes + " phút");
+                    examTitles.add("Đề tổng hợp " + examNumber(id)
+                            + "\n100 câu · Nghe · Nói · Đọc · Viết     •     " + minutes + " phút");
                 }
             }
             adapter.notifyDataSetChanged();
-            tvEmpty.setVisibility(examIds.isEmpty() ? View.VISIBLE : View.GONE);
+            empty.setVisibility(examIds.isEmpty() ? View.VISIBLE : View.GONE);
         });
     }
 
-    /** "READING_B1_2" -> "2" */
-    private static String examNumber(String examId) {
-        return examId.substring(examId.lastIndexOf('_') + 1);
+    private static String examNumber(String id) {
+        return id.substring(id.lastIndexOf('_') + 1);
     }
 }

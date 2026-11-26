@@ -22,6 +22,8 @@ public final class LearnPrefs {
     private static final String KEY_DAILY_ID = "daily_word_id";
     private static final String KEY_GOAL_DAY = "goal_day";
     private static final String KEY_GOAL_BASE = "goal_baseline";
+    private static final String KEY_ACTIVITY_DAY = "activity_day";
+    private static final String KEY_ACTIVITY_COUNT = "activity_count";
 
     private static SharedPreferences sp(Context c) {
         return c.getApplicationContext().getSharedPreferences(FILE, Context.MODE_PRIVATE);
@@ -49,6 +51,23 @@ public final class LearnPrefs {
 
     public static void setDailyWordId(Context c, long id) {
         sp(c).edit().putString(KEY_DAILY_DAY, today()).putLong(KEY_DAILY_ID, id).apply();
+    }
+
+
+    /** Ghi nhận một hoạt động học hoàn thành trong ngày. */
+    public static void addDailyActivity(Context c) {
+        SharedPreferences p = sp(c);
+        String day = today();
+        int count = day.equals(p.getString(KEY_ACTIVITY_DAY, ""))
+                ? p.getInt(KEY_ACTIVITY_COUNT, 0) : 0;
+        p.edit().putString(KEY_ACTIVITY_DAY, day).putInt(KEY_ACTIVITY_COUNT, count + 1).apply();
+    }
+
+    /** Tổng hoạt động học đã hoàn thành hôm nay. */
+    public static int activitiesToday(Context c) {
+        SharedPreferences p = sp(c);
+        return today().equals(p.getString(KEY_ACTIVITY_DAY, ""))
+                ? p.getInt(KEY_ACTIVITY_COUNT, 0) : 0;
     }
 
     // ---- Mục tiêu mỗi ngày ----

@@ -30,7 +30,7 @@ import java.util.concurrent.Executors;
  */
 @Database(
         entities = {Word.class, Lesson.class, QuizQuestion.class, QuizResult.class},
-        version = 3,
+        version = 4,
         exportSchema = false)
 public abstract class AppDatabase extends RoomDatabase {
 
@@ -42,6 +42,13 @@ public abstract class AppDatabase extends RoomDatabase {
 
     /** Luồng nền dùng chung cho mọi thao tác ghi DB (Room không cho chạy trên main thread). */
     public static final ExecutorService databaseWriteExecutor = Executors.newFixedThreadPool(2);
+
+    /** 3 -> 4: không đổi cấu trúc; kích hoạt seed lại kho từ vựng mở rộng cho người đã cài app. */
+    static final Migration MIGRATION_3_4 = new Migration(3, 4) {
+        @Override public void migrate(@NonNull SupportSQLiteDatabase db) {
+            // Seed được chạy trong callback onOpen sau khi nâng phiên bản.
+        }
+    };
 
     /** 2 -> 3: thêm cột cho đề thi, giữ nguyên dữ liệu cũ. */
     static final Migration MIGRATION_2_3 = new Migration(2, 3) {
@@ -70,7 +77,7 @@ public abstract class AppDatabase extends RoomDatabase {
                                     context.getApplicationContext(),
                                     AppDatabase.class,
                                     "englishmate.db")
-                            .addMigrations(MIGRATION_2_3)
+                            .addMigrations(MIGRATION_2_3, MIGRATION_3_4)
                             .addCallback(seedCallback)
                             .build();
                 }
@@ -99,21 +106,18 @@ public abstract class AppDatabase extends RoomDatabase {
             database.runInTransaction(() -> {
                 // Nội dung gốc + nội dung bổ sung
                 java.util.List<Word> words = new java.util.ArrayList<>(SeedDataExtra.words());
-                words.addAll(SeedDataExtra.words());
                 for (Word word : words) {
                     if (database.wordDao().countByWord(word.getWord()) == 0) {
                         database.wordDao().insert(word);
                     }
                 }
                 java.util.List<Lesson> lessons = new java.util.ArrayList<>(SeedDataExtra.lessons());
-                lessons.addAll(SeedDataExtra.lessons());
                 for (Lesson lesson : lessons) {
                     if (database.lessonDao().countByTitle(lesson.getTitle()) == 0) {
                         database.lessonDao().insert(lesson);
                     }
                 }
                 java.util.List<QuizQuestion> questions = new java.util.ArrayList<>(SeedDataExtra.questions());
-                questions.addAll(SeedDataExtra.questions());
                 questions.addAll(ExamSeed.questions());
                 for (QuizQuestion question : questions) {
                     if (database.quizDao().countByQuestion(question.getQuestion()) == 0) {

@@ -2,6 +2,18 @@
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
         <TextView style="@style/EmTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Học tập"/>
         <TextView style="@style/EmSubtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Chọn nội dung bạn muốn luyện hôm nay"/>
+        <com.google.android.material.card.MaterialCardView android:id="@+id/cardSkillPractice" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:clickable="true" android:focusable="true">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:padding="16dp">
+                <FrameLayout android:layout_width="52dp" android:layout_height="52dp" android:background="@drawable/bg_tile_soft">
+                    <ImageView android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" android:importantForAccessibility="no" android:src="@drawable/ic_ai_mic" android:tint="@color/ai_primary"/>
+                </FrameLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="14dp" android:layout_weight="1" android:orientation="vertical">
+                    <TextView style="@style/EmCardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Luyện tập 4 kỹ năng"/>
+                    <TextView style="@style/EmMuted" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Listening · Speaking · Reading · Writing"/>
+                </LinearLayout>
+                <ImageView android:layout_width="24dp" android:layout_height="24dp" android:importantForAccessibility="no" android:src="@drawable/ic_chevron_right"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
         <com.google.android.material.card.MaterialCardView android:id="@+id/cardVocab" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:clickable="true" android:focusable="true">
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:padding="16dp">
                 <FrameLayout android:layout_width="52dp" android:layout_height="52dp" android:background="@drawable/bg_tile_soft">

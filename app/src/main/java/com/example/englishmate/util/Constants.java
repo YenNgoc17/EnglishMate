@@ -2,7 +2,7 @@ package com.example.englishmate.util;
 public final class Constants {
     private Constants() { }
     public static final String ALL = "ALL";
-    public static final String[] WORD_TOPICS = {"Học tập", "Công việc", "Du lịch", "Giao tiếp", "Ẩm thực", "Đời sống", "Ngữ pháp"};
+    public static final String[] WORD_TOPICS = {"Học tập", "Công việc", "Du lịch", "Giao tiếp", "Ẩm thực", "Đời sống", "Ngữ pháp", "A1", "A2", "B1", "B2", "C1"};
     public static final String[] QUIZ_TOPICS = {"Từ vựng", "Ngữ pháp"};
     public static final String EXTRA_WORD_ID = "extra_word_id";
     public static final String EXTRA_LESSON_ID = "extra_lesson_id";
@@ -23,7 +23,7 @@ public final class Constants {
     public static final String[] SKILL_CODES = {"LISTENING", "SPEAKING", "READING", "WRITING"};
     public static final String[] SKILL_LABELS = {"Nghe", "Nói", "Đọc", "Viết"};
     /** Trình độ có đề thi. Muốn thêm B2 thì thêm vào đây và thêm đề vào ExamSeed. */
-    public static final String[] EXAM_LEVELS = {"A2", "B1"};
+    public static final String[] EXAM_LEVELS = {"A1", "A2", "B1", "B2", "C1"};
 
     /** Thêm mục "Tất cả" vào đầu mảng (dùng cho Spinner lọc). */
     public static String[] withAll(String[] items) {
