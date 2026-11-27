@@ -124,6 +124,13 @@ public abstract class AppDatabase extends RoomDatabase {
                         database.wordDao().insert(word);
                     }
                 }
+                // Người đã cài app từ trước có sẵn 1.000 từ nhưng chưa có phiên âm -> điền bù.
+                // Chỉ chạy khi còn từ thiếu phiên âm nên các lần mở app sau không tốn thêm thời gian.
+                if (database.wordDao().countMissingPronunciation() > 0) {
+                    for (java.util.Map.Entry<String, String> e : VocabularyExpansion.pronunciations().entrySet()) {
+                        database.wordDao().fillPronunciation(e.getKey(), e.getValue());
+                    }
+                }
                 java.util.List<Lesson> lessons = new java.util.ArrayList<>(SeedDataExtra.lessons());
                 for (Lesson lesson : lessons) {
                     if (database.lessonDao().countByTitle(lesson.getTitle()) == 0) {

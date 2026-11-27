@@ -63,4 +63,15 @@ public interface WordDao {
     @Query("DELETE FROM words WHERE isCustom = 1")
     void deleteCustomWords();
 
+
+    // ---- Phiên âm ----
+    /** Số từ có sẵn (không phải từ do người dùng thêm) mà chưa có phiên âm. */
+    @Query("SELECT COUNT(*) FROM words WHERE isCustom = 0 AND (pronunciation IS NULL OR TRIM(pronunciation) = '')")
+    int countMissingPronunciation();
+
+    /** Điền phiên âm cho từ có sẵn còn thiếu. Không đụng tới từ người dùng tự thêm hay phiên âm đã có. */
+    @Query("UPDATE words SET pronunciation = :ipa WHERE LOWER(word) = LOWER(:word) AND isCustom = 0 "
+            + "AND (pronunciation IS NULL OR TRIM(pronunciation) = '')")
+    int fillPronunciation(String word, String ipa);
+
 }
