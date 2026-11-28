@@ -9,5 +9,6 @@ public final class ApiConfig {
     public static final String LIVE_TOKEN_URL = BASE_URL + "/api/v1/ai/live/token";
     public static final String EXERCISES_URL = BASE_URL + "/api/v1/ai/exercises";
     public static final String TRANSLATE_URL = BASE_URL + "/api/v1/ai/translate";
+    public static final String AGENT_STEP_URL = BASE_URL + "/api/v1/ai/agent/step";
     public static final String WRITING_EVALUATE_URL = BASE_URL + "/api/v1/ai/writing/evaluate";
 }

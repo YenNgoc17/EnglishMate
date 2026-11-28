@@ -1,5 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!--  Content Provider: quyền đọc (normal) và quyền ghi (signature) cho app khác  -->
+    <permission android:name="com.example.englishmate.permission.READ_DATA" android:protectionLevel="normal"/>
+    <permission android:name="com.example.englishmate.permission.WRITE_DATA" android:protectionLevel="signature"/>
     <!--  Hiền: AI Tutor nói chuyện bằng micro (Gemini Live)  -->
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <!--  Android 11+ (API 30+): phải khai báo thì TextToSpeech mới tìm thấy engine đọc trên máy  -->
@@ -15,6 +18,9 @@
         <!--  AI (Hiền)  -->
         <activity android:name=".ui.ai.AiTutorActivity" android:exported="false" android:screenOrientation="portrait"/>
         <activity android:name=".ui.ai.AiExerciseActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name=".ui.ai.AiAgentActivity" android:exported="false" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize"/>
+        <!--  Content Provider chia sẻ từ vựng / lịch sử / thống kê  -->
+        <provider android:name=".data.provider.EnglishMateProvider" android:authorities="com.example.englishmate.provider" android:exported="true" android:readPermission="com.example.englishmate.permission.READ_DATA" android:writePermission="com.example.englishmate.permission.WRITE_DATA"/>
         <activity android:name=".ui.auth.LoginActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>

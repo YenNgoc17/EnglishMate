@@ -14,6 +14,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import com.example.englishmate.ui.ai.AiAgentActivity;
 import com.example.englishmate.ui.ai.AiExerciseActivity;
 import com.example.englishmate.ui.ai.AiTutorActivity;
 import com.example.englishmate.util.Constants;
@@ -64,8 +65,8 @@ public class AiHubFragment extends Fragment {
             root.addView(ctx);
         }
 
-        addCard(root, "Trò chuyện với Nova",
-                "Luyện nói tiếng Anh bằng giọng nói, được giải thích và dịch ngay.",
+        addCard(root, "Luyện hội thoại với Nova",
+                "Trò chuyện tiếng Anh cùng gia sư AI Nova, nhận góp ý ngữ pháp và bản dịch ngay trong lúc luyện tập.",
                 "Bắt đầu trò chuyện",
                 v -> {
                     Intent i = new Intent(requireContext(), AiTutorActivity.class);
@@ -78,6 +79,11 @@ public class AiHubFragment extends Fragment {
                 "Chọn chủ đề, trình độ và số câu; AI tạo bộ câu hỏi trắc nghiệm cho bạn.",
                 "Tạo bài tập",
                 v -> startActivity(new Intent(requireContext(), AiExerciseActivity.class)));
+
+        addCard(root, "Trợ lý học tập thông minh",
+                "Trợ lý AI theo sát quá trình học của bạn: gợi ý từ vựng cần ôn, theo dõi tiến độ và giúp bạn quản lý sổ từ.",
+                "Mở trợ lý",
+                v -> startActivity(new Intent(requireContext(), AiAgentActivity.class)));
 
         ScrollView sv = new ScrollView(requireContext());
         sv.addView(root);
