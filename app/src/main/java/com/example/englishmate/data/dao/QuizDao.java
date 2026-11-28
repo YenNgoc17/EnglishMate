@@ -5,6 +5,7 @@ import androidx.room.Dao;
 import androidx.room.Insert;
 import androidx.room.Query;
 
+import com.example.englishmate.data.entity.ExamInfo;
 import com.example.englishmate.data.entity.QuizQuestion;
 import com.example.englishmate.data.entity.QuizResult;
 
@@ -40,6 +41,23 @@ public interface QuizDao {
     // Xóa bộ đề cũ (FULL_*) bị lỗi trùng câu từ các phiên bản trước
     @Query("DELETE FROM quiz_questions WHERE examId LIKE 'FULL_%'")
     void deleteLegacyExamQuestions();
+
+    // Thông tin thật của từng đề (số câu, số câu nghe/đọc, số bài viết) để hiển thị trong danh sách đề
+    @Query("SELECT examId AS examId, level AS level, COUNT(*) AS total, "
+            + "SUM(CASE WHEN qType = 'ESSAY' THEN 1 ELSE 0 END) AS essays, "
+            + "SUM(CASE WHEN skill = 'LISTENING' THEN 1 ELSE 0 END) AS listening, "
+            + "SUM(CASE WHEN skill = 'READING' THEN 1 ELSE 0 END) AS reading "
+            + "FROM quiz_questions WHERE level = :level AND (examId LIKE 'TOEIC_%' OR examId LIKE 'IELTS_%') "
+            + "GROUP BY examId ORDER BY examId ASC")
+    List<ExamInfo> getExamInfosForLevel(String level);
+
+    // Xóa toàn bộ câu của một đề (dùng khi nạp lại đề có số câu không khớp)
+    @Query("DELETE FROM quiz_questions WHERE examId = :examId")
+    void deleteExam(String examId);
+
+    // Xóa các đề thi thử không còn trong bộ đề hiện tại
+    @Query("DELETE FROM quiz_questions WHERE (examId LIKE 'TOEIC_%' OR examId LIKE 'IELTS_%') AND examId NOT IN (:keepIds)")
+    void deleteExamsNotIn(List<String> keepIds);
 
     // Câu của một đề thi, đúng thứ tự
     @Query("SELECT * FROM quiz_questions WHERE examId = :examId ORDER BY examOrder ASC")

@@ -1,22 +1,35 @@
 package com.example.englishmate.util;
 
+import com.example.englishmate.data.entity.ExamInfo;
+
 import java.util.Locale;
 
 /** Thông tin về đề thi thử: loại đề, thời gian, tên hiển thị và điểm ước tính. Mã đề dạng TOEIC_A2_01 / IELTS_C1_04. */
 public final class ExamCatalog {
     private ExamCatalog() { }
 
+    public static final String TOEIC = "TOEIC";
+    public static final String IELTS = "IELTS";
+
     public static boolean isIelts(String examId) {
         return examId != null && examId.startsWith("IELTS_");
     }
 
     public static String typeName(String examId) {
-        return isIelts(examId) ? "IELTS" : "TOEIC";
+        return isIelts(examId) ? IELTS : TOEIC;
     }
 
-    /** Thời gian làm bài (phút). */
-    public static int minutesFor(String examId) {
-        return isIelts(examId) ? 35 : 20;
+    /**
+     * Thời gian làm bài (phút), tính theo số câu thật của đề để không bao giờ lệch với nội dung:
+     * TOEIC ~0,8 phút/câu; IELTS ~1 phút/câu trắc nghiệm + 10 phút cho mỗi bài viết. Làm tròn lên bội số của 5.
+     */
+    public static int minutesFor(String examId, int mcq, int essays) {
+        double raw = isIelts(examId) ? mcq * 1.0 + essays * 10.0 : mcq * 0.8;
+        return Math.max(5, (int) Math.ceil(raw / 5.0) * 5);
+    }
+
+    public static int minutesFor(ExamInfo info) {
+        return minutesFor(info.examId, info.mcq(), info.essays);
     }
 
     /** Số đề: phần cuối của mã đề, ví dụ "03". */
@@ -28,10 +41,19 @@ public final class ExamCatalog {
         return typeName(examId) + " Mini Test · " + level + " · Đề " + examNumber(examId);
     }
 
-    /** Mô tả ngắn cấu trúc đề, dùng trong danh sách đề. */
-    public static String description(String examId) {
-        if (isIelts(examId)) return "18 câu + 1 bài viết · Nghe, Đọc, Viết · " + minutesFor(examId) + " phút";
-        return "24 câu · Nghe (12) + Đọc (12) · " + minutesFor(examId) + " phút";
+    /** Cấu trúc đề, ví dụ "Nghe 16 · Đọc 20" hoặc "Nghe 10 · Đọc 20 · Viết 1 bài". */
+    public static String structure(ExamInfo info) {
+        StringBuilder sb = new StringBuilder();
+        if (info.listening > 0) sb.append("Nghe ").append(info.listening);
+        if (info.reading > 0) {
+            if (sb.length() > 0) sb.append(" · ");
+            sb.append("Đọc ").append(info.reading);
+        }
+        if (info.essays > 0) {
+            if (sb.length() > 0) sb.append(" · ");
+            sb.append("Viết ").append(info.essays).append(" bài");
+        }
+        return sb.toString();
     }
 
     /** Điểm ước tính theo thang của kỳ thi (chỉ phần trắc nghiệm, mang tính tham khảo). */

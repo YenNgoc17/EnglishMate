@@ -10,6 +10,7 @@ import com.example.englishmate.data.AppDatabase;
 import com.example.englishmate.data.dao.LessonDao;
 import com.example.englishmate.data.dao.QuizDao;
 import com.example.englishmate.data.dao.WordDao;
+import com.example.englishmate.data.entity.ExamInfo;
 import com.example.englishmate.data.entity.Lesson;
 import com.example.englishmate.data.entity.QuizQuestion;
 import com.example.englishmate.data.entity.QuizResult;
@@ -148,6 +149,12 @@ public class EnglishRepository {
     public void getExamIdsForLevel(String level, Callback<List<String>> cb) {
         executor.execute(() -> {
             List<String> list = quizDao.getExamIdsForLevel(level);
+            mainHandler.post(() -> cb.onResult(list));
+        });
+    }
+    public void getExamInfosForLevel(String level, Callback<List<ExamInfo>> cb) {
+        executor.execute(() -> {
+            List<ExamInfo> list = quizDao.getExamInfosForLevel(level);
             mainHandler.post(() -> cb.onResult(list));
         });
     }

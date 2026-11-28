@@ -15,15 +15,15 @@ public final class Constants {
     // ---- Đề thi (bổ sung) ----
     public static final String EXTRA_EXAM_ID = "extra_exam_id";
     public static final String EXTRA_SKILL = "extra_skill";        // mã: LISTENING, SPEAKING, READING, WRITING
-    public static final String EXTRA_LEVEL = "extra_level";        // A2, B1, B2, C1
+    public static final String EXTRA_LEVEL = "extra_level";        // A1, A2, B1, B2, C1
     public static final String EXTRA_MINUTES = "extra_minutes";    // thời gian làm bài (phút)
     public static final String EXTRA_ESSAYS = "extra_essays";      // String[] bài tự luận
 
     /** Mã kỹ năng dùng trong DB và nhãn hiển thị tương ứng. */
     public static final String[] SKILL_CODES = {"LISTENING", "SPEAKING", "READING", "WRITING"};
     public static final String[] SKILL_LABELS = {"Nghe", "Nói", "Đọc", "Viết"};
-    /** Trình độ có đề thi (TOEIC: A2-B2, IELTS: B1-C1). Muốn thêm trình độ thì thêm vào đây và thêm đề vào ExamSeed. */
-    public static final String[] EXAM_LEVELS = {"A2", "B1", "B2", "C1"};
+    /** Trình độ có đề thi (TOEIC: A1-B2, IELTS: B1-C1). Muốn thêm trình độ thì thêm vào đây và thêm đề vào ExamSeed.PLAN. */
+    public static final String[] EXAM_LEVELS = {"A1", "A2", "B1", "B2", "C1"};
 
     /** Thêm mục "Tất cả" vào đầu mảng (dùng cho Spinner lọc). */
     public static String[] withAll(String[] items) {

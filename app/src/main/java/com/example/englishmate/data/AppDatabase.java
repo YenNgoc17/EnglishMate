@@ -149,19 +149,20 @@ public abstract class AppDatabase extends RoomDatabase {
                         database.quizDao().insertQuestion(question);
                     }
                 }
-                // Đề thi thử TOEIC / IELTS: xóa bộ đề cũ bị lỗi, rồi nạp đề nào chưa có.
-                // Không lọc trùng theo nội dung câu hỏi vì nhiều đề có thể dùng chung một câu.
+                // Đề thi thử TOEIC / IELTS: xóa bộ đề cũ bị lỗi, rồi đồng bộ với ExamSeed.
+                // Đề nào có số câu khác bộ đề hiện tại (đề cũ, hoặc dữ liệu bị nạp trùng/thiếu) sẽ được xóa và nạp lại,
+                // đề không còn trong bộ đề thì bị xóa. Không lọc trùng theo nội dung câu vì nhiều đề dùng chung câu.
                 database.quizDao().deleteLegacyExamQuestions();
-                if (database.quizDao().countExams() < ExamSeed.EXAM_COUNT) {
-                    java.util.Map<String, java.util.List<QuizQuestion>> exams = new java.util.LinkedHashMap<>();
-                    for (QuizQuestion q : ExamSeed.questions()) {
-                        exams.computeIfAbsent(q.getExamId(), k -> new java.util.ArrayList<>()).add(q);
-                    }
-                    for (java.util.Map.Entry<String, java.util.List<QuizQuestion>> e : exams.entrySet()) {
-                        if (database.quizDao().countByExam(e.getKey()) == 0) {
-                            database.quizDao().insertQuestions(e.getValue());
-                        }
-                    }
+                java.util.Map<String, java.util.List<QuizQuestion>> exams = new java.util.LinkedHashMap<>();
+                for (QuizQuestion q : ExamSeed.questions()) {
+                    exams.computeIfAbsent(q.getExamId(), k -> new java.util.ArrayList<>()).add(q);
+                }
+                database.quizDao().deleteExamsNotIn(new java.util.ArrayList<>(exams.keySet()));
+                for (java.util.Map.Entry<String, java.util.List<QuizQuestion>> e : exams.entrySet()) {
+                    int haveQuestions = database.quizDao().countByExam(e.getKey());
+                    if (haveQuestions == e.getValue().size()) continue;
+                    if (haveQuestions > 0) database.quizDao().deleteExam(e.getKey());
+                    database.quizDao().insertQuestions(e.getValue());
                 }
             });
         });

@@ -4,27 +4,44 @@ import com.example.englishmate.data.entity.QuizQuestion;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.Random;
 import java.util.regex.Pattern;
 
 /**
- * Bộ đề thi thử kiểu TOEIC / IELTS (24 đề).
- *  - TOEIC mini (Nghe + Đọc, 24 câu): A2, B1, B2 - mỗi trình độ 4 đề.
- *  - IELTS mini (Nghe + Đọc + Viết, 18 câu trắc nghiệm + 1 bài viết): B1, B2, C1 - mỗi trình độ 4 đề.
- * Mã đề: TOEIC_A2_01, IELTS_C1_04, ... Đề được ghép cố định từ các ngân hàng câu hỏi bên dưới
- * (mỗi đề dùng một bài đọc riêng, câu nghe/ngữ pháp được chia luân phiên để các đề khác nhau).
- * Thứ tự đề, thứ tự câu và đáp án được trộn lại mỗi lần làm bài trong QuizActivity.
- * Muốn thêm đề mới: thêm mã đề mới vào questions() - app tự nạp đề chưa có trong DB.
+ * Bộ đề thi thử kiểu TOEIC / IELTS (50 đề).
+ *  - TOEIC mini (36 câu: Nghe 16 + Đọc 20, 30 phút): A1 và A2 mỗi trình độ 10 đề, B1 và B2 mỗi trình độ 5 đề.
+ *  - IELTS mini (30 câu trắc nghiệm + 1 bài viết, 40 phút): B1 và B2 mỗi trình độ 5 đề, C1 có 10 đề.
+ * Mã đề: TOEIC_A1_01, IELTS_C1_10, ... (số đề luôn 2 chữ số).
+ * Mỗi đề được rút ngẫu nhiên (cố định theo mã đề) từ ngân hàng câu hỏi của trình độ đó; các đề dùng
+ * cặp bài đọc khác nhau. Số câu hỏi/thời gian thật của từng đề được app đọc từ DB để hiển thị.
+ * Thứ tự câu và đáp án được trộn lại mỗi lần làm bài trong QuizActivity.
+ * Muốn thêm đề: tăng số đề trong PLAN (cần ngân hàng đủ lớn) hoặc bổ sung câu vào ExamBankExtra.
  */
 public final class ExamSeed {
     private ExamSeed() { }
 
-    /** Tổng số đề; AppDatabase dùng để biết còn đề nào chưa nạp. */
-    public static final int EXAM_COUNT = 24;
+    /** Kế hoạch đề: {loại đề, trình độ, số đề}. */
+    private static final String[][] PLAN = {
+            {"TOEIC", "A1", "10"}, {"TOEIC", "A2", "10"}, {"TOEIC", "B1", "5"}, {"TOEIC", "B2", "5"},
+            {"IELTS", "B1", "5"}, {"IELTS", "B2", "5"}, {"IELTS", "C1", "10"}};
 
-    private static final String[] TOEIC_LEVELS = {"A2", "B1", "B2"};
-    private static final String[] IELTS_LEVELS = {"B1", "B2", "C1"};
+    /** Tổng số đề (tính từ PLAN). */
+    public static final int EXAM_COUNT = countExams();
+
+    // Số câu rút ra cho mỗi phần của một đề
+    private static final int TOEIC_QA = 8, TOEIC_CONV = 8, TOEIC_P5 = 12;   // + 2 bài đọc x 4 câu = 36 câu
+    private static final int IELTS_LISTEN = 10, IELTS_VOCAB = 8;            // + 2 bài đọc x 6 câu = 30 câu + 1 bài viết
+
+    private static int countExams() {
+        int n = 0;
+        for (String[] p : PLAN) n += Integer.parseInt(p[2]);
+        return n;
+    }
+
     private static final Pattern SEP = Pattern.compile(" \\| ");
 
     // ======================= NGÂN HÀNG CÂU HỎI =======================
@@ -424,61 +441,95 @@ public final class ExamSeed {
     // ======================= GHÉP ĐỀ =======================
     public static List<QuizQuestion> questions() {
         List<QuizQuestion> out = new ArrayList<>();
-        String[][] toeic = {
-                {T_A2_QA, T_A2_CONV, T_A2_P5, T_A2_PASS},
-                {T_B1_QA, T_B1_CONV, T_B1_P5, T_B1_PASS},
-                {T_B2_QA, T_B2_CONV, T_B2_P5, T_B2_PASS}};
-        for (int l = 0; l < TOEIC_LEVELS.length; l++) {
-            for (int t = 0; t < 4; t++) buildToeic(out, TOEIC_LEVELS[l], t, toeic[l]);
-        }
-        String[][] ielts = {
-                {I_B1_LISTEN, I_B1_VOCAB, I_B1_PASS, I_B1_ESSAY},
-                {I_B2_LISTEN, I_B2_VOCAB, I_B2_PASS, I_B2_ESSAY},
-                {I_C1_LISTEN, I_C1_VOCAB, I_C1_PASS, I_C1_ESSAY}};
-        for (int l = 0; l < IELTS_LEVELS.length; l++) {
-            for (int t = 0; t < 4; t++) buildIelts(out, IELTS_LEVELS[l], t, ielts[l]);
+        Map<String, String[]> banks = banks();
+        for (String[] p : PLAN) {
+            String[] bank = banks.get(p[0] + "_" + p[1]);
+            int n = Integer.parseInt(p[2]);
+            for (int t = 0; t < n; t++) {
+                if ("TOEIC".equals(p[0])) buildToeic(out, p[1], t, bank);
+                else buildIelts(out, p[1], t, bank);
+            }
         }
         return out;
     }
 
+    /** Ngân hàng của từng loại đề + trình độ = ngân hàng gốc ghép với phần bổ sung trong ExamBankExtra. */
+    private static Map<String, String[]> banks() {
+        Map<String, String[]> m = new HashMap<>();
+        m.put("TOEIC_A1", new String[]{ExamBankExtra.A1_QA, ExamBankExtra.A1_CONV, ExamBankExtra.A1_P5, ExamBankExtra.A1_PASS});
+        m.put("TOEIC_A2", new String[]{lines(T_A2_QA, ExamBankExtra.A2_QA), lines(T_A2_CONV, ExamBankExtra.A2_CONV),
+                lines(T_A2_P5, ExamBankExtra.A2_P5), passages(T_A2_PASS, ExamBankExtra.A2_PASS)});
+        m.put("TOEIC_B1", new String[]{T_B1_QA, T_B1_CONV, T_B1_P5, passages(T_B1_PASS, ExamBankExtra.B1T_PASS)});
+        m.put("TOEIC_B2", new String[]{T_B2_QA, T_B2_CONV, T_B2_P5, passages(T_B2_PASS, ExamBankExtra.B2T_PASS)});
+        m.put("IELTS_B1", new String[]{I_B1_LISTEN, I_B1_VOCAB, passages(I_B1_PASS, ExamBankExtra.I_B1_PASS), I_B1_ESSAY});
+        m.put("IELTS_B2", new String[]{I_B2_LISTEN, I_B2_VOCAB, passages(I_B2_PASS, ExamBankExtra.I_B2_PASS), I_B2_ESSAY});
+        m.put("IELTS_C1", new String[]{lines(I_C1_LISTEN, ExamBankExtra.I_C1_LISTEN), lines(I_C1_VOCAB, ExamBankExtra.I_C1_VOCAB),
+                passages(I_C1_PASS, ExamBankExtra.I_C1_PASS), I_C1_ESSAY});
+        return m;
+    }
+
+    private static String lines(String a, String b) { return a + "\n" + b; }
+    private static String passages(String a, String b) { return a + "\n@@\n" + b; }
+
     private static void buildToeic(List<QuizQuestion> out, String level, int t, String[] d) {
-        B b = new B(out, "TOEIC_" + level + "_0" + (t + 1), level);
+        String id = String.format(Locale.US, "TOEIC_%s_%02d", level, t + 1);
+        B b = new B(out, id, level);
+        Random pick = new Random(id.hashCode() * 31L + 7);
         List<String[]> qa = rows(d[0]);
-        for (int i : pick(qa.size(), t)) {
+        for (int i : sample(qa.size(), TOEIC_QA, pick)) {
             String[] r = qa.get(i);
             b.mcq("Nghe · Part 2 – Question & Response", "LISTENING",
                     "Listen to the question and choose the best response.", r[0], r[1], r[2], r[3], r[4], r[5]);
         }
         List<String[]> conv = rows(d[1]);
-        for (int i : pick(conv.size(), t)) {
+        for (int i : sample(conv.size(), TOEIC_CONV, pick)) {
             String[] r = conv.get(i);
             b.mcq("Nghe · Part 3 – Conversations", "LISTENING", r[1], r[0].replace(" ~ ", "\n"),
                     r[2], r[3], r[4], r[5], r[6]);
         }
         List<String[]> p5 = rows(d[2]);
-        for (int i : pick(p5.size(), t)) {
+        for (int i : sample(p5.size(), TOEIC_P5, pick)) {
             String[] r = p5.get(i);
             b.mcq("Đọc · Part 5 – Incomplete Sentences", "READING", r[0], null, r[1], r[2], r[3], r[4], r[5]);
         }
-        readingBlock(b, "Đọc · Part 7 – Reading Comprehension", passageBlocks(d[3]).get(t % 4));
+        List<String> pass = passageBlocks(d[3]);
+        int[] pair = passagePair(t, pass.size());
+        for (int k = 0; k < 2; k++) {
+            readingBlock(b, "Đọc · Part 7 – Bài đọc " + (k + 1), pass.get(pair[k]));
+        }
     }
 
     private static void buildIelts(List<QuizQuestion> out, String level, int t, String[] d) {
-        B b = new B(out, "IELTS_" + level + "_0" + (t + 1), level);
+        String id = String.format(Locale.US, "IELTS_%s_%02d", level, t + 1);
+        B b = new B(out, id, level);
+        Random pick = new Random(id.hashCode() * 31L + 7);
         List<String[]> ls = rows(d[0]);
-        for (int i : pick(ls.size(), t)) {
+        for (int i : sample(ls.size(), IELTS_LISTEN, pick)) {
             String[] r = ls.get(i);
             b.mcq("Nghe · Short Extracts", "LISTENING", r[1], r[0].replace(" ~ ", "\n"),
                     r[2], r[3], r[4], r[5], r[6]);
         }
-        readingBlock(b, "Đọc · Reading Passage", passageBlocks(d[2]).get(t % 4));
+        List<String> pass = passageBlocks(d[2]);
+        int[] pair = passagePair(t, pass.size());
+        for (int k = 0; k < 2; k++) {
+            readingBlock(b, "Đọc · Reading Passage " + (k + 1), pass.get(pair[k]));
+        }
         List<String[]> vo = rows(d[1]);
-        for (int i : pick(vo.size(), t)) {
+        for (int i : sample(vo.size(), IELTS_VOCAB, pick)) {
             String[] r = vo.get(i);
             b.mcq("Đọc · Sentence Completion", "READING", r[0], null, r[1], r[2], r[3], r[4], r[5]);
         }
-        String[] e = rows(d[3]).get(t % 4);
+        List<String[]> essays = rows(d[3]);
+        String[] e = essays.get(t % essays.size());
         b.essay("Viết · Writing Task", e[0], e[1], e[2]);
+    }
+
+    /** Chọn 2 bài đọc khác nhau cho đề thứ t; các đề khác nhau nhận cặp bài đọc khác nhau. */
+    private static int[] passagePair(int t, int count) {
+        int a = t % count;
+        int b = (t + 1 + t / count) % count;
+        if (b == a) b = (a + 1) % count;
+        return new int[]{a, b};
     }
 
     /** Một bài đọc: dòng đầu là đoạn văn, các dòng sau là câu hỏi (6 trường = trắc nghiệm, 3 trường = True/False/Not Given). */
@@ -508,18 +559,15 @@ public final class ExamSeed {
         return out;
     }
 
-    /** Chọn một nửa ngân hàng cho đề thứ t: 0 = nửa đầu, 1 = nửa sau, 2 = vị trí chẵn, 3 = vị trí lẻ. */
-    private static int[] pick(int n, int t) {
-        int k = n / 2;
-        int[] r = new int[k];
-        for (int i = 0; i < k; i++) {
-            switch (t % 4) {
-                case 0: r[i] = i; break;
-                case 1: r[i] = k + i; break;
-                case 2: r[i] = i * 2; break;
-                default: r[i] = i * 2 + 1; break;
-            }
-        }
+    /** Rút ngẫu nhiên k vị trí khác nhau trong ngân hàng n câu (cố định theo Random truyền vào), giữ thứ tự tăng dần. */
+    private static int[] sample(int n, int k, Random rnd) {
+        List<Integer> idx = new ArrayList<>();
+        for (int i = 0; i < n; i++) idx.add(i);
+        Collections.shuffle(idx, rnd);
+        int size = Math.min(k, n);
+        int[] r = new int[size];
+        for (int i = 0; i < size; i++) r[i] = idx.get(i);
+        java.util.Arrays.sort(r);
         return r;
     }
 
