@@ -30,23 +30,28 @@ import com.google.android.material.progressindicator.LinearProgressIndicator;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
 /**
  * Màn làm bài. Hai chế độ:
  *  - Luyện nhanh (examId rỗng): ngẫu nhiên 10/20/30/50 câu, không giới hạn thời gian.
- *  - Đề thi (examId có giá trị): đúng thứ tự, có đồng hồ đếm ngược, hết giờ tự nộp bài,
- *    cho phép bỏ qua câu, có phần tự luận và phần nghe (đọc script bằng TTS).
+ *  - Đề thi (examId có giá trị): có đồng hồ đếm ngược, hết giờ tự nộp bài, cho phép bỏ qua câu,
+ *    có phần tự luận và phần nghe (đọc script bằng TTS, tối đa 2 lần/câu). Thứ tự câu trong từng phần
+ *    và vị trí đáp án được trộn mỗi lần làm; chạm "Câu x / n" để nhảy tới câu bất kỳ.
  */
 public class QuizActivity extends AppCompatActivity {
     private static final String TYPE_ESSAY = "ESSAY";
     private static final String SKILL_LISTENING = "LISTENING";
+    private static final int MAX_PLAYS = 2;   // đề thi: mỗi câu nghe tối đa 2 lần
 
     private EnglishRepository repo;
     private TtsHelper tts;
     private List<QuizQuestion> questions = new ArrayList<>();
-    private int[] answers = new int[0];      // -1 = chưa chọn
+    private int[] answers = new int[0];      // -1 = chưa chọn; lưu theo thứ tự đáp án GỐC (không phụ thuộc việc trộn)
+    private int[][] perm = new int[0][];     // perm[câu][vị trí hiển thị] = chỉ số đáp án gốc
+    private int[] plays = new int[0];        // số lần đã nghe của từng câu
     private String[] essays = new String[0]; // "" = chưa viết
     private int index = 0;
     private long startMillis;
@@ -121,7 +126,7 @@ public class QuizActivity extends AppCompatActivity {
             if (bindingQuestion || questions.isEmpty() || checkedId == -1) return;
             for (int i = 0; i < 4; i++) {
                 if (rbs[i].getId() == checkedId) {
-                    answers[index] = i;
+                    answers[index] = perm[index][i];
                     break;
                 }
             }
@@ -141,9 +146,18 @@ public class QuizActivity extends AppCompatActivity {
             QuizQuestion q = questions.get(index);
             if (q.getPassage() == null || q.getPassage().isEmpty()) {
                 Toast.makeText(this, "Câu này không có đoạn nghe", Toast.LENGTH_SHORT).show();
+            } else if (examMode && plays[index] >= MAX_PLAYS) {
+                Toast.makeText(this, "Bạn đã nghe tối đa " + MAX_PLAYS + " lần ở câu này", Toast.LENGTH_SHORT).show();
             } else if (!tts.speak(q.getPassage())) {
                 Toast.makeText(this, tts.errorMessage(), Toast.LENGTH_SHORT).show();
+            } else {
+                plays[index]++;
+                updatePlayLabel();
             }
+        });
+        // Đề thi: chạm vào "Câu x / n" để xem danh sách câu và nhảy tới câu bất kỳ
+        tvProgress.setOnClickListener(v -> {
+            if (examMode && !questions.isEmpty() && !finished) showNavigator();
         });
         btnPrev.setOnClickListener(v -> {
             if (index > 0) {
@@ -181,15 +195,108 @@ public class QuizActivity extends AppCompatActivity {
             finish();
             return;
         }
-        questions = list;
-        answers = new int[list.size()];
+        // Đề thi: giữ thứ tự các phần (Nghe -> Đọc -> Viết) nhưng trộn câu trong từng phần.
+        // Luyện nhanh: giữ thứ tự ngẫu nhiên đã có.
+        questions = examMode ? arrangeForExam(list) : new ArrayList<>(list);
+        int n = questions.size();
+        answers = new int[n];
         Arrays.fill(answers, -1);
-        essays = new String[list.size()];
+        essays = new String[n];
         Arrays.fill(essays, "");
-        progressBar.setMax(list.size());
-        startMillis = SystemClock.elapsedRealtime();
-        if (examMode && minutes > 0) startTimer(minutes * 60_000L);
-        showQuestion();
+        plays = new int[n];
+        perm = buildPerm(questions);
+        progressBar.setMax(n);
+        if (examMode) {
+            confirmStart();
+        } else {
+            startMillis = SystemClock.elapsedRealtime();
+            showQuestion();
+        }
+    }
+
+    /** Trộn câu trong từng phần; phần dùng chung một bài đọc thì giữ nguyên thứ tự câu. */
+    private List<QuizQuestion> arrangeForExam(List<QuizQuestion> list) {
+        List<QuizQuestion> out = new ArrayList<>();
+        int i = 0;
+        while (i < list.size()) {
+            int j = i;
+            while (j < list.size() && list.get(j).getTopic().equals(list.get(i).getTopic())) j++;
+            List<QuizQuestion> group = new ArrayList<>(list.subList(i, j));
+            if (!sharesPassage(group)) Collections.shuffle(group);
+            out.addAll(group);
+            i = j;
+        }
+        return out;
+    }
+
+    private static boolean sharesPassage(List<QuizQuestion> group) {
+        if (group.size() < 2) return false;
+        String p = group.get(0).getPassage();
+        if (p == null || p.isEmpty()) return false;
+        for (QuizQuestion q : group) if (!p.equals(q.getPassage())) return false;
+        return true;
+    }
+
+    /** Trộn vị trí đáp án của câu trắc nghiệm 4 lựa chọn. Câu True/False/Not Given (đáp án D trống) giữ nguyên. */
+    private int[][] buildPerm(List<QuizQuestion> list) {
+        int[][] p = new int[list.size()][4];
+        for (int i = 0; i < list.size(); i++) {
+            QuizQuestion q = list.get(i);
+            for (int k = 0; k < 4; k++) p[i][k] = k;
+            boolean full = !q.getOptionA().isEmpty() && !q.getOptionB().isEmpty()
+                    && !q.getOptionC().isEmpty() && !q.getOptionD().isEmpty();
+            if (!isEssay(q) && full) {
+                List<Integer> order = Arrays.asList(0, 1, 2, 3);
+                Collections.shuffle(order);
+                for (int k = 0; k < 4; k++) p[i][k] = order.get(k);
+            }
+        }
+        return p;
+    }
+
+    private void confirmStart() {
+        int mcq = 0;
+        int essay = 0;
+        for (QuizQuestion q : questions) if (isEssay(q)) essay++; else mcq++;
+        String msg = mcq + " câu trắc nghiệm" + (essay > 0 ? " + " + essay + " bài viết" : "")
+                + "\nThời gian: " + minutes + " phút. Đồng hồ chạy ngay khi bạn bấm Bắt đầu và hết giờ sẽ tự nộp bài."
+                + "\nPhần nghe tối đa " + MAX_PLAYS + " lần mỗi câu."
+                + "\nChạm vào \"Câu x / n\" để xem danh sách và nhảy tới câu bất kỳ."
+                + "\nThứ tự câu hỏi và đáp án được xáo ngẫu nhiên.";
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(topic)
+                .setMessage(msg)
+                .setCancelable(false)
+                .setPositiveButton("Bắt đầu", (d, w) -> {
+                    startMillis = SystemClock.elapsedRealtime();
+                    if (minutes > 0) startTimer(minutes * 60_000L);
+                    showQuestion();
+                })
+                .setNegativeButton("Quay lại", (d, w) -> finish())
+                .show();
+    }
+
+    private void showNavigator() {
+        String[] items = new String[questions.size()];
+        for (int i = 0; i < items.length; i++) {
+            items[i] = (isAnswered(i) ? "✓  " : "○  ") + "Câu " + (i + 1) + "  ·  " + questions.get(i).getTopic();
+        }
+        new MaterialAlertDialogBuilder(this)
+                .setTitle("Danh sách câu (✓ = đã làm)")
+                .setItems(items, (d, which) -> {
+                    index = which;
+                    showQuestion();
+                })
+                .setNegativeButton("Đóng", null)
+                .show();
+    }
+
+    private void updatePlayLabel() {
+        if (!examMode) {
+            btnPlay.setText("▶ Nghe đoạn hội thoại");
+            return;
+        }
+        btnPlay.setText("▶ Nghe (còn " + Math.max(0, MAX_PLAYS - plays[index]) + " lần)");
     }
 
     private void startTimer(long millis) {
@@ -230,7 +337,9 @@ public class QuizActivity extends AppCompatActivity {
         QuizQuestion q = questions.get(index);
         int n = questions.size();
         String skillName = Constants.skillLabel(q.getSkill());
-        tvProgress.setText(skillName + "  •  Câu " + (index + 1) + " / " + n);
+        tvProgress.setText(examMode
+                ? q.getTopic() + "  •  Câu " + (index + 1) + " / " + n + "  ▾"
+                : skillName + "  •  Câu " + (index + 1) + " / " + n);
         progressBar.setProgressCompat(index + 1, true);
         tvQuestion.setText(q.getQuestion());
 
@@ -249,13 +358,20 @@ public class QuizActivity extends AppCompatActivity {
                 rbs[i].setChecked(false);
                 rbs[i].setSelected(false);
                 rbs[i].setPressed(false);
-                rbs[i].setText(q.getOption(i));
+                String optionText = q.getOption(perm[index][i]);
+                rbs[i].setText(optionText);
+                rbs[i].setVisibility(optionText.isEmpty() ? View.GONE : View.VISIBLE);
                 rbs[i].setBackgroundResource(R.drawable.bg_option);
                 rbs[i].refreshDrawableState();
                 rbs[i].jumpDrawablesToCurrentState();
             }
             if (answers[index] >= 0 && answers[index] < 4) {
-                rbs[answers[index]].setChecked(true);
+                for (int i = 0; i < 4; i++) {
+                    if (perm[index][i] == answers[index]) {
+                        rbs[i].setChecked(true);
+                        break;
+                    }
+                }
             }
             bindingQuestion = false;
         }
@@ -263,6 +379,7 @@ public class QuizActivity extends AppCompatActivity {
         // Phần nghe: ẩn script, chỉ có nút phát. Phần đọc/viết: hiện đoạn văn hoặc tiêu chí.
         boolean listening = SKILL_LISTENING.equals(q.getSkill());
         btnPlay.setVisibility(listening ? View.VISIBLE : View.GONE);
+        if (listening) updatePlayLabel();
         boolean showText = !listening && q.getPassage() != null && !q.getPassage().isEmpty();
         tvPassage.setVisibility(showText ? View.VISIBLE : View.GONE);
         cardPassage.setVisibility(showText ? View.VISIBLE : View.GONE);

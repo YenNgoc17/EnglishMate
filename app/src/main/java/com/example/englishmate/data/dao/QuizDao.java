@@ -30,15 +30,23 @@ public interface QuizDao {
     @Query("SELECT * FROM quiz_questions WHERE examId = '' AND (:topic = 'ALL' OR topic = :topic) ORDER BY RANDOM() LIMIT :limit")
     List<QuizQuestion> getRandomQuestions(String topic, int limit);
 
-    @Query("SELECT COUNT(*) FROM quiz_questions WHERE examId LIKE 'FULL_%'")
-    int countFullExamQuestions();
+    // Đề thi thử TOEIC_* / IELTS_*
+    @Query("SELECT COUNT(*) FROM quiz_questions WHERE examId = :examId")
+    int countByExam(String examId);
+
+    @Query("SELECT COUNT(DISTINCT examId) FROM quiz_questions WHERE examId LIKE 'TOEIC_%' OR examId LIKE 'IELTS_%'")
+    int countExams();
+
+    // Xóa bộ đề cũ (FULL_*) bị lỗi trùng câu từ các phiên bản trước
+    @Query("DELETE FROM quiz_questions WHERE examId LIKE 'FULL_%'")
+    void deleteLegacyExamQuestions();
 
     // Câu của một đề thi, đúng thứ tự
     @Query("SELECT * FROM quiz_questions WHERE examId = :examId ORDER BY examOrder ASC")
     List<QuizQuestion> getQuestionsByExam(String examId);
 
-    // Danh sách mã đề có sẵn cho một kỹ năng + trình độ
-    @Query("SELECT DISTINCT examId FROM quiz_questions WHERE level = :level AND examId LIKE 'FULL_%' ORDER BY examId ASC")
+    // Danh sách mã đề thi thử có sẵn cho một trình độ
+    @Query("SELECT DISTINCT examId FROM quiz_questions WHERE level = :level AND (examId LIKE 'TOEIC_%' OR examId LIKE 'IELTS_%') ORDER BY examId ASC")
     List<String> getExamIdsForLevel(String level);
 
     @Query("SELECT * FROM quiz_questions WHERE id IN (:ids)")

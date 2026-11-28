@@ -18,12 +18,12 @@ import com.example.englishmate.util.UiUtils;
 import com.google.android.material.appbar.MaterialToolbar;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
-/** Danh sách đề tổng hợp đủ bốn kỹ năng theo trình độ. */
+/** Danh sách đề thi thử (TOEIC / IELTS) theo trình độ. Thứ tự đề được trộn ngẫu nhiên mỗi lần mở. */
 public class ExamListActivity extends AppCompatActivity {
     private String level;
-    private int minutes;
     private final List<String> examIds = new ArrayList<>();
     private final List<String> examTitles = new ArrayList<>();
 
@@ -34,14 +34,13 @@ public class ExamListActivity extends AppCompatActivity {
 
         level = getIntent().getStringExtra(Constants.EXTRA_LEVEL);
         if (level == null) level = Constants.EXAM_LEVELS[0];
-        minutes = ExamCatalog.minutesForLevel(level);
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setNavigationOnClickListener(v -> finish());
-        toolbar.setTitle("Đề tổng hợp · " + level);
+        toolbar.setTitle("Đề thi thử · " + level);
         ((TextView) findViewById(R.id.tvInfo)).setText(
-                "Mỗi đề có 100 câu, gồm Listening, Speaking, Reading và Writing trong cùng một lượt làm bài. Thời gian: "
-                        + minutes + " phút.");
+                "Đề kiểu TOEIC (Nghe + Đọc) và IELTS (Nghe + Đọc + Viết), có tính giờ và tự nộp bài khi hết giờ. "
+                        + "Thứ tự đề được trộn mỗi lần mở; thứ tự câu hỏi và đáp án cũng được xáo mỗi lần làm.");
 
         ListView list = findViewById(R.id.lvExams);
         TextView empty = findViewById(R.id.tvEmpty);
@@ -52,8 +51,8 @@ public class ExamListActivity extends AppCompatActivity {
             Intent intent = new Intent(this, QuizActivity.class);
             intent.putExtra(Constants.EXTRA_EXAM_ID, examId);
             intent.putExtra(Constants.EXTRA_LEVEL, level);
-            intent.putExtra(Constants.EXTRA_MINUTES, minutes);
-            intent.putExtra(Constants.EXTRA_TOPIC, "Đề tổng hợp " + examNumber(examId) + " · " + level);
+            intent.putExtra(Constants.EXTRA_MINUTES, ExamCatalog.minutesFor(examId));
+            intent.putExtra(Constants.EXTRA_TOPIC, ExamCatalog.title(examId, level));
             startActivity(intent);
         });
 
@@ -61,18 +60,15 @@ public class ExamListActivity extends AppCompatActivity {
             examIds.clear();
             examTitles.clear();
             if (ids != null) {
-                for (String id : ids) {
+                List<String> shuffled = new ArrayList<>(ids);
+                Collections.shuffle(shuffled);
+                for (String id : shuffled) {
                     examIds.add(id);
-                    examTitles.add("Đề tổng hợp " + examNumber(id)
-                            + "\n100 câu · Nghe · Nói · Đọc · Viết     •     " + minutes + " phút");
+                    examTitles.add(ExamCatalog.title(id, level) + "\n" + ExamCatalog.description(id));
                 }
             }
             adapter.notifyDataSetChanged();
             empty.setVisibility(examIds.isEmpty() ? View.VISIBLE : View.GONE);
         });
-    }
-
-    private static String examNumber(String id) {
-        return id.substring(id.lastIndexOf('_') + 1);
     }
 }

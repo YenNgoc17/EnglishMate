@@ -14,10 +14,12 @@ import com.example.englishmate.R;
 import com.example.englishmate.data.entity.QuizQuestion;
 import com.example.englishmate.data.repository.EnglishRepository;
 import com.example.englishmate.util.Constants;
+import com.example.englishmate.util.ExamCatalog;
 import com.example.englishmate.util.UiUtils;
 import com.google.android.material.appbar.MaterialToolbar;
 
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
 
@@ -79,6 +81,7 @@ public class ResultActivity extends AppCompatActivity {
             int mcqTotal = 0;
             int correct = 0;
             boolean hasEssay = false;
+            Map<String, int[]> sections = new LinkedHashMap<>(); // phần thi -> {số câu đúng, tổng số câu}
 
             for (int i = 0; i < total; i++) {
                 QuizQuestion q = map.get(ids[i]);
@@ -104,6 +107,10 @@ public class ResultActivity extends AppCompatActivity {
                     int chosen = answers[i];
                     boolean isCorrect = chosen == q.getCorrectIndex();
                     if (isCorrect) correct++;
+                    int[] st = sections.get(q.getTopic());
+                    if (st == null) { st = new int[2]; sections.put(q.getTopic(), st); }
+                    st[1]++;
+                    if (isCorrect) st[0]++;
                     String chosenText = chosen >= 0 && chosen < 4 ? q.getOption(chosen) : "(chưa trả lời)";
                     tvYour.setText((isCorrect ? "✓ Bạn chọn: " : "✗ Bạn chọn: ") + chosenText);
                     tvYour.setTextColor(Color.parseColor(isCorrect ? "#2E7D32" : "#C62828"));
@@ -129,6 +136,7 @@ public class ResultActivity extends AppCompatActivity {
             String summary = "Trắc nghiệm đúng " + correct + "/" + mcqTotal + " câu  •  "
                     + formatDuration(duration);
             if (examMode && minutes > 0) summary += "  •  giới hạn " + minutes + " phút";
+            if (examMode) summary += "\n" + ExamCatalog.estimate(examId, correct, mcqTotal);
             ((TextView) findViewById(R.id.tvSummary)).setText(summary);
 
             String fb;
@@ -136,6 +144,14 @@ public class ResultActivity extends AppCompatActivity {
             else if (score >= 5) fb = "Khá tốt! Xem lại các câu sai bên dưới nhé.";
             else fb = "Cần ôn tập thêm. Đừng nản, hãy học lại rồi thử lại.";
             if (hasEssay) fb += " Phần viết: so sánh bài của bạn với bài mẫu và tiêu chí chấm.";
+            if (examMode && !sections.isEmpty()) {
+                StringBuilder sb = new StringBuilder(fb).append("\n\nKết quả theo từng phần:");
+                for (Map.Entry<String, int[]> e : sections.entrySet()) {
+                    sb.append("\n• ").append(e.getKey()).append(": ")
+                            .append(e.getValue()[0]).append("/").append(e.getValue()[1]);
+                }
+                fb = sb.toString();
+            }
             ((TextView) findViewById(R.id.tvFeedback)).setText(fb);
         });
     }

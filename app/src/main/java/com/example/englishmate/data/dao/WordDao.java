@@ -64,6 +64,18 @@ public interface WordDao {
     void deleteCustomWords();
 
 
+    // ---- Seed nhanh / sửa dữ liệu ----
+    /** Toàn bộ từ đã có (chữ thường) - một truy vấn thay cho hàng nghìn lần countByWord khi mở app. */
+    @Query("SELECT LOWER(word) FROM words")
+    List<String> allWordKeys();
+
+    /** > 0 nếu máy còn dữ liệu cũ bị gán sai loại từ (department từng bị ghi là adjective). */
+    @Query("SELECT COUNT(*) FROM words WHERE isCustom = 0 AND LOWER(word) = 'department' AND partOfSpeech = 'adjective'")
+    int hasOutdatedPartOfSpeech();
+
+    @Query("UPDATE words SET partOfSpeech = :pos, example = :example WHERE LOWER(word) = LOWER(:word) AND isCustom = 0")
+    int fixPartOfSpeech(String word, String pos, String example);
+
     // ---- Phiên âm ----
     /** Số từ có sẵn (không phải từ do người dùng thêm) mà chưa có phiên âm. */
     @Query("SELECT COUNT(*) FROM words WHERE isCustom = 0 AND (pronunciation IS NULL OR TRIM(pronunciation) = '')")

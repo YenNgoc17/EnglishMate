@@ -117,10 +117,10 @@ public abstract class AppDatabase extends RoomDatabase {
             if (database == null) return;
 
             database.runInTransaction(() -> {
-                // Nội dung gốc + nội dung bổ sung
-                java.util.List<Word> words = new java.util.ArrayList<>(SeedDataExtra.words());
-                for (Word word : words) {
-                    if (database.wordDao().countByWord(word.getWord()) == 0) {
+                // Từ vựng: lấy danh sách từ đã có bằng 1 truy vấn rồi chỉ thêm từ còn thiếu
+                java.util.Set<String> have = new java.util.HashSet<>(database.wordDao().allWordKeys());
+                for (Word word : SeedDataExtra.words()) {
+                    if (have.add(word.getWord().toLowerCase(java.util.Locale.ROOT))) {
                         database.wordDao().insert(word);
                     }
                 }
@@ -131,17 +131,36 @@ public abstract class AppDatabase extends RoomDatabase {
                         database.wordDao().fillPronunciation(e.getKey(), e.getValue());
                     }
                 }
+                // Sửa loại từ / câu ví dụ đã lưu sai ở các phiên bản trước (chạy đúng một lần)
+                if (database.wordDao().hasOutdatedPartOfSpeech() > 0) {
+                    for (Word w : VocabularyExpansion.words()) {
+                        database.wordDao().fixPartOfSpeech(w.getWord(), w.getPartOfSpeech(), w.getExample());
+                    }
+                }
                 java.util.List<Lesson> lessons = new java.util.ArrayList<>(SeedDataExtra.lessons());
                 for (Lesson lesson : lessons) {
                     if (database.lessonDao().countByTitle(lesson.getTitle()) == 0) {
                         database.lessonDao().insert(lesson);
                     }
                 }
-                java.util.List<QuizQuestion> questions = new java.util.ArrayList<>(SeedDataExtra.questions());
-                questions.addAll(ExamSeed.questions());
-                for (QuizQuestion question : questions) {
+                // Câu luyện nhanh (không thuộc đề thi)
+                for (QuizQuestion question : SeedDataExtra.questions()) {
                     if (database.quizDao().countByQuestion(question.getQuestion()) == 0) {
                         database.quizDao().insertQuestion(question);
+                    }
+                }
+                // Đề thi thử TOEIC / IELTS: xóa bộ đề cũ bị lỗi, rồi nạp đề nào chưa có.
+                // Không lọc trùng theo nội dung câu hỏi vì nhiều đề có thể dùng chung một câu.
+                database.quizDao().deleteLegacyExamQuestions();
+                if (database.quizDao().countExams() < ExamSeed.EXAM_COUNT) {
+                    java.util.Map<String, java.util.List<QuizQuestion>> exams = new java.util.LinkedHashMap<>();
+                    for (QuizQuestion q : ExamSeed.questions()) {
+                        exams.computeIfAbsent(q.getExamId(), k -> new java.util.ArrayList<>()).add(q);
+                    }
+                    for (java.util.Map.Entry<String, java.util.List<QuizQuestion>> e : exams.entrySet()) {
+                        if (database.quizDao().countByExam(e.getKey()) == 0) {
+                            database.quizDao().insertQuestions(e.getValue());
+                        }
                     }
                 }
             });

@@ -37,24 +37,116 @@ public final class VocabularyExpansion {
             String word = pair[0].trim();
             if (!seen.add(word.toLowerCase(java.util.Locale.ROOT))) continue;
             String meaning = pair[1].trim();
-            String pos = baseVerbs ? "verb" : guessPartOfSpeech(word);
+            String pos = baseVerbs ? "verb" : partOfSpeech(word);
             String topic = topicForWord(word);
-            String example;
-            if ("verb".equals(pos)) example = "People often " + word + " in everyday situations.";
-            else if ("adjective".equals(pos)) example = "The situation is " + word + ".";
-            else if ("adverb".equals(pos)) example = "She explained it " + word + ".";
-            else example = "The " + word + " is important in everyday life.";
+            initLookups();
+            String example = exampleMap.get(word.toLowerCase(java.util.Locale.ROOT));
+            if (example == null) {
+                if ("verb".equals(pos)) example = "People often " + word + " in everyday situations.";
+                else if ("adjective".equals(pos)) example = "I would describe it as " + word + ".";
+                else if ("adverb".equals(pos)) example = "She explained it " + word + ".";
+                else example = "The " + word + " is important in everyday life.";
+            }
             out.add(new Word(word, pronunciation(word), pos, meaning, example, topic, false));
         }
     }
 
-    private static String guessPartOfSpeech(String word) {
-        if (word.endsWith("ly")) return "adverb";
-        if (word.endsWith("en") || word.endsWith("ify") || word.endsWith("ise") || word.endsWith("ize") || word.endsWith("fy")) return "verb";
-        if (word.endsWith("able") || word.endsWith("ible") || word.endsWith("al") || word.endsWith("ful")
-                || word.endsWith("less") || word.endsWith("ous") || word.endsWith("ive") || word.endsWith("ic")
-                || word.endsWith("ant") || word.endsWith("ent") || word.endsWith("ary") || word.endsWith("ory")) return "adjective";
-        return "noun";
+    // ---- Loại từ: theo danh sách (không còn đoán theo đuôi từ). Từ không nằm trong 4 nhóm này là danh từ. ----
+    private static final String ADJECTIVES =
+            "active,additional,available,beneficial,capable,careful,competitive,confident,convenient,creative,critical,"
+                    + "current,effective,efficient,essential,flexible,formal,frequent,global,independent,innovative,international,"
+                    + "local,necessary,ordinary,practical,professional,public,reasonable,recent,relevant,reliable,responsible,serious,"
+                    + "specific,successful,suitable,traditional,typical,useful,valuable,various,academic,administrative,aesthetic,"
+                    + "affordable,ambitious,ancient,annual,anxious,apparent,argumentative,artificial,athletic,attractive,automatic,"
+                    + "biological,budgetary,cautious,cheerful,clinical,coastal,collective,colonial,colourful,communicative,"
+                    + "comparative,compatible,competent,comprehensive,conceptual,congressional,conscientious,conscious,delightful,"
+                    + "democratic,demographic,dental,dependable,desirable,diagnostic,diplomatic,disastrous,disciplinary,disruptive,"
+                    + "distant,distinctive,doubtful,dramatic,durable,dynamic,economical,effortless,electoral,electric,electrical,"
+                    + "electronic,elegant,elementary,domestic,dominant,accurate,appropriate,aware,brief,challenging,experienced,"
+                    + "familiar,major,modern,particular,regular,similar,absolute,abstract,adequate,alert,alike,armed,ashamed,average,"
+                    + "award-winning,awkward,beloved,bitter,blind,bold,brand-new,charming,cloudy,combined,compact,compassionate,"
+                    + "delicate,delighted,dense,determined,devastating,devoted,differing,disabled,disappointed,disappointing,disputed,"
+                    + "distinct,distinguished,distressed,diverse,divine,divorced,eager,elaborate";
+    private static final String ADVERBS =
+            "widely,approximately,certainly,clearly,currently,especially,eventually,exactly,extremely,gradually,immediately,"
+                    + "increasingly,mainly,particularly,probably,recently,significantly,temporarily,thoroughly,unfortunately,usually,"
+                    + "abroad,afterward,therefore";
+    private static final String EXTRA_VERBS =
+            "advertise,arise,civilize,clarify,classify,compromise,digitalize,diversify,dramatize,conceal,bless,derive,"
+                    + "accumulate,acquire,adapt,adjust,adopt,advocate,amend,amuse,anticipate,assemble,assist,associate,assume,assure,"
+                    + "attach,attend,beg,behave,bet,blame,blend,blink,boost,bother,brainstorm,breathe,broadcast,cater,chase,chop,"
+                    + "combat,commute,compensate,compile,compute,condemn,confess,confine,confront,congratulate,conquer,deteriorate,"
+                    + "devastate,devote,diagnose,differ,disappoint,disclose,disrupt,distinguish,distract,distribute,disturb,divert,"
+                    + "divorce,dominate,elect";
+    private static final String PREPOSITIONS =
+            "alongside,beneath,beside,despite,concerning";
+
+    // Câu ví dụ riêng cho những từ mà câu mẫu không tự nhiên (trạng từ, giới từ, danh từ số nhiều...).
+    private static final String EXAMPLES =
+            "widely|English is widely spoken around the world.\n"
+                    + "approximately|The trip takes approximately two hours.\n"
+                    + "certainly|I will certainly be there on time.\n"
+                    + "clearly|Please speak clearly.\n"
+                    + "currently|She is currently working abroad.\n"
+                    + "especially|I like fruit, especially mangoes.\n"
+                    + "eventually|He eventually found a good job.\n"
+                    + "exactly|That is exactly what I need.\n"
+                    + "extremely|The exam was extremely difficult.\n"
+                    + "gradually|The weather is gradually getting warmer.\n"
+                    + "immediately|Please call me immediately.\n"
+                    + "increasingly|Online shopping is increasingly popular.\n"
+                    + "mainly|The audience was mainly students.\n"
+                    + "particularly|It is particularly cold today.\n"
+                    + "probably|It will probably rain tomorrow.\n"
+                    + "recently|I recently moved to a new city.\n"
+                    + "significantly|Prices have risen significantly.\n"
+                    + "temporarily|The shop is temporarily closed.\n"
+                    + "thoroughly|Please clean the room thoroughly.\n"
+                    + "unfortunately|Unfortunately, the flight was cancelled.\n"
+                    + "usually|I usually wake up at six.\n"
+                    + "abroad|She studied abroad for two years.\n"
+                    + "afterward|We had lunch and went for a walk afterward.\n"
+                    + "therefore|It was raining; therefore, we stayed at home.\n"
+                    + "alongside|He walked alongside his friend.\n"
+                    + "beneath|The keys are beneath the table.\n"
+                    + "beside|She sat beside me.\n"
+                    + "despite|We went out despite the rain.\n"
+                    + "concerning|I have a question concerning the schedule.\n"
+                    + "alike|The twins look alike.\n"
+                    + "particular|She has a particular interest in music.\n"
+                    + "major|Traffic is a major problem in big cities.\n"
+                    + "aware|Are you aware of the new rule?\n"
+                    + "earnings|Her earnings are higher this year.\n"
+                    + "bacteria|Some bacteria are harmful.\n"
+                    + "cattle|The cattle are in the field.\n"
+                    + "compact|This compact camera fits in my pocket.\n"
+                    + "average|The average price is ten dollars.\n";
+
+    private static java.util.Map<String, String> posMap;
+    private static java.util.Map<String, String> exampleMap;
+
+    private static synchronized void initLookups() {
+        if (posMap != null) return;
+        posMap = new java.util.HashMap<>();
+        exampleMap = new java.util.HashMap<>();
+        putAll("adjective", ADJECTIVES);
+        putAll("adverb", ADVERBS);
+        putAll("verb", EXTRA_VERBS);
+        putAll("preposition", PREPOSITIONS);
+        for (String row : EXAMPLES.split("\\n")) {
+            String[] kv = row.split("\\|", 2);
+            if (kv.length == 2) exampleMap.put(kv[0].trim().toLowerCase(java.util.Locale.ROOT), kv[1].trim());
+        }
+    }
+
+    private static void putAll(String pos, String csv) {
+        for (String w : csv.split(",")) posMap.put(w.trim().toLowerCase(java.util.Locale.ROOT), pos);
+    }
+
+    private static String partOfSpeech(String word) {
+        initLookups();
+        String pos = posMap.get(word.trim().toLowerCase(java.util.Locale.ROOT));
+        return pos == null ? "noun" : pos;
     }
 
     private static String topicForWord(String word) {
