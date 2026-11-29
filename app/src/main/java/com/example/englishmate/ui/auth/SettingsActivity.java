@@ -34,8 +34,17 @@ public class SettingsActivity extends AppCompatActivity {
                 prefs.edit().putBoolean("auto_speech", isChecked).apply());
 
         SwitchMaterial swDailyRemind = findViewById(R.id.swDailyRemind);
-        swDailyRemind.setChecked(false);
-        swDailyRemind.setEnabled(false);   // chưa có chức năng nhắc, tạm khóa
+        swDailyRemind.setEnabled(true);
+        swDailyRemind.setChecked(prefs.getBoolean("daily_remind", false));
+        swDailyRemind.setOnCheckedChangeListener((btn, isChecked) -> {
+                    prefs.edit().putBoolean("daily_remind", isChecked).apply();
+                    if (isChecked) {
+                        Toast.makeText(this, "Nhắc nhở đã được bật", Toast.LENGTH_SHORT).show();
+                    } else {
+                        Toast.makeText(this, "Nhắc nhở đã được tắt", Toast.LENGTH_SHORT).show();
+                    }
+                });
+
 
         // Mục Điều khoản & Chính sách
         findViewById(R.id.rowTerms).setOnClickListener(v ->

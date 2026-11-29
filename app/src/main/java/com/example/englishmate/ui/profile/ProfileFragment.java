@@ -189,45 +189,74 @@ public class ProfileFragment extends Fragment {
     private void saveAvatarImageLocally(android.net.Uri uri) {
         try {
             java.io.InputStream inputStream = requireContext().getContentResolver().openInputStream(uri);
-            java.io.File file = new java.io.File(requireContext().getFilesDir(), "avatar_user.jpg");
-            java.io.FileOutputStream outputStream = new java.io.FileOutputStream(file);
-
-            byte[] buffer = new byte[1024];
-            int length;
-            while ((length = inputStream.read(buffer)) > 0) {
-                outputStream.write(buffer, 0, length);
+            android.graphics.Bitmap originalBitmap = android.graphics.BitmapFactory.decodeStream(inputStream);
+            if (inputStream != null) inputStream.close();
+            if (originalBitmap == null) {
+                Toast.makeText(requireContext(), "Không thể đọc ảnh.", Toast.LENGTH_SHORT).show();
+                return;
             }
-            outputStream.close();
-            inputStream.close();
 
-            displayAvatar(file.getAbsolutePath());
+            int size = 160;
+            android.graphics.Bitmap scaledBitmap = android.graphics.Bitmap.createScaledBitmap(originalBitmap, size, size, true);
+
+            java.io.ByteArrayOutputStream byteArrayOutputStream = new java.io.ByteArrayOutputStream();
+            scaledBitmap.compress(android.graphics.Bitmap.CompressFormat.JPEG, 70, byteArrayOutputStream);
+            byte[] byteArray = byteArrayOutputStream.toByteArray();
+
+            String base64Image = android.util.Base64.encodeToString(byteArray, android.util.Base64.NO_WRAP);
+
+            imgAvatar.setImageBitmap(scaledBitmap);
+            imgAvatar.setVisibility(View.VISIBLE);
+            tvAvatarLetter.setVisibility(View.GONE);
 
             if (currentProfile != null) {
-                currentProfile.avatarUrl = file.getAbsolutePath();
-                authManager.updateUserProfile(currentProfile, null);
-                Toast.makeText(requireContext(), "Đã cập nhật ảnh đại diện!", Toast.LENGTH_SHORT).show();
+                currentProfile.avatarUrl = base64Image;
+                authManager.updateUserProfile(currentProfile, new AuthManager.AuthCallBack() {
+                            @Override
+                            public void onSuccess() {
+                                Toast.makeText(requireContext(), "Đã cập nhật ảnh đại diện!", Toast.LENGTH_SHORT).show();
+                        }
+                        @Override
+                        public void onFailure(String errorMessage) {
+                            Toast.makeText(requireContext(), "Lỗi khi lưu ảnh: " + errorMessage, Toast.LENGTH_SHORT).show();
+                        }
+                    });
             }
         } catch (Exception e) {
-            Toast.makeText(requireContext(), "Lỗi khi lưu ảnh: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), "Lỗi khi xử lý ảnh: " + e.getMessage(), Toast.LENGTH_SHORT).show();
         }
     }
 
-    private void displayAvatar(String imagePath) {
-        if (imagePath != null && !imagePath.isEmpty()) {
-            java.io.File file = new java.io.File(imagePath);
-            if (file.exists()) {
-                android.graphics.Bitmap bitmap = decodeSampled(file.getAbsolutePath(), 512);
-                imgAvatar.setImageBitmap(bitmap);
-                imgAvatar.setVisibility(View.VISIBLE);
-                tvAvatarLetter.setVisibility(View.GONE);
-                return;
+    private void displayAvatar(String avatarData) {
+        if (avatarData != null && !avatarData.isEmpty()) {
+            try {
+                byte[] decodedString = android.util.Base64.decode(avatarData, android.util.Base64.DEFAULT);
+                android.graphics.Bitmap decodedBitmap = android.graphics.BitmapFactory.decodeByteArray(decodedString, 0, decodedString.length);
+                if (decodedBitmap != null) {
+                    imgAvatar.setImageBitmap(decodedBitmap);
+                    imgAvatar.setVisibility(View.VISIBLE);
+                    tvAvatarLetter.setVisibility(View.GONE);
+                    return;
+                }
+            } catch (Exception e) {
+                java.io.File file = new java.io.File(avatarData);
+                if (file.exists()) {
+                    android.graphics.Bitmap bitmap = decodeSampled(file.getAbsolutePath(), 160);
+                    if (bitmap == null) {
+                        imgAvatar.setImageBitmap(bitmap);
+                        imgAvatar.setVisibility(View.VISIBLE);
+                        tvAvatarLetter.setVisibility(View.GONE);
+                        return;
+                    }
+                }
             }
         }
         imgAvatar.setVisibility(View.GONE);
         tvAvatarLetter.setVisibility(View.VISIBLE);
     }
 
-    /** Đọc ảnh đã thu nhỏ để đỡ tốn bộ nhớ. */
+
+    // Đọc ảnh đã thu nhỏ để đỡ tốn bộ nhớ
     private android.graphics.Bitmap decodeSampled(String path, int reqSize) {
         android.graphics.BitmapFactory.Options o = new android.graphics.BitmapFactory.Options();
         o.inJustDecodeBounds = true;                       // chỉ đọc kích thước
