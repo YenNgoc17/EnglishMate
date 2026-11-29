@@ -45,4 +45,11 @@ public interface LessonDao {
     @Query("UPDATE lessons SET isCompleted = 0")
     void resetProgress();
 
+    // ---- Đồng bộ đầy đủ lên Firestore (FullSyncManager) ----
+    @Query("SELECT title FROM lessons WHERE isCompleted = 1")
+    List<String> completedTitles();
+
+    @Query("UPDATE lessons SET isCompleted = 1 WHERE title IN (:titles)")
+    int markCompletedByTitles(List<String> titles);
+
 }

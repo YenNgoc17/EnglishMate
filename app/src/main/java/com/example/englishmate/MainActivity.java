@@ -10,6 +10,7 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 
 import com.example.englishmate.data.AuthManager;
+import com.example.englishmate.data.sync.FullSyncManager;
 import com.example.englishmate.ui.auth.LoginActivity;
 import com.example.englishmate.ui.category.CategoryFragment;
 import com.example.englishmate.ui.common.AiHubFragment;
@@ -198,4 +199,24 @@ public class MainActivity extends AppCompatActivity {
 
     /** Hiền: AI Tutor và Bài tập AI là 2 Activity riêng, tab chỉ là cửa vào. */
     private Fragment createAiTutor(String context) { return AiHubFragment.newInstance(context); }
+
+    // ------------------------------------------------------------------
+    //  Đồng bộ dữ liệu học với tài khoản (Firestore)
+    // ------------------------------------------------------------------
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        // Nếu lần đăng nhập trước chưa khôi phục được (mất mạng...), thử lại ở đây
+        if (AuthManager.getInstance().isLoggedIn()) {
+            FullSyncManager.restoreIfNeeded(this, null);
+        }
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        // Tự lưu khi người dùng rời app; chỉ gửi nếu dữ liệu đã đổi so với lần gửi trước
+        FullSyncManager.pushSilently(this);
+    }
 }

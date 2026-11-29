@@ -19,10 +19,10 @@ EnglishMate là ứng dụng học tiếng Anh trên nền tảng Android, đư�
 - **Bài kiểm tra:** Làm quiz từ vựng và ngữ pháp, luyện đề theo trình độ, chấm điểm, xem đáp án và giải thích.
 - **Luyện kỹ năng:** Luyện nghe, đọc, viết; bài viết có thể gửi cho AI để nhận xét.
 - **AI Tutor:**
-   - *Luyện hội thoại với Nova:* trò chuyện tiếng Anh với gia sư AI bằng giọng nói hoặc văn bản, có góp ý ngữ pháp và bản dịch.
-   - *Bài tập do AI tạo:* chọn chủ đề, trình độ và số câu để AI tạo bộ câu hỏi trắc nghiệm.
-   - *Trợ lý học tập thông minh (AI Agent):* trợ lý tự xem tiến độ, lịch sử làm bài và kho từ vựng của người dùng, sau đó gợi ý và thực hiện các thao tác như chọn từ cần ôn, đánh dấu yêu thích, thêm từ mới (xem mục 4).
-- **Tiến độ học tập:** Theo dõi kết quả học tập, lịch sử làm bài, và đồng bộ bản tóm tắt tiến độ lên Firestore theo từng tài khoản.
+    - *Luyện hội thoại với Nova:* trò chuyện tiếng Anh với gia sư AI bằng giọng nói hoặc văn bản, có góp ý ngữ pháp và bản dịch.
+    - *Bài tập do AI tạo:* chọn chủ đề, trình độ và số câu để AI tạo bộ câu hỏi trắc nghiệm.
+    - *Trợ lý học tập thông minh (AI Agent):* trợ lý tự xem tiến độ, lịch sử làm bài và kho từ vựng của người dùng, sau đó gợi ý và thực hiện các thao tác như chọn từ cần ôn, đánh dấu yêu thích, thêm từ mới (xem mục 4).
+- **Tiến độ học tập:** Theo dõi kết quả học tập và lịch sử làm bài. Toàn bộ dữ liệu học (từ đã thuộc, từ yêu thích, từ tự thêm, bài đã hoàn thành, lịch sử làm bài) được đồng bộ lên Firestore theo từng tài khoản, tự lưu khi đăng xuất hoặc rời app và tự khôi phục khi đăng nhập lại, kể cả trên thiết bị khác.
 - **Điều khoản và Chính sách:** Hiển thị nội dung điều khoản sử dụng và chính sách của ứng dụng.
 
 ## 3. Cấu trúc và kiến trúc hệ thống
@@ -33,7 +33,7 @@ EnglishMate là ứng dụng học tiếng Anh trên nền tảng Android, đư�
 - **Repository:** Trung gian xử lý và quản lý dữ liệu.
 - **Room Database:** Lưu trữ dữ liệu học tập trên thiết bị (từ vựng, bài học, câu hỏi, lịch sử làm bài).
 - **Content Provider:** Cung cấp dữ liệu học tập qua giao diện chuẩn của Android, được dùng bởi AI Agent và có thể được ứng dụng khác truy cập khi có quyền.
-- **Firebase:** Quản lý tài khoản, hồ sơ và thông tin tiến độ được đồng bộ.
+- **Firebase:** Quản lý tài khoản và lưu bản sao dữ liệu học của từng người dùng (`FullSyncManager`).
 - **Spring Boot Backend:** Tiếp nhận yêu cầu từ ứng dụng và kết nối với Gemini API.
 
 Luồng kết nối AI:
@@ -48,7 +48,7 @@ Các lớp dữ liệu và dịch vụ trong ứng dụng:
 |---|---|---|
 | Dữ liệu cục bộ | Room (SQLite) | Từ vựng, ngữ pháp, quiz, lịch sử làm bài; có thêm, sửa, xoá |
 | Chia sẻ dữ liệu | Content Provider | Truy cập từ vựng, lịch sử và thống kê qua `ContentResolver` |
-| Dữ liệu đám mây | Firebase Auth, Firestore | Tài khoản và tiến độ theo từng người dùng |
+| Dữ liệu đám mây | Firebase Auth, Firestore | Tài khoản; sao lưu và khôi phục dữ liệu học theo từng người dùng |
 | Dịch vụ phía server | Spring Boot | Tạo bài tập, dịch, chấm bài viết, cấp token hội thoại, AI Agent |
 | Trí tuệ nhân tạo | Gemini API | Hội thoại giọng nói, sinh nội dung, function calling |
 
@@ -251,7 +251,7 @@ Gợi ý kiểm tra nhanh Content Provider và AI Agent:
 - Không chia sẻ file chứa thông tin bí mật của Firebase hoặc các dịch vụ bên ngoài.
 - Backend cần được khởi động trước khi sử dụng các chức năng yêu cầu kết nối AI (AI Tutor, bài tập AI, trợ lý học tập, nhận xét bài viết).
 - Địa chỉ BASE_URL cần được cấu hình phù hợp với môi trường chạy.
-- Dữ liệu học tập cục bộ được quản lý thông qua Room Database; Firestore chỉ lưu hồ sơ và bản tóm tắt tiến độ theo từng tài khoản.
+- Dữ liệu học tập cục bộ được quản lý thông qua Room Database. Khi đăng xuất, ứng dụng lưu toàn bộ dữ liệu học lên Firestore (`users/{uid}/progress/data`) rồi mới xoá dữ liệu trong máy; khi đăng nhập lại, dữ liệu được khôi phục về Room. Lịch sử làm bài chỉ lưu tối đa 300 lần gần nhất; bản nháp bài viết và tiến độ bài tập AI (lưu bằng SharedPreferences) chưa được đồng bộ.
 - Backend hiện chưa có xác thực cho các endpoint AI, chỉ nên chạy trong môi trường phát triển.
 
 ## 9. Thành viên thực hiện

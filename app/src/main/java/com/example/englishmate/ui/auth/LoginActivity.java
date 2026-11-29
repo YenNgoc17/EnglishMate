@@ -12,6 +12,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.englishmate.MainActivity;
 import com.example.englishmate.R;
 import com.example.englishmate.data.AuthManager;
+import com.example.englishmate.data.sync.FullSyncManager;
 import com.example.englishmate.util.UiUtils;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
@@ -78,12 +79,18 @@ public class LoginActivity extends AppCompatActivity {
         authManager.signIn(email, password, new AuthManager.AuthCallBack() {
             @Override
             public void onSuccess() {
-                setLoading(false);
-                Toast.makeText(LoginActivity.this, "Đăng nhập thành công!", Toast.LENGTH_SHORT).show();
-                Intent intent = new Intent(LoginActivity.this, MainActivity.class);
-                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                startActivity(intent);
-                finish();
+                btnLogin.setText("Đang khôi phục dữ liệu học...");
+                // Kéo dữ liệu học đã lưu trên tài khoản về máy rồi mới vào màn hình chính
+                FullSyncManager.restoreIfNeeded(LoginActivity.this, (ok, message) -> {
+                    setLoading(false);
+                    Toast.makeText(LoginActivity.this, ok ? "Đăng nhập thành công!"
+                                    : "Đăng nhập thành công. Chưa khôi phục được dữ liệu học, ứng dụng sẽ thử lại sau.",
+                            Toast.LENGTH_SHORT).show();
+                    Intent intent = new Intent(LoginActivity.this, MainActivity.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(intent);
+                    finish();
+                });
             }
 
             @Override

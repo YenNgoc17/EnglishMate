@@ -83,4 +83,11 @@ public interface QuizDao {
     @Query("DELETE FROM quiz_results")
     void deleteAllResults();
 
+    // ---- Đồng bộ đầy đủ lên Firestore (FullSyncManager) ----
+    @Query("SELECT * FROM quiz_results ORDER BY completedAt DESC LIMIT :limit")
+    List<QuizResult> latestResultsSync(int limit);
+
+    @Query("SELECT COUNT(*) FROM quiz_results WHERE completedAt = :completedAt AND examId = :examId AND topic = :topic")
+    int countResult(long completedAt, String examId, String topic);
+
 }

@@ -63,6 +63,22 @@ public interface WordDao {
     @Query("DELETE FROM words WHERE isCustom = 1")
     void deleteCustomWords();
 
+    // ---- Đồng bộ đầy đủ lên Firestore (FullSyncManager) ----
+    @Query("SELECT LOWER(word) FROM words WHERE isLearned = 1")
+    List<String> learnedKeys();
+
+    @Query("SELECT LOWER(word) FROM words WHERE isBookmarked = 1")
+    List<String> bookmarkedKeys();
+
+    @Query("SELECT * FROM words WHERE isCustom = 1 ORDER BY id ASC")
+    List<Word> customWordsSync();
+
+    @Query("UPDATE words SET isLearned = 1 WHERE LOWER(word) IN (:keys)")
+    int markLearnedByKeys(List<String> keys);
+
+    @Query("UPDATE words SET isBookmarked = 1 WHERE LOWER(word) IN (:keys)")
+    int markBookmarkedByKeys(List<String> keys);
+
 
     // ---- Seed nhanh / sửa dữ liệu ----
     /** Toàn bộ từ đã có (chữ thường) - một truy vấn thay cho hàng nghìn lần countByWord khi mở app. */

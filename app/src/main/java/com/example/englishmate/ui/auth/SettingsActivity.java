@@ -7,6 +7,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.englishmate.R;
 import com.example.englishmate.data.AuthManager;
 import com.example.englishmate.data.repository.EnglishRepository;
+import com.example.englishmate.data.sync.FullSyncManager;
 import com.example.englishmate.util.UiUtils;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.switchmaterial.SwitchMaterial;
@@ -48,17 +49,42 @@ public class SettingsActivity extends AppCompatActivity {
                 .setTitle("Đăng xuất")
                 .setMessage("Bạn có chắc chắn muốn đăng xuất khỏi tài khoản này không?")
                 .setNegativeButton("Hủy", null)
-                .setPositiveButton("Đăng xuất", (dialog, which) -> {
-                    // Xóa dữ liệu học cục bộ, rồi đăng xuất và về màn hình Đăng nhập
-                    EnglishRepository.getInstance(this).clearUserData(() -> {
-                        authManager.signOut();
-                        Intent intent = new Intent(SettingsActivity.this, LoginActivity.class);
-                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                        startActivity(intent);
-                        finish();
-                    });
-                })
+                .setPositiveButton("Đăng xuất", (dialog, which) -> saveThenLogout())
                 .show();
+    }
+
+    /** Lưu toàn bộ dữ liệu học lên tài khoản trước; chỉ xoá dữ liệu trên máy khi đã lưu xong. */
+    private void saveThenLogout() {
+        final androidx.appcompat.app.AlertDialog saving = new MaterialAlertDialogBuilder(this)
+                .setTitle("Đang lưu dữ liệu học")
+                .setMessage("Vui lòng chờ trong giây lát...")
+                .setCancelable(false)
+                .show();
+        FullSyncManager.pushAll(this, true, (ok, message) -> {
+            saving.dismiss();
+            if (ok) {
+                finishLogout();
+                return;
+            }
+            new MaterialAlertDialogBuilder(this)
+                    .setTitle("Chưa lưu được dữ liệu học")
+                    .setMessage("Không thể lưu dữ liệu học lên tài khoản (" + message
+                            + "). Nếu vẫn đăng xuất, tiến độ chưa đồng bộ sẽ bị mất.")
+                    .setNegativeButton("Ở lại", null)
+                    .setPositiveButton("Vẫn đăng xuất", (d, w) -> finishLogout())
+                    .show();
+        });
+    }
+
+    private void finishLogout() {
+        FullSyncManager.forgetLocalState(this);   // chặn mọi lần tự gửi trong lúc đang xoá
+        EnglishRepository.getInstance(this).clearUserData(() -> {
+            authManager.signOut();
+            Intent intent = new Intent(SettingsActivity.this, LoginActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+        });
     }
 
 }
