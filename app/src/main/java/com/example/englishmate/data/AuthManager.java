@@ -1,15 +1,24 @@
 package com.example.englishmate.data;
 
 import com.example.englishmate.data.entity.UserProfile;
+import com.google.firebase.auth.AuthCredential;
+import com.google.firebase.auth.EmailAuthProvider;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.WriteBatch;
 import com.google.firebase.FirebaseNetworkException;
 import com.google.firebase.FirebaseTooManyRequestsException;
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException;
 import com.google.firebase.auth.FirebaseAuthInvalidUserException;
 import com.google.firebase.auth.FirebaseAuthUserCollisionException;
 import com.google.firebase.auth.FirebaseAuthWeakPasswordException;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class AuthManager {
     public interface AuthCallBack {
@@ -19,6 +28,11 @@ public class AuthManager {
 
     public interface ProfileCallBack {
         void onSuccess(UserProfile profile);
+        void onFailure(String errorMessage);
+    }
+
+    public interface UsersCallBack {
+        void onSuccess(List<UserProfile> users);
         void onFailure(String errorMessage);
     }
 
@@ -140,6 +154,81 @@ public class AuthManager {
                 .addOnFailureListener(error -> notifyFailure(callback, error.getMessage()));
     }
 
+    // ------------------------------------------------------------------
+    // Đổi mật khẩu: xác thực lại bằng mật khẩu hiện tại rồi mới đặt mật khẩu mới
+    // ------------------------------------------------------------------
+    public void changePassword(String currentPassword, String newPassword, AuthCallBack callback) {
+        FirebaseUser user = mAuth.getCurrentUser();
+        if (user == null || user.getEmail() == null) {
+            notifyFailure(callback, "Bạn chưa đăng nhập.");
+            return;
+        }
+        AuthCredential credential = EmailAuthProvider.getCredential(user.getEmail(), currentPassword);
+        user.reauthenticate(credential)
+                .addOnSuccessListener(r -> user.updatePassword(newPassword)
+                        .addOnSuccessListener(unused -> notifySuccess(callback))
+                        .addOnFailureListener(e -> notifyFailure(callback, toVietnamese(e, MODE_PASSWORD))))
+                .addOnFailureListener(e -> notifyFailure(callback, toVietnamese(e, MODE_PASSWORD)));
+    }
+
+    // ------------------------------------------------------------------
+    // QUYỀN ADMIN (server kiểm tra lại bằng firestore.rules, app chỉ ẩn/hiện giao diện)
+    // ------------------------------------------------------------------
+
+    /** Admin: lấy danh sách toàn bộ người dùng. */
+    public void getAllUsers(UsersCallBack callback) {
+        mFirestore.collection("users").get()
+                .addOnSuccessListener(snap -> {
+                    List<UserProfile> list = new ArrayList<>();
+                    for (DocumentSnapshot d : snap.getDocuments()) {
+                        UserProfile p = d.toObject(UserProfile.class);
+                        if (p == null) continue;
+                        if (p.userId == null || p.userId.isEmpty()) p.userId = d.getId();
+                        list.add(p);
+                    }
+                    if (callback != null) callback.onSuccess(list);
+                })
+                .addOnFailureListener(e -> {
+                    if (callback != null) {
+                        callback.onFailure(e.getMessage() != null ? e.getMessage() : "Đã xảy ra lỗi.");
+                    }
+                });
+    }
+
+    /** Admin: sửa họ tên, trình độ, mục tiêu, vai trò của một người dùng (không đụng tới ảnh đại diện). */
+    public void adminUpdateUser(String uid, String fullName, String level, int dailyGoal,
+                                String role, AuthCallBack callback) {
+        if (uid == null || uid.trim().isEmpty()) {
+            notifyFailure(callback, "UID không hợp lệ.");
+            return;
+        }
+        Map<String, Object> fields = new HashMap<>();
+        fields.put("fullName", fullName);
+        fields.put("level", level);
+        fields.put("dailyGoal", dailyGoal);
+        fields.put("role", role);
+        mFirestore.collection("users").document(uid).update(fields)
+                .addOnSuccessListener(unused -> notifySuccess(callback))
+                .addOnFailureListener(e -> notifyFailure(callback, e.getMessage()));
+    }
+
+    /**
+     * Admin: xoá hồ sơ + dữ liệu học trên Firestore của một người dùng.
+     * Lưu ý: không xoá được tài khoản đăng nhập (Firebase Auth) từ phía app; việc đó làm ở Firebase Console.
+     */
+    public void adminDeleteUserData(String uid, AuthCallBack callback) {
+        if (uid == null || uid.trim().isEmpty()) {
+            notifyFailure(callback, "UID không hợp lệ.");
+            return;
+        }
+        WriteBatch batch = mFirestore.batch();
+        batch.delete(mFirestore.collection("users").document(uid).collection("progress").document("data"));
+        batch.delete(mFirestore.collection("users").document(uid));
+        batch.commit()
+                .addOnSuccessListener(unused -> notifySuccess(callback))
+                .addOnFailureListener(e -> notifyFailure(callback, e.getMessage()));
+    }
+
     private static void notifySuccess(AuthCallBack callback) {
         if (callback != null) {
             callback.onSuccess();
@@ -152,7 +241,7 @@ public class AuthManager {
         }
     }
 
-    private static final int MODE_LOGIN = 0, MODE_SIGNUP = 1, MODE_RESET = 2;
+    private static final int MODE_LOGIN = 0, MODE_SIGNUP = 1, MODE_RESET = 2, MODE_PASSWORD = 3;
 
     /** Đổi lỗi của Firebase thành câu tiếng Việt dễ hiểu theo ngữ cảnh. */
     private static String toVietnamese(Exception e, int mode) {
@@ -172,6 +261,14 @@ public class AuthManager {
         } else if (mode == MODE_RESET) {
             if (e instanceof FirebaseAuthInvalidUserException) {
                 return "Email này chưa được đăng ký trong hệ thống!";
+            }
+        } else if (mode == MODE_PASSWORD) {
+            if (e instanceof FirebaseAuthInvalidCredentialsException
+                    || e instanceof FirebaseAuthInvalidUserException) {
+                return "Mật khẩu hiện tại không đúng!";
+            }
+            if (e instanceof FirebaseAuthWeakPasswordException) {
+                return "Mật khẩu mới quá yếu, hãy dùng ít nhất 6 ký tự.";
             }
         } else { // MODE_LOGIN
             if (e instanceof FirebaseAuthInvalidCredentialsException
