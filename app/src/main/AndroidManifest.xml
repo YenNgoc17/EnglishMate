@@ -31,6 +31,7 @@
         <activity android:name=".ui.auth.RegisterActivity" android:exported="false"/>
         <activity android:name=".ui.auth.ForgotPasswordActivity" android:exported="false"/>
         <activity android:name=".ui.auth.SettingsActivity" android:exported="false"/>
+        <activity android:name=".ui.profile.EditProfileActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateAlwaysHidden"/>
         <activity android:name=".ui.auth.TermsActivity" android:exported="false"/>
         <!--  Admin: quản lý người dùng  -->
         <activity android:name=".ui.admin.AdminUsersActivity" android:exported="false" android:windowSoftInputMode="adjustResize"/>

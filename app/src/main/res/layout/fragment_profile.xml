@@ -1,47 +1,119 @@
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#F6F7FF" android:fillViewport="true">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Hồ sơ cá nhân" android:textColor="#1E293B" android:textSize="26sp" android:textStyle="bold"/>
-        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" app:cardCornerRadius="20dp" app:cardElevation="0dp" app:strokeWidth="1dp" app:strokeColor="#E2E8F0" app:cardBackgroundColor="#FFFFFF">
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="16dp" android:gravity="center_vertical">
-                <com.google.android.material.card.MaterialCardView android:id="@+id/cardAvatar" android:layout_width="68dp" android:layout_height="68dp" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground" app:cardCornerRadius="34dp" app:cardElevation="0dp" app:strokeWidth="2dp" app:strokeColor="#0047CC" app:cardBackgroundColor="#DDE3FF">
-                    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
-                        <TextView android:id="@+id/tvAvatarLetter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:text="U" android:textColor="#0047CC" android:textSize="24sp" android:textStyle="bold"/>
-                        <ImageView android:id="@+id/imgAvatar" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:visibility="gone" android:contentDescription="Ảnh đại diện"/>
-                        <View android:layout_width="match_parent" android:layout_height="match_parent" android:background="#22000000"/>
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="2dp" android:text="Đổi" android:textSize="9sp" android:textColor="#FFFFFF" android:textStyle="bold"/>
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#F5F7FF" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Hồ sơ cá nhân" android:textColor="#172554" android:textSize="26sp"
+            android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:text="Quản lý tài khoản và hành trình học tập của bạn"
+            android:textColor="#64748B" android:textSize="13sp" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="20dp" app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="24dp" app:cardElevation="1dp" app:strokeColor="#E6EAF5" app:strokeWidth="1dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="18dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center_vertical" android:orientation="horizontal">
+                    <FrameLayout android:layout_width="76dp" android:layout_height="76dp">
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="match_parent" android:layout_height="match_parent"
+                            app:cardBackgroundColor="#E4EAFF" app:cardCornerRadius="38dp"
+                            app:cardElevation="0dp" app:strokeColor="#C7D2FE" app:strokeWidth="2dp">
+                            <TextView android:id="@+id/tvAvatarLetter" android:layout_width="match_parent"
+                                android:layout_height="match_parent" android:gravity="center" android:text="U"
+                                android:textColor="#3455C5" android:textSize="28sp" android:textStyle="bold" />
+                            <ImageView android:id="@+id/imgAvatar" android:layout_width="match_parent"
+                                android:layout_height="match_parent" android:scaleType="centerCrop"
+                                android:visibility="gone" android:contentDescription="Ảnh đại diện" />
+                        </com.google.android.material.card.MaterialCardView>
                     </FrameLayout>
-                </com.google.android.material.card.MaterialCardView>
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="16dp" android:orientation="vertical">
-                    <TextView android:id="@+id/tvProfileName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Đang tải..." android:textColor="#1E293B" android:textSize="18sp" android:textStyle="bold"/>
-                    <TextView android:id="@+id/tvProfileEmail" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="user@gmail.com" android:textColor="#64748B" android:textSize="13sp"/>
-                    <TextView android:id="@+id/tvBadgeLevel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:background="@drawable/bg_badge" android:backgroundTint="@null" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="3dp" android:paddingBottom="3dp" android:text="Trình độ: A1" android:textColor="#0047CC" android:textSize="12sp" android:textStyle="bold"/>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:id="@+id/tvProfileName" android:layout_width="match_parent"
+                            android:layout_height="wrap_content" android:text="Đang tải hồ sơ..."
+                            android:textColor="#172554" android:textSize="19sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/tvProfileEmail" android:layout_width="match_parent"
+                            android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                            android:text="email@example.com" android:textColor="#64748B" android:textSize="13sp" />
+                        <TextView android:id="@+id/tvProfileLevel" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:layout_marginTop="9dp"
+                            android:background="@drawable/bg_badge" android:paddingStart="10dp"
+                            android:paddingTop="5dp" android:paddingEnd="10dp" android:paddingBottom="5dp"
+                            android:text="A1 - Mới bắt đầu" android:textColor="#3455C5"
+                            android:textSize="12sp" android:textStyle="bold" />
+                    </LinearLayout>
                 </LinearLayout>
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnEditProfile" android:layout_width="match_parent"
+                    android:layout_height="50dp" android:layout_marginTop="18dp"
+                    android:text="Chỉnh sửa hồ sơ" android:textAllCaps="false"
+                    android:textSize="14sp" android:textStyle="bold"
+                    app:backgroundTint="#3455C5" app:cornerRadius="15dp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="Thông tin cá nhân" android:textColor="#1E293B" android:textSize="16sp" android:textStyle="bold"/>
-        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" app:cardCornerRadius="20dp" app:cardElevation="0dp" app:strokeWidth="1dp" app:strokeColor="#E2E8F0" app:cardBackgroundColor="#FFFFFF">
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
-                <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilFullName" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Họ và tên">
-                    <com.google.android.material.textfield.TextInputEditText android:id="@+id/etFullName" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPersonName|textCapWords" android:maxLength="50"/>
-                </com.google.android.material.textfield.TextInputLayout>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Email dùng để đăng nhập nên không thể thay đổi tại đây." android:textColor="#64748B" android:textSize="12sp"/>
-                <com.google.android.material.button.MaterialButton android:id="@+id/btnChangePassword" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="12dp" android:text="Đổi mật khẩu" android:textColor="#1E293B" app:strokeColor="#CBD5E1" app:cornerRadius="14dp"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="24dp" android:text="Mục tiêu học tập"
+            android:textColor="#172554" android:textSize="17sp" android:textStyle="bold" />
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="10dp" app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="20dp" app:cardElevation="0dp" app:strokeColor="#E6EAF5" app:strokeWidth="1dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center_vertical" android:orientation="horizontal">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:text="Mục tiêu mỗi ngày"
+                        android:textColor="#64748B" android:textSize="13sp" />
+                    <TextView android:id="@+id/tvProfileGoal" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="10 hoạt động mỗi ngày"
+                        android:textColor="#3455C5" android:textSize="14sp" android:textStyle="bold" />
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp"
+                    android:layout_marginTop="14dp" android:layout_marginBottom="12dp" android:background="#EEF1F8" />
+                <TextView android:id="@+id/tvProfileJoined" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="Thành viên EnglishMate"
+                    android:textColor="#64748B" android:textSize="13sp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="Mục tiêu học tập" android:textColor="#1E293B" android:textSize="16sp" android:textStyle="bold"/>
-        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" app:cardCornerRadius="20dp" app:cardElevation="0dp" app:strokeWidth="1dp" app:strokeColor="#E2E8F0" app:cardBackgroundColor="#FFFFFF">
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Trình độ tiếng Anh:" android:textColor="#64748B" android:textSize="13sp"/>
-                <Spinner android:id="@+id/spLevel" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="4dp"/>
-                <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="12dp" android:background="#F1F5F9"/>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Mục tiêu hoạt động học mỗi ngày:" android:textColor="#64748B" android:textSize="13sp"/>
-                <Spinner android:id="@+id/spGoal" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="4dp"/>
-                <ProgressBar android:id="@+id/progressBar" android:layout_width="32dp" android:layout_height="32dp" android:layout_gravity="center_horizontal" android:layout_marginTop="12dp" android:visibility="gone"/>
-                <com.google.android.material.button.MaterialButton android:id="@+id/btnSaveProfile" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="16dp" android:text="LƯU THAY ĐỔI" android:textStyle="bold" app:cornerRadius="14dp" app:backgroundTint="#0047CC"/>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="20dp" app:cardBackgroundColor="#EEF2FF"
+            app:cardCornerRadius="20dp" app:cardElevation="0dp" app:strokeWidth="0dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="18dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="✨  Trợ lý AI của bạn" android:textColor="#243B8A"
+                    android:textSize="17sp" android:textStyle="bold" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:text="Phân tích tiến độ, tìm từ cần ôn và hỗ trợ bạn quản lý việc học bằng AI Agent."
+                    android:textColor="#52618C" android:textSize="13sp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnOpenAiAgent"
+                    android:layout_width="match_parent" android:layout_height="48dp"
+                    android:layout_marginTop="12dp" android:text="Mở AI Agent" android:textAllCaps="false"
+                    android:textStyle="bold" app:backgroundTint="#3455C5" app:cornerRadius="14dp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
-        <com.google.android.material.button.MaterialButton android:id="@+id/btnOpenAiTutor" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="20dp" android:text="MỞ AI TUTOR REALTIME" android:textStyle="bold" app:cornerRadius="16dp" app:backgroundTint="#0047CC"/>
-        <com.google.android.material.button.MaterialButton android:id="@+id/btnOpenAdmin" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="12dp" android:text="QUẢN TRỊ NGƯỜI DÙNG (ADMIN)" android:textStyle="bold" android:visibility="gone" app:cornerRadius="16dp" app:backgroundTint="#1B873F"/>
-        <com.google.android.material.button.MaterialButton android:id="@+id/btnOpenSettings" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="20dp" android:text="Cài đặt &amp; Đăng xuất" android:textColor="#1E293B" app:strokeColor="#CBD5E1" app:cornerRadius="16dp"/>
+
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnOpenAdmin"
+            android:layout_width="match_parent" android:layout_height="50dp"
+            android:layout_marginTop="16dp" android:text="Quản trị người dùng"
+            android:textAllCaps="false" android:visibility="gone"
+            app:backgroundTint="#16834A" app:cornerRadius="14dp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnOpenSettings"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent" android:layout_height="50dp"
+            android:layout_marginTop="12dp" android:layout_marginBottom="20dp"
+            android:text="Cài đặt và đăng xuất" android:textAllCaps="false"
+            android:textColor="#334155" app:cornerRadius="14dp" app:strokeColor="#CBD5E1" />
     </LinearLayout>
 </ScrollView>

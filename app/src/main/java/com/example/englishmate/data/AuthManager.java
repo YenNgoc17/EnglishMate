@@ -148,8 +148,14 @@ public class AuthManager {
             return;
         }
 
+        // Người dùng chỉ được cập nhật các trường hồ sơ cho phép; không thể tự nâng role/email/UID.
+        Map<String, Object> fields = new HashMap<>();
+        fields.put("fullName", profile.fullName);
+        fields.put("level", profile.level);
+        fields.put("dailyGoal", profile.dailyGoal);
+        fields.put("avatarUrl", profile.avatarUrl != null ? profile.avatarUrl : "");
         mFirestore.collection("users").document(profile.userId)
-                .set(profile)
+                .update(fields)
                 .addOnSuccessListener(unused -> notifySuccess(callback))
                 .addOnFailureListener(error -> notifyFailure(callback, error.getMessage()));
     }

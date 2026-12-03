@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/editProfileScroll"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#F5F7FF" android:fillViewport="true"
+    android:clipToPadding="false" android:paddingBottom="24dp"
+    android:focusableInTouchMode="true" android:isScrollContainer="true"
+    android:descendantFocusability="afterDescendants">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="52dp"
+            android:gravity="center_vertical" android:orientation="horizontal">
+            <ImageButton android:id="@+id/btnBack" android:layout_width="44dp" android:layout_height="44dp"
+                android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Quay lại"
+                android:src="@drawable/ic_arrow_back" app:tint="#172554" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginStart="8dp" android:text="Chỉnh sửa hồ sơ" android:textColor="#172554"
+                android:textSize="21sp" android:textStyle="bold" />
+        </LinearLayout>
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="12dp"
+            app:cardBackgroundColor="#FFFFFF" app:cardCornerRadius="22dp" app:cardElevation="0dp"
+            app:strokeColor="#E6EAF5" app:strokeWidth="1dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center_horizontal" android:orientation="vertical" android:padding="18dp">
+                <com.google.android.material.card.MaterialCardView android:id="@+id/cardEditAvatar"
+                    android:layout_width="88dp" android:layout_height="88dp" android:clickable="true"
+                    android:focusable="true" android:foreground="?attr/selectableItemBackground"
+                    app:cardBackgroundColor="#E4EAFF" app:cardCornerRadius="44dp" app:cardElevation="0dp"
+                    app:strokeColor="#C7D2FE" app:strokeWidth="2dp">
+                    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+                        <TextView android:id="@+id/tvEditAvatarLetter" android:layout_width="match_parent"
+                            android:layout_height="match_parent" android:gravity="center" android:text="U"
+                            android:textColor="#3455C5" android:textSize="30sp" android:textStyle="bold" />
+                        <ImageView android:id="@+id/imgEditAvatar" android:layout_width="match_parent"
+                            android:layout_height="match_parent" android:scaleType="centerCrop"
+                            android:visibility="gone" android:contentDescription="Ảnh đại diện" />
+                    </FrameLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" android:text="Chạm để đổi ảnh đại diện"
+                    android:textColor="#64748B" android:textSize="12sp" />
+                <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilEditName"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp" android:hint="Họ và tên">
+                    <com.google.android.material.textfield.TextInputEditText android:id="@+id/etEditName"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:inputType="textPersonName|textCapWords" android:imeOptions="actionNext" android:maxLength="50" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp" android:text="Email" android:textColor="#64748B" android:textSize="12sp" />
+                <TextView android:id="@+id/tvEditEmail" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="3dp"
+                    android:textColor="#172554" android:textSize="15sp" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp" android:text="Trình độ tiếng Anh"
+                    android:textColor="#64748B" android:textSize="12sp" />
+                <Spinner android:id="@+id/spEditLevel" android:layout_width="match_parent"
+                    android:layout_height="50dp" android:layout_marginTop="2dp" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" android:text="Mục tiêu học mỗi ngày"
+                    android:textColor="#64748B" android:textSize="12sp" />
+                <Spinner android:id="@+id/spEditGoal" android:layout_width="match_parent"
+                    android:layout_height="50dp" android:layout_marginTop="2dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnSaveEditProfile"
+                    android:layout_width="match_parent" android:layout_height="50dp"
+                    android:layout_marginTop="18dp" android:text="Lưu thay đổi" android:textAllCaps="false"
+                    android:textStyle="bold" app:backgroundTint="#3455C5" app:cornerRadius="14dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="24dp" android:text="Bảo mật tài khoản"
+            android:textColor="#172554" android:textSize="17sp" android:textStyle="bold" />
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="10dp"
+            app:cardBackgroundColor="#FFFFFF" app:cardCornerRadius="22dp" app:cardElevation="0dp"
+            app:strokeColor="#E6EAF5" app:strokeWidth="1dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+                <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilCurrentPassword"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Mật khẩu hiện tại"
+                    app:endIconMode="password_toggle">
+                    <com.google.android.material.textfield.TextInputEditText android:id="@+id/etCurrentPassword"
+                        android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPassword" android:imeOptions="actionNext" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilNewPassword"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp"
+                    android:hint="Mật khẩu mới" app:endIconMode="password_toggle">
+                    <com.google.android.material.textfield.TextInputEditText android:id="@+id/etNewPassword"
+                        android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPassword" android:imeOptions="actionNext" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilConfirmPassword"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp"
+                    android:hint="Nhập lại mật khẩu mới" app:endIconMode="password_toggle">
+                    <com.google.android.material.textfield.TextInputEditText android:id="@+id/etConfirmPassword"
+                        android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPassword" android:imeOptions="actionDone" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnUpdatePassword"
+                    style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent"
+                    android:layout_height="48dp" android:layout_marginTop="14dp" android:text="Đổi mật khẩu"
+                    android:textAllCaps="false" android:textColor="#3455C5" app:cornerRadius="14dp"
+                    app:strokeColor="#C7D2FE" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <View android:layout_width="match_parent" android:layout_height="20dp" />
+    </LinearLayout>
+</ScrollView>
