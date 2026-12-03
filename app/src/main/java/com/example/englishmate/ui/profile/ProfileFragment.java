@@ -96,7 +96,14 @@ public class ProfileFragment extends Fragment {
                 }
                 tvAvatarLetter.setText(name.substring(0, 1).toUpperCase(Locale.getDefault()));
                 showAvatar(profile.avatarUrl);
-                btnAdmin.setVisibility(profile.hasAdminRole() ? View.VISIBLE : View.GONE);
+                // Không tin trường role trong Firestore để hiển thị quyền quản trị.
+                // Chỉ Firebase Authentication Custom Claim admin=true mới được xem là Admin.
+                btnAdmin.setVisibility(View.GONE);
+                authManager.isCurrentUserAdmin(isAdmin -> {
+                    if (isAdded() && btnAdmin != null) {
+                        btnAdmin.setVisibility(isAdmin ? View.VISIBLE : View.GONE);
+                    }
+                });
             }
             @Override public void onFailure(String errorMessage) {
                 if (!isAdded()) return;

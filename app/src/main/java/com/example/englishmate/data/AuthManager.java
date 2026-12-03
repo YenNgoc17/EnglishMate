@@ -181,7 +181,17 @@ public class AuthManager {
     // QUYỀN ADMIN (server kiểm tra lại bằng firestore.rules, app chỉ ẩn/hiện giao diện)
     // ------------------------------------------------------------------
 
-    /** Admin: lấy danh sách toàn bộ người dùng. */
+    /** Đọc quyền Admin từ Firebase Authentication Custom Claims (nguồn quyền đáng tin cậy). */
+    public void isCurrentUserAdmin(java.util.function.Consumer<Boolean> callback) {
+        FirebaseUser user = mAuth.getCurrentUser();
+        if (user == null) { if (callback != null) callback.accept(false); return; }
+        user.getIdToken(true).addOnSuccessListener(token -> {
+            Object claim = token.getClaims().get("admin");
+            if (callback != null) callback.accept(Boolean.TRUE.equals(claim));
+        }).addOnFailureListener(error -> { if (callback != null) callback.accept(false); });
+    }
+
+    /** Admin: lấy danh sách toàn bộ người dùng. Firestore Rules sẽ từ chối nếu không có custom claim. */
     public void getAllUsers(UsersCallBack callback) {
         mFirestore.collection("users").get()
                 .addOnSuccessListener(snap -> {
@@ -203,7 +213,7 @@ public class AuthManager {
 
     /** Admin: sửa họ tên, trình độ, mục tiêu, vai trò của một người dùng (không đụng tới ảnh đại diện). */
     public void adminUpdateUser(String uid, String fullName, String level, int dailyGoal,
-                                String role, AuthCallBack callback) {
+                                AuthCallBack callback) {
         if (uid == null || uid.trim().isEmpty()) {
             notifyFailure(callback, "UID không hợp lệ.");
             return;
@@ -212,15 +222,14 @@ public class AuthManager {
         fields.put("fullName", fullName);
         fields.put("level", level);
         fields.put("dailyGoal", dailyGoal);
-        fields.put("role", role);
         mFirestore.collection("users").document(uid).update(fields)
                 .addOnSuccessListener(unused -> notifySuccess(callback))
                 .addOnFailureListener(e -> notifyFailure(callback, e.getMessage()));
     }
 
     /**
-     * Admin: xoá hồ sơ + dữ liệu học trên Firestore của một người dùng.
-     * Lưu ý: không xoá được tài khoản đăng nhập (Firebase Auth) từ phía app; việc đó làm ở Firebase Console.
+     * Admin: xoá hồ sơ + tài liệu tiến độ gốc trên Firestore.
+     * Không xoá tài khoản Firebase Authentication hoặc toàn bộ subcollection; giao diện phải ghi rõ đây là xoá dữ liệu hồ sơ.
      */
     public void adminDeleteUserData(String uid, AuthCallBack callback) {
         if (uid == null || uid.trim().isEmpty()) {

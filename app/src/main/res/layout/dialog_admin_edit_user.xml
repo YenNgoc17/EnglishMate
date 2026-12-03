@@ -8,8 +8,10 @@
         <Spinner android:id="@+id/spDlgLevel" android:layout_width="match_parent" android:layout_height="48dp"/>
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Mục tiêu mỗi ngày" android:textColor="#64748B" android:textSize="13sp"/>
         <Spinner android:id="@+id/spDlgGoal" android:layout_width="match_parent" android:layout_height="48dp"/>
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Vai trò" android:textColor="#64748B" android:textSize="13sp"/>
-        <Spinner android:id="@+id/spDlgRole" android:layout_width="match_parent" android:layout_height="48dp"/>
-        <TextView android:id="@+id/tvDlgRoleNote" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:layout_marginBottom="8dp" android:text="Bạn không thể tự đổi vai trò của chính mình." android:textColor="#B45309" android:textSize="12sp" android:visibility="gone"/>
+        <LinearLayout android:id="@+id/roleSection" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Vai trò" android:textColor="#64748B" android:textSize="13sp"/>
+            <Spinner android:id="@+id/spDlgRole" android:layout_width="match_parent" android:layout_height="48dp"/>
+            <TextView android:id="@+id/tvDlgRoleNote" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:layout_marginBottom="8dp" android:text="Vai trò Admin được cấp an toàn từ máy chủ." android:textColor="#B45309" android:textSize="12sp"/>
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

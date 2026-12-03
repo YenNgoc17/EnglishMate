@@ -45,7 +45,6 @@ public class AdminUsersActivity extends AppCompatActivity {
     private final String[] levels = {"A1 - Mới bắt đầu", "A2 - Cơ bản", "B1 - Trung cấp", "B2 - Nâng cao", "C1 - Thành thạo"};
     private final String[] goals = {"5 hoạt động / ngày", "10 hoạt động / ngày", "15 hoạt động / ngày", "20 hoạt động / ngày"};
     private final int[] goalValues = {5, 10, 15, 20};
-    private final String[] roles = {UserProfile.ROLE_USER, UserProfile.ROLE_ADMIN};
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -91,7 +90,17 @@ public class AdminUsersActivity extends AppCompatActivity {
             public void afterTextChanged(Editable s) {}
         });
 
-        loadUsers();
+        adminProgress.setVisibility(View.VISIBLE);
+        authManager.isCurrentUserAdmin(isAdmin -> {
+            if (isFinishing() || isDestroyed()) return;
+            if (!isAdmin) {
+                adminProgress.setVisibility(View.GONE);
+                Toast.makeText(this, "Tài khoản chưa được cấp quyền Admin.", Toast.LENGTH_LONG).show();
+                finish();
+                return;
+            }
+            loadUsers();
+        });
     }
 
     private void loadUsers() {
@@ -140,15 +149,14 @@ public class AdminUsersActivity extends AppCompatActivity {
         TextInputEditText etDlgName = dialogView.findViewById(R.id.etDlgName);
         Spinner spDlgLevel = dialogView.findViewById(R.id.spDlgLevel);
         Spinner spDlgGoal = dialogView.findViewById(R.id.spDlgGoal);
-        Spinner spDlgRole = dialogView.findViewById(R.id.spDlgRole);
-        TextView tvDlgRoleNote = dialogView.findViewById(R.id.tvDlgRoleNote);
+        View roleSection = dialogView.findViewById(R.id.roleSection);
+        if (roleSection != null) roleSection.setVisibility(View.GONE);
 
         tvDlgEmail.setText("Email: " + (user.email != null ? user.email : ""));
         etDlgName.setText(user.fullName != null ? user.fullName : "");
 
         spDlgLevel.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, levels));
         spDlgGoal.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, goals));
-        spDlgRole.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, roles));
 
         int levelIdx = 0;
         if (user.level != null) {
@@ -170,21 +178,7 @@ public class AdminUsersActivity extends AppCompatActivity {
         }
         spDlgGoal.setSelection(goalIdx);
 
-        int roleIdx = 0;
-        if (UserProfile.ROLE_ADMIN.equals(user.role)) {
-            roleIdx = 1;
-        }
-        spDlgRole.setSelection(roleIdx);
-
-        String currentAdminId = authManager.getCurrentUserId();
-        boolean isSelf = currentAdminId != null && currentAdminId.equals(user.userId);
-        if (isSelf) {
-            tvDlgRoleNote.setVisibility(View.VISIBLE);
-            spDlgRole.setEnabled(false);
-        } else {
-            tvDlgRoleNote.setVisibility(View.GONE);
-            spDlgRole.setEnabled(true);
-        }
+        // Vai trò không được chỉnh từ app: quyền Admin phải được cấp bằng Firebase Custom Claims.
 
         new MaterialAlertDialogBuilder(this)
                 .setTitle("Chỉnh sửa người dùng")
@@ -198,14 +192,11 @@ public class AdminUsersActivity extends AppCompatActivity {
                     }
                     int selectedLevelPos = spDlgLevel.getSelectedItemPosition();
                     int selectedGoalPos = spDlgGoal.getSelectedItemPosition();
-                    int selectedRolePos = spDlgRole.getSelectedItemPosition();
-
                     String newLevel = (selectedLevelPos >= 0 && selectedLevelPos < levels.length) ? levels[selectedLevelPos] : "A1 - Mới bắt đầu";
                     int newGoal = (selectedGoalPos >= 0 && selectedGoalPos < goalValues.length) ? goalValues[selectedGoalPos] : 10;
-                    String newRole = isSelf ? user.role : ((selectedRolePos >= 0 && selectedRolePos < roles.length) ? roles[selectedRolePos] : UserProfile.ROLE_USER);
 
                     adminProgress.setVisibility(View.VISIBLE);
-                    authManager.adminUpdateUser(user.userId, newName, newLevel, newGoal, newRole, new AuthManager.AuthCallBack() {
+                    authManager.adminUpdateUser(user.userId, newName, newLevel, newGoal, new AuthManager.AuthCallBack() {
                         @Override
                         public void onSuccess() {
                             if (isFinishing() || isDestroyed()) return;
@@ -243,7 +234,7 @@ public class AdminUsersActivity extends AppCompatActivity {
                         public void onSuccess() {
                             if (isFinishing() || isDestroyed()) return;
                             adminProgress.setVisibility(View.GONE);
-                            Toast.makeText(AdminUsersActivity.this, "Đã xóa dữ liệu người dùng", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(AdminUsersActivity.this, "Đã xóa hồ sơ và tài liệu tiến độ gốc. Tài khoản đăng nhập vẫn còn.", Toast.LENGTH_LONG).show();
                             loadUsers();
                         }
 
@@ -299,7 +290,7 @@ public class AdminUsersActivity extends AppCompatActivity {
             UserProfile user = getItem(position);
             String name = user.fullName != null && !user.fullName.isEmpty() ? user.fullName : "Chưa cập nhật tên";
             String email = user.email != null ? user.email : "";
-            String roleStr = UserProfile.ROLE_ADMIN.equals(user.role) ? "ADMIN" : "Thành viên";
+            String roleStr = UserProfile.ROLE_ADMIN.equals(user.role) ? "Admin (nhãn hồ sơ)" : "Thành viên";
             String meta = "Trình độ: " + (user.level != null ? user.level : "A1") + "  •  Vai trò: " + roleStr + "  •  Mục tiêu: " + user.dailyGoal + "/ngày";
 
             holder.tvName.setText(name);

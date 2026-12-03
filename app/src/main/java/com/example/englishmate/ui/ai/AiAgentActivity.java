@@ -76,6 +76,13 @@ public class AiAgentActivity extends AppCompatActivity {
         bindChip(R.id.chipAdd, "Thêm từ 'resilient' vào sổ từ của mình, kèm nghĩa và ví dụ.");
 
         showGreeting();
+        // Nếu được mở từ một bài học (ví dụ nút Hỏi AI trong Ngữ pháp),
+        // tự gửi câu hỏi kèm ngữ cảnh để người học vào thẳng cuộc hội thoại.
+        String initialContext = getIntent().getStringExtra(com.example.englishmate.util.Constants.EXTRA_AI_CONTEXT);
+        if (initialContext != null && !initialContext.trim().isEmpty()) {
+            getIntent().removeExtra(com.example.englishmate.util.Constants.EXTRA_AI_CONTEXT);
+            etInput.post(() -> send(initialContext.trim()));
+        }
     }
 
     @Override

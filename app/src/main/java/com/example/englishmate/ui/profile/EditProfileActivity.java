@@ -184,9 +184,9 @@ public class EditProfileActivity extends AppCompatActivity {
         try (InputStream in = getContentResolver().openInputStream(uri)) {
             Bitmap bitmap = BitmapFactory.decodeStream(in);
             if (bitmap == null) throw new IllegalArgumentException("Ảnh không hợp lệ");
-            Bitmap scaled = Bitmap.createScaledBitmap(bitmap, 160, 160, true);
+            Bitmap scaled = Bitmap.createScaledBitmap(bitmap, 128, 128, true);
             ByteArrayOutputStream out = new ByteArrayOutputStream();
-            scaled.compress(Bitmap.CompressFormat.JPEG, 70, out);
+            scaled.compress(Bitmap.CompressFormat.JPEG, 55, out);
             pendingAvatar = Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP);
             imgAvatar.setImageBitmap(scaled); imgAvatar.setVisibility(View.VISIBLE); tvAvatarLetter.setVisibility(View.GONE);
         } catch (Exception e) { Toast.makeText(this, "Không thể mở ảnh: " + e.getMessage(), Toast.LENGTH_SHORT).show(); }

@@ -3,7 +3,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
-import com.example.englishmate.MainActivity;
+import com.example.englishmate.ui.ai.AiAgentActivity;
 import com.example.englishmate.R;
 import com.example.englishmate.data.entity.Lesson;
 import com.example.englishmate.data.repository.EnglishRepository;
@@ -44,14 +44,15 @@ public class LessonDetailActivity extends  AppCompatActivity{
             i.putExtra(Constants.EXTRA_LESSON_ID, lessonId);
             startActivity(i);
         });
-        // Hỏi AI Tutor: mở tab AI Tutor và điền sẵn câu hỏi về bài đang xem
+        // Hỏi AI Agent trực tiếp và gửi sẵn ngữ cảnh của bài ngữ pháp đang xem.
         findViewById(R.id.btnAskAi).setOnClickListener(v -> {
-            Intent i = new Intent(this, MainActivity.class);
-            i.putExtra(Constants.EXTRA_OPEN_TAB, R.id.nav_ai);
-            i.putExtra(Constants.EXTRA_AI_CONTEXT, "Giải thích giúp mình bài ngữ pháp: " + lessonTitle);
-            i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            Intent i = new Intent(this, AiAgentActivity.class);
+            String context = "Mình đang học bài ngữ pháp: " + lessonTitle
+                    + ". Hãy giải thích nội dung bài theo cách dễ hiểu, nêu cấu trúc, cách dùng, "
+                    + "ví dụ tiếng Anh kèm nghĩa tiếng Việt và những lỗi thường gặp. "
+                    + "Nếu cần, hãy hỏi lại mình để kiểm tra mức độ hiểu bài.";
+            i.putExtra(Constants.EXTRA_AI_CONTEXT, context);
             startActivity(i);
-            finish();
         });
         repo.getLesson(lessonId).observe(this, this::bind);
     }

@@ -25,7 +25,9 @@ service cloud.firestore {
                         && request.resource.data.role == resource.data.role
                         && request.resource.data.email == resource.data.email
                         && request.resource.data.userId == resource.data.userId
-                        && request.resource.data.createdAt == resource.data.createdAt);
+                        && request.resource.data.createdAt == resource.data.createdAt
+                        && request.resource.data.diff(resource.data).affectedKeys()
+                           .hasOnly(['fullName', 'level', 'dailyGoal', 'avatarUrl']));
       allow delete: if isAdmin();
 
       match /{document=**} {
