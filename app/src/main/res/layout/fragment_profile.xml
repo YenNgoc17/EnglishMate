@@ -104,11 +104,30 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <com.google.android.material.button.MaterialButton android:id="@+id/btnOpenAdmin"
-            android:layout_width="match_parent" android:layout_height="50dp"
-            android:layout_marginTop="16dp" android:text="Quản trị người dùng"
-            android:textAllCaps="false" android:visibility="gone"
-            app:backgroundTint="#16834A" app:cornerRadius="14dp" />
+        <!-- Chỉ hiện khi tài khoản có custom claim admin=true -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardAdminSwitch"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:visibility="gone"
+            app:cardBackgroundColor="@color/admin_soft"
+            app:cardCornerRadius="20dp" app:cardElevation="0dp" app:strokeWidth="0dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="18dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="🛡️  Quyền quản trị" android:textColor="@color/admin_dark"
+                    android:textSize="17sp" android:textStyle="bold" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Tài khoản này được cấp quyền Admin. Bạn có thể chuyển qua lại giữa chế độ Người học và Admin bất cứ lúc nào."
+                    android:textColor="#3F6B52" android:textSize="13sp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnOpenAdmin"
+                    android:layout_width="match_parent" android:layout_height="48dp"
+                    android:layout_marginTop="12dp" android:text="Chuyển sang chế độ Admin"
+                    android:textAllCaps="false" android:textStyle="bold"
+                    app:backgroundTint="@color/admin_primary" app:cornerRadius="14dp"
+                    app:icon="@drawable/ic_ai_swap" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
         <com.google.android.material.button.MaterialButton android:id="@+id/btnOpenSettings"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent" android:layout_height="50dp"

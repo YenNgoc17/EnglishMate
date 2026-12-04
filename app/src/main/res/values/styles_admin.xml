@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Widget.EnglishMate.BottomNav.Admin" parent="Widget.EnglishMate.BottomNav">
+        <item name="itemIconTint">@color/nav_admin_item_color</item>
+        <item name="itemTextColor">@color/nav_admin_item_color</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.EnglishMate.BottomNav.AdminIndicator</item>
+    </style>
+    <style name="Widget.EnglishMate.BottomNav.AdminIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/admin_soft</item>
+    </style>
+</resources>

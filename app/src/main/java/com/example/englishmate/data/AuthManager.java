@@ -1,4 +1,3 @@
-
 package com.example.englishmate.data;
 
 import com.example.englishmate.data.entity.UserProfile;
@@ -36,6 +35,14 @@ public class AuthManager {
     public interface UsersCallBack {
         void onSuccess(List<UserProfile> users);
         void onFailure(String errorMessage);
+    }
+
+    /**
+     * Kết quả kiểm tra quyền Admin.
+     * verified = false nghĩa là chưa xác minh được (mất mạng, token lỗi...) chứ KHÔNG phải "không phải admin".
+     */
+    public interface AdminCheckCallBack {
+        void onResult(boolean isAdmin, boolean verified);
     }
 
     private static volatile AuthManager INSTANCE;
@@ -122,6 +129,20 @@ public class AuthManager {
                         notifyFailure(callback, toVietnamese(error, MODE_RESET)));
     }
 
+    // Ghi nhận lần đăng nhập / mở app gần nhất (cho thống kê của Admin).
+    // Thất bại (mất mạng, rules chưa cập nhật...) thì bỏ qua, không ảnh hưởng người dùng.
+    public void recordLastLogin() {
+        String uid = getCurrentUserId();
+        if (uid == null) return;
+
+        Map<String, Object> fields = new HashMap<>();
+        fields.put("lastLoginAt", System.currentTimeMillis());
+
+        mFirestore.collection("users").document(uid).update(fields)
+                .addOnFailureListener(e -> android.util.Log.w("LAST_LOGIN",
+                        "Không ghi được lastLoginAt: " + e.getMessage()));
+    }
+
     // Đăng xuất
     public void signOut() {
         mAuth.signOut();
@@ -202,26 +223,35 @@ public class AuthManager {
                         notifyFailure(callback, toVietnamese(e, MODE_PASSWORD)));
     }
 
-    // Kiểm tra quyền Admin bằng Custom Claims
-    public void isCurrentUserAdmin(java.util.function.Consumer<Boolean> callback) {
+    // Kiểm tra quyền Admin bằng Custom Claims.
+    // forceRefresh = true: hỏi lại server để nhận claim vừa được cấp/thu hồi.
+    // forceRefresh = false: dùng token đang có trong máy (nhanh, dùng được khi offline).
+    public void checkAdmin(boolean forceRefresh, AdminCheckCallBack callback) {
         FirebaseUser user = mAuth.getCurrentUser();
 
         if (user == null) {
-            if (callback != null) callback.accept(false);
+            if (callback != null) callback.onResult(false, true);
             return;
         }
 
-        user.getIdToken(true)
+        user.getIdToken(forceRefresh)
                 .addOnSuccessListener(token -> {
                     Object claim = token.getClaims().get("admin");
 
                     if (callback != null) {
-                        callback.accept(Boolean.TRUE.equals(claim));
+                        callback.onResult(Boolean.TRUE.equals(claim), true);
                     }
                 })
                 .addOnFailureListener(error -> {
-                    if (callback != null) callback.accept(false);
+                    if (callback != null) callback.onResult(false, false);
                 });
+    }
+
+    // Giữ lại hàm cũ cho các nơi đang gọi: luôn hỏi lại server.
+    public void isCurrentUserAdmin(java.util.function.Consumer<Boolean> callback) {
+        checkAdmin(true, (isAdmin, verified) -> {
+            if (callback != null) callback.accept(isAdmin);
+        });
     }
 
     // In kết quả Custom Claims ra Logcat để kiểm tra
@@ -296,7 +326,7 @@ public class AuthManager {
                         notifyFailure(callback, e.getMessage()));
     }
 
-    // Admin xóa dữ liệu hồ sơ và tài liệu tiến độ gốc
+    // Admin xóa hồ sơ và toàn bộ tài liệu tiến độ (tài khoản đăng nhập vẫn còn)
     public void adminDeleteUserData(String uid, AuthCallBack callback) {
         if (uid == null || uid.trim().isEmpty()) {
             notifyFailure(callback, "UID không hợp lệ.");
@@ -305,8 +335,12 @@ public class AuthManager {
 
         WriteBatch batch = mFirestore.batch();
 
+        // Toàn bộ tài liệu tiến độ của người dùng (FullSyncManager ghi "data", ProgressSyncManager ghi "summary")
         batch.delete(mFirestore.collection("users").document(uid)
                 .collection("progress").document("data"));
+
+        batch.delete(mFirestore.collection("users").document(uid)
+                .collection("progress").document("summary"));
 
         batch.delete(mFirestore.collection("users").document(uid));
 

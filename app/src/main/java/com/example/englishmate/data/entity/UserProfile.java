@@ -11,6 +11,8 @@ public class UserProfile {
     public int dailyGoal;
     public String avatarUrl;
     public long createdAt;
+    /** Lần đăng nhập / mở app gần nhất (millis). 0 = chưa ghi nhận. Do app tự ghi, dùng cho thống kê của Admin. */
+    public long lastLoginAt;
     /** "user" (mặc định) hoặc "admin". Chỉ đổi được bởi admin / trong Firebase Console (xem firestore.rules). */
     public String role = ROLE_USER;
 

@@ -1,4 +1,3 @@
-
 package com.example.englishmate.ui.auth;
 
 import android.content.Intent;
@@ -10,10 +9,10 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.englishmate.MainActivity;
 import com.example.englishmate.R;
 import com.example.englishmate.data.AuthManager;
 import com.example.englishmate.data.sync.FullSyncManager;
+import com.example.englishmate.util.AdminMode;
 import com.example.englishmate.util.UiUtils;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
@@ -36,8 +35,9 @@ public class LoginActivity extends AppCompatActivity {
         authManager = AuthManager.getInstance();
 
         if (authManager.isLoggedIn()) {
-            startActivity(new Intent(this, MainActivity.class));
-            finish();
+            // Đã đăng nhập: vào thẳng chế độ (Người học / Admin) đã dùng lần trước
+            findViewById(R.id.root).setVisibility(View.INVISIBLE);
+            AdminMode.routeToSavedMode(this);
             return;
         }
 
@@ -116,18 +116,8 @@ public class LoginActivity extends AppCompatActivity {
                                     Toast.LENGTH_SHORT
                             ).show();
 
-                            Intent intent = new Intent(
-                                    LoginActivity.this,
-                                    MainActivity.class
-                            );
-
-                            intent.setFlags(
-                                    Intent.FLAG_ACTIVITY_NEW_TASK
-                                            | Intent.FLAG_ACTIVITY_CLEAR_TASK
-                            );
-
-                            startActivity(intent);
-                            finish();
+                            // Vào Người học, hoặc Admin nếu lần trước đang dùng Admin và vẫn còn quyền
+                            AdminMode.routeToSavedMode(LoginActivity.this);
                         }
                 );
             }

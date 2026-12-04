@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_admin_dashboard"
+        android:icon="@drawable/ic_admin_dashboard"
+        android:title="Tổng quan" />
+    <item
+        android:id="@+id/nav_admin_users"
+        android:icon="@drawable/ic_admin_people"
+        android:title="Người dùng" />
+    <item
+        android:id="@+id/nav_admin_account"
+        android:icon="@drawable/ic_admin_shield"
+        android:title="Tài khoản" />
+</menu>

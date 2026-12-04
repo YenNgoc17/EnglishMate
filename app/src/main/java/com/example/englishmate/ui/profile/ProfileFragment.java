@@ -19,9 +19,9 @@ import androidx.fragment.app.Fragment;
 import com.example.englishmate.R;
 import com.example.englishmate.data.AuthManager;
 import com.example.englishmate.data.entity.UserProfile;
-import com.example.englishmate.ui.admin.AdminUsersActivity;
 import com.example.englishmate.ui.ai.AiAgentActivity;
 import com.example.englishmate.ui.auth.SettingsActivity;
+import com.example.englishmate.util.AdminMode;
 import com.google.android.material.button.MaterialButton;
 
 import java.text.SimpleDateFormat;
@@ -33,6 +33,11 @@ public class ProfileFragment extends Fragment {
     private TextView tvName, tvEmail, tvLevel, tvGoal, tvJoined, tvAvatarLetter;
     private ImageView imgAvatar;
     private MaterialButton btnAdmin;
+    private View cardAdmin;
+
+    // Chỉ hỏi lại server về claim admin nếu lần hỏi trước đã quá lâu; các lần mở lại tab dùng token sẵn có.
+    private static final long ADMIN_REFRESH_INTERVAL_MS = 10 * 60 * 1000L;
+    private static long lastAdminRefresh = 0;
 
     @Nullable
     @Override
@@ -53,6 +58,7 @@ public class ProfileFragment extends Fragment {
         tvAvatarLetter = view.findViewById(R.id.tvAvatarLetter);
         imgAvatar = view.findViewById(R.id.imgAvatar);
         btnAdmin = view.findViewById(R.id.btnOpenAdmin);
+        cardAdmin = view.findViewById(R.id.cardAdminSwitch);
 
         view.findViewById(R.id.btnEditProfile).setOnClickListener(v ->
                 startActivity(new Intent(requireContext(), EditProfileActivity.class)));
@@ -60,9 +66,18 @@ public class ProfileFragment extends Fragment {
                 startActivity(new Intent(requireContext(), AiAgentActivity.class)));
         view.findViewById(R.id.btnOpenSettings).setOnClickListener(v ->
                 startActivity(new Intent(requireContext(), SettingsActivity.class)));
-        btnAdmin.setOnClickListener(v ->
-                startActivity(new Intent(requireContext(), AdminUsersActivity.class)));
-        loadProfile();
+        // Chuyển sang chế độ Admin: kiểm tra lại claim trên server rồi mới mở giao diện Admin
+        btnAdmin.setOnClickListener(v -> {
+            btnAdmin.setEnabled(false);
+            AdminMode.enterAdminMode(requireActivity(), true, () -> {
+                if (!isAdded()) return;
+                btnAdmin.setEnabled(true);
+                cardAdmin.setVisibility(View.GONE);
+                Toast.makeText(requireContext(),
+                        "Tài khoản chưa được cấp quyền Admin.", Toast.LENGTH_LONG).show();
+            });
+        });
+        // loadProfile() chạy ở onResume (luôn được gọi ngay sau khi tạo view), không gọi thêm ở đây
     }
 
     @Override
@@ -98,10 +113,13 @@ public class ProfileFragment extends Fragment {
                 showAvatar(profile.avatarUrl);
                 // Không tin trường role trong Firestore để hiển thị quyền quản trị.
                 // Chỉ Firebase Authentication Custom Claim admin=true mới được xem là Admin.
-                btnAdmin.setVisibility(View.GONE);
-                authManager.isCurrentUserAdmin(isAdmin -> {
-                    if (isAdded() && btnAdmin != null) {
-                        btnAdmin.setVisibility(isAdmin ? View.VISIBLE : View.GONE);
+                cardAdmin.setVisibility(View.GONE);
+                long now = System.currentTimeMillis();
+                boolean force = now - lastAdminRefresh > ADMIN_REFRESH_INTERVAL_MS;
+                authManager.checkAdmin(force, (isAdmin, verified) -> {
+                    if (verified && force) lastAdminRefresh = System.currentTimeMillis();
+                    if (isAdded() && cardAdmin != null) {
+                        cardAdmin.setVisibility(isAdmin ? View.VISIBLE : View.GONE);
                     }
                 });
             }

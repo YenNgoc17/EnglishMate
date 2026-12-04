@@ -111,6 +111,31 @@ Ví dụ yêu cầu: "Hãy phân tích điểm yếu của mình", "Chọn 5 t�
 
 Các thao tác thay đổi dữ liệu (`add_word`, `set_bookmark`, `mark_word_learned`) chỉ được thực hiện khi người dùng yêu cầu. Lời nhắc hệ thống và danh sách công cụ nằm ở backend (`AiAgentService`); phần thực thi công cụ nằm ở ứng dụng (`AgentTools`).
 
+### 4.3. Chế độ Admin (một tài khoản dùng được cả Người học và Admin)
+
+Một email có thể dùng ở 2 chế độ và chuyển qua lại bất cứ lúc nào, miễn là tài khoản đó được cấp quyền Admin trên Firebase.
+
+| Tài khoản | Hành vi |
+|---|---|
+| Có custom claim `admin: true` | Thẻ "Quyền quản trị" xuất hiện trong tab **Hồ sơ**; bấm **Chuyển sang chế độ Admin** để vào giao diện quản trị. Trong Admin có nút **Chuyển sang chế độ Người học** (tab Tổng quan và tab Tài khoản). App nhớ chế độ dùng lần cuối cho từng tài khoản. |
+| Không có claim | Chỉ dùng được chế độ Người học, không thấy thẻ quản trị và không vào được `AdminMainActivity`. |
+
+Giao diện Admin (`ui/admin`): **Tổng quan** (thống kê người dùng, phân bố trình độ, người dùng mới nhất), **Người dùng** (tìm, sửa, xoá dữ liệu), **Tài khoản** (chuyển chế độ, cài đặt, đăng xuất).
+
+Quyền được kiểm tra ở 3 lớp: `AdminMode`/`AuthManager.checkAdmin()` khi vào chế độ Admin, `AdminMainActivity` mỗi lần mở, và `firestore.rules` ở phía server (trường `role` trong hồ sơ không được tin).
+
+Cấp quyền Admin (chạy một lần bằng Firebase Admin SDK, ví dụ Node.js):
+
+```js
+const admin = require("firebase-admin");
+admin.initializeApp({ credential: admin.credential.cert(require("./serviceAccountKey.json")) });
+admin.auth().getUserByEmail("email@cua-ban.com")
+  .then(u => admin.auth().setCustomUserClaims(u.uid, { admin: true }));
+// Thu hồi: setCustomUserClaims(uid, { admin: false })  hoặc  null
+```
+
+Claim mới có hiệu lực sau khi token được làm mới: nút trong Hồ sơ tự hỏi lại server, hoặc đăng xuất rồi đăng nhập lại.
+
 ## 5. Hướng dẫn cài đặt và chạy ứng dụng
 
 ### 5.1. Chuẩn bị môi trường

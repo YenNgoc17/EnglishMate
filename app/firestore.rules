@@ -27,7 +27,7 @@ service cloud.firestore {
                         && request.resource.data.userId == resource.data.userId
                         && request.resource.data.createdAt == resource.data.createdAt
                         && request.resource.data.diff(resource.data).affectedKeys()
-                           .hasOnly(['fullName', 'level', 'dailyGoal', 'avatarUrl']));
+                           .hasOnly(['fullName', 'level', 'dailyGoal', 'avatarUrl', 'lastLoginAt']));
       allow delete: if isAdmin();
 
       match /{document=**} {
