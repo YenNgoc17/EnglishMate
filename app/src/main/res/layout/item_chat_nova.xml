@@ -35,7 +35,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Tutor Nova"
+                android:text="@string/ai_tutor_nova"
                 android:textColor="@color/ai_primary"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -45,7 +45,7 @@
                 android:layout_width="28dp"
                 android:layout_height="28dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Nghe lại"
+                android:contentDescription="@string/ai_nghe_lai"
                 android:padding="4dp"
                 android:src="@drawable/ic_ai_speaker"
                 app:tint="@color/ai_muted" />

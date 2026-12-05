@@ -27,7 +27,7 @@
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Quay lại"
+                android:contentDescription="@string/ai_back"
                 android:src="@drawable/ic_arrow_back"
                 app:tint="@color/ai_ink" />
 
@@ -35,7 +35,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Luyện tập cùng AI"
+                android:text="@string/ai_luyen_tap_cung_ai"
                 android:textColor="@color/ai_ink"
                 android:textSize="18sp"
                 android:textStyle="bold" />
@@ -73,7 +73,7 @@
                         android:paddingTop="4dp"
                         android:paddingEnd="12dp"
                         android:paddingBottom="4dp"
-                        android:text="AI TUTOR ASSIST"
+                        android:text="@string/ai_ai_tutor_assist"
                         android:textColor="@color/ai_primary"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -82,7 +82,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:text="Tạo bài tập thông minh với AI"
+                        android:text="@string/ai_tao_bai_tap_thong_minh"
                         android:textColor="@color/ai_ink"
                         android:textSize="24sp"
                         android:textStyle="bold" />
@@ -91,7 +91,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="Cá nhân hoá theo lỗ hổng kiến thức của bạn"
+                        android:text="@string/ai_ca_nhan_hoa_theo_lo"
                         android:textColor="@color/ai_muted"
                         android:textSize="14sp" />
                 </LinearLayout>
@@ -116,13 +116,13 @@
                 <TextView
                     style="@style/AiSectionTitle"
                     android:layout_marginStart="8dp"
-                    android:text="Chủ đề trọng tâm" />
+                    android:text="@string/ai_chu_de_trong_tam" />
 
             <TextView
                 
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Chọn 1 chủ đề"
+                android:text="@string/ai_chon_1_chu_de"
                 android:textColor="@color/ai_muted" android:textSize="12sp" />
             </LinearLayout>
 
@@ -162,13 +162,13 @@
                 <TextView
                     style="@style/AiSectionTitle"
                     android:layout_marginStart="8dp"
-                    android:text="Trình độ mục tiêu" />
+                    android:text="@string/ai_trinh_do_muc_tieu" />
 
             <TextView
                 
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="CEFR Khuyên dùng"
+                android:text="@string/ai_cefr_khuyen_dung"
                 android:textColor="@color/ai_primary" android:textSize="12sp" android:textStyle="bold" />
             </LinearLayout>
 
@@ -192,7 +192,7 @@
                         android:minHeight="56dp"
                         android:paddingStart="2dp"
                         android:paddingEnd="2dp"
-                        android:text="A1&#10;Căn bản"
+                        android:text="@string/ai_a1_can_ban"
                         android:textSize="12sp" />
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/lvB1"
@@ -205,7 +205,7 @@
                         android:minHeight="56dp"
                         android:paddingStart="2dp"
                         android:paddingEnd="2dp"
-                        android:text="B1&#10;Trung cấp"
+                        android:text="@string/ai_b1_trung_cap"
                         android:textSize="12sp" />
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/lvB2"
@@ -218,7 +218,7 @@
                         android:minHeight="56dp"
                         android:paddingStart="2dp"
                         android:paddingEnd="2dp"
-                        android:text="B2&#10;Nâng cao"
+                        android:text="@string/ai_b2_nang_cao"
                         android:textSize="12sp" />
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/lvC1"
@@ -231,7 +231,7 @@
                         android:minHeight="56dp"
                         android:paddingStart="2dp"
                         android:paddingEnd="2dp"
-                        android:text="C1&#10;Thành thạo"
+                        android:text="@string/ai_c1_thanh_thao"
                         android:textSize="12sp" />
                 </com.google.android.material.button.MaterialButtonToggleGroup>
 
@@ -255,13 +255,13 @@
                 <TextView
                     style="@style/AiSectionTitle"
                     android:layout_marginStart="8dp"
-                    android:text="Định dạng bài tập" />
+                    android:text="@string/ai_dinh_dang_bai_tap" />
 
             <TextView
                 
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Chọn 1"
+                android:text="@string/ai_chon_1"
                 android:textColor="@color/ai_muted" android:textSize="12sp" />
             </LinearLayout>
 
@@ -298,7 +298,7 @@
                         <TextView
                             style="@style/AiSectionTitle"
                             android:layout_marginStart="8dp"
-                            android:text="Số lượng câu hỏi" />
+                            android:text="@string/ai_so_luong_cau_hoi" />
 
                         <TextView
                             android:id="@+id/tvCount"
@@ -309,7 +309,7 @@
                             android:paddingTop="4dp"
                             android:paddingEnd="12dp"
                             android:paddingBottom="4dp"
-                            android:text="10 câu (~4 phút)"
+                            android:text="@string/ai_10_cau_4_phut"
                             android:textColor="@color/ai_primary"
                             android:textSize="12sp"
                             android:textStyle="bold" />
@@ -332,10 +332,10 @@
                         android:paddingStart="8dp"
                         android:paddingEnd="8dp">
 
-                        <TextView style="@style/AiHint" android:layout_width="0dp" android:layout_weight="1" android:gravity="start" android:text="5 câu" />
-                        <TextView style="@style/AiHint" android:layout_width="0dp" android:layout_weight="1" android:gravity="center" android:text="10 câu" />
-                        <TextView style="@style/AiHint" android:layout_width="0dp" android:layout_weight="1" android:gravity="center" android:text="15 câu" />
-                        <TextView style="@style/AiHint" android:layout_width="0dp" android:layout_weight="1" android:gravity="end" android:text="20 câu" />
+                        <TextView style="@style/AiHint" android:layout_width="0dp" android:layout_weight="1" android:gravity="start" android:text="@string/ai_5_cau" />
+                        <TextView style="@style/AiHint" android:layout_width="0dp" android:layout_weight="1" android:gravity="center" android:text="@string/ai_10_cau" />
+                        <TextView style="@style/AiHint" android:layout_width="0dp" android:layout_weight="1" android:gravity="center" android:text="@string/ai_15_cau" />
+                        <TextView style="@style/AiHint" android:layout_width="0dp" android:layout_weight="1" android:gravity="end" android:text="@string/ai_20_cau" />
                     </LinearLayout>
                 </LinearLayout>
 
@@ -366,12 +366,12 @@
 
                         <TextView
                             style="@style/AiCardTitle"
-                            android:text="Tập trung vào các từ hay sai" />
+                            android:text="@string/ai_tap_trung_vao_cac_tu" />
 
                         <TextView
                             android:id="@+id/tvFocusSub"
                             style="@style/AiCardSubtitle"
-                            android:text="Chưa có lỗi nào được lưu. Làm một bài để bắt đầu." />
+                            android:text="@string/ai_focus_empty" />
                     </LinearLayout>
 
                     <com.google.android.material.materialswitch.MaterialSwitch
@@ -386,7 +386,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="60dp"
                     android:layout_marginTop="20dp"
-                    android:text="Tạo bài tập ngay (AI Powered)"
+                    android:text="@string/ai_generate_now"
                     android:textSize="16sp"
                     android:textStyle="bold"
                     app:backgroundTint="@color/ai_primary"
@@ -411,7 +411,7 @@
                     android:drawablePadding="4dp"
                     android:drawableTint="@color/ai_muted"
                     android:gravity="center"
-                    android:text="Khởi tạo nhanh bằng Gemini AI"
+                    android:text="@string/ai_khoi_tao_nhanh_bang_gemini"
                     android:textColor="@color/ai_muted"
                     android:textSize="12sp" />
             </LinearLayout>
@@ -440,7 +440,7 @@
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Quay lại"
+                android:contentDescription="@string/ai_back"
                 android:src="@drawable/ic_arrow_back"
                 app:tint="@color/ai_ink" />
 
@@ -448,7 +448,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Làm bài cùng AI"
+                android:text="@string/ai_lam_bai_cung_ai"
                 android:textColor="@color/ai_ink"
                 android:textSize="18sp"
                 android:textStyle="bold" />
@@ -475,7 +475,7 @@
                     android:paddingTop="6dp"
                     android:paddingEnd="14dp"
                     android:paddingBottom="6dp"
-                    android:text="Câu 1/10"
+                    android:text="@string/ai_cau_1_10"
                     android:textColor="@color/ai_primary"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -533,7 +533,7 @@
                     android:layout_marginTop="14dp"
                     android:gravity="center"
                     android:letterSpacing="0.04"
-                    android:text="CHỌN ĐÁP ÁN ĐÚNG"
+                    android:text="@string/ai_chon_dap_an_dung"
                     android:textColor="@color/ai_primary"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -556,7 +556,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center"
-                            android:text="✨"
+                            android:text="@string/ai_sparkle"
                             android:textSize="72sp" />
 
                         <ImageButton
@@ -566,7 +566,7 @@
                             android:layout_gravity="bottom|end"
                             android:layout_margin="10dp"
                             android:background="@drawable/bg_ai_circle_soft"
-                            android:contentDescription="Nghe"
+                            android:contentDescription="@string/ai_listen"
                             android:padding="9dp"
                             android:src="@drawable/ic_ai_speaker"
                             app:tint="@color/ai_primary" />
@@ -634,7 +634,7 @@
                         style="@style/Widget.Material3.Button.TonalButton"
                         android:layout_width="match_parent"
                         android:layout_height="56dp"
-                        android:text="Nghe câu (nhấn để nghe lại)"
+                        android:text="@string/ai_nghe_cau_nhan_de_nghe"
                         app:icon="@drawable/ic_ai_speaker"
                         app:iconGravity="textStart" />
 
@@ -644,7 +644,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
                         android:background="@drawable/bg_ai_input"
-                        android:hint="Nhập câu trả lời..."
+                        android:hint="@string/ai_nhap_cau_tra_loi"
                         android:imeOptions="actionDone"
                         android:inputType="textNoSuggestions"
                         android:minHeight="56dp"
@@ -690,7 +690,7 @@
                         android:drawableTint="@color/ai_primary"
                         android:gravity="center_vertical"
                         android:padding="8dp"
-                        android:text="Làm lại từ đầu"
+                        android:text="@string/ai_lam_lai_tu_dau"
                         android:textColor="@color/ai_primary"
                         android:textSize="13sp"
                         android:textStyle="bold" />
@@ -714,7 +714,7 @@
             android:layout_width="match_parent"
             android:layout_height="60dp"
             android:layout_margin="16dp"
-            android:text="Tiếp tục / Next"
+            android:text="@string/ai_next"
             android:textSize="16sp"
             android:textStyle="bold"
             app:backgroundTint="@color/ai_primary"
@@ -745,7 +745,7 @@
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Quay lại"
+                android:contentDescription="@string/ai_back"
                 android:src="@drawable/ic_arrow_back"
                 app:tint="@color/ai_ink" />
 
@@ -753,7 +753,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Kết quả bài học"
+                android:text="@string/ai_ket_qua_bai_hoc"
                 android:textColor="@color/ai_ink"
                 android:textSize="18sp"
                 android:textStyle="bold" />
@@ -788,7 +788,7 @@
                         android:paddingTop="4dp"
                         android:paddingEnd="12dp"
                         android:paddingBottom="4dp"
-                        android:text="KIỂM TRA HOÀN TẤT"
+                        android:text="@string/ai_kiem_tra_hoan_tat"
                         android:textColor="@color/ai_primary"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -933,19 +933,19 @@
                     <LinearLayout style="@style/AiStatBox" android:layout_marginEnd="6dp">
                         <ImageView style="@style/AiStatIcon" android:src="@drawable/ic_ai_check" app:tint="@color/ai_primary" />
                         <TextView android:id="@+id/tvCorrect" style="@style/AiStatValue" />
-                        <TextView style="@style/AiHint" android:text="Đúng" />
+                        <TextView style="@style/AiHint" android:text="@string/ai_dung" />
                     </LinearLayout>
 
                     <LinearLayout style="@style/AiStatBox" android:layout_marginStart="3dp" android:layout_marginEnd="3dp">
                         <ImageView style="@style/AiStatIcon" android:src="@drawable/ic_ai_close" app:tint="@color/ai_wrong" />
                         <TextView android:id="@+id/tvWrong" style="@style/AiStatValue" />
-                        <TextView style="@style/AiHint" android:text="Sai" />
+                        <TextView style="@style/AiHint" android:text="@string/ai_sai" />
                     </LinearLayout>
 
                     <LinearLayout style="@style/AiStatBox" android:layout_marginStart="6dp">
                         <ImageView style="@style/AiStatIcon" android:src="@drawable/ic_ai_clock" app:tint="@color/ai_muted" />
                         <TextView android:id="@+id/tvTime" style="@style/AiStatValue" />
-                        <TextView style="@style/AiHint" android:text="Thời gian" />
+                        <TextView style="@style/AiHint" android:text="@string/ai_thoi_gian" />
                     </LinearLayout>
                 </LinearLayout>
 
@@ -959,7 +959,7 @@
                     <TextView
                         android:id="@+id/tvReviewTitle"
                         style="@style/AiSectionTitle"
-                        android:text="Phân tích câu hỏi" />
+                        android:text="@string/ai_phan_tich_cau_hoi" />
 
                     <TextView
                         android:id="@+id/tvFilter"
@@ -967,7 +967,7 @@
                         android:layout_height="wrap_content"
                         android:background="?attr/selectableItemBackground"
                         android:padding="6dp"
-                        android:text="Tất cả"
+                        android:text="@string/ai_filter_all"
                         android:textColor="@color/ai_primary"
                         android:textSize="13sp"
                         android:textStyle="bold" />
@@ -1015,7 +1015,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="60dp"
                     android:layout_marginTop="18dp"
-                    android:text="Tiếp tục lộ trình học"
+                    android:text="@string/ai_tiep_tuc_lo_trinh_hoc"
                     android:textSize="16sp"
                     android:textStyle="bold"
                     app:backgroundTint="@color/ai_primary"
@@ -1029,7 +1029,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="56dp"
                     android:layout_marginTop="10dp"
-                    android:text="Ôn lại câu sai"
+                    android:text="@string/ai_on_lai_cau_sai"
                     app:cornerRadius="28dp"
                     app:icon="@drawable/ic_ai_refresh"
                     app:iconGravity="textStart" />

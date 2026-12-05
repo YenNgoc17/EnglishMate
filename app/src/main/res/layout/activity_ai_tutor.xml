@@ -22,7 +22,7 @@
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Quay lại"
+            android:contentDescription="@string/ai_back"
             android:src="@drawable/ic_arrow_back"
             app:tint="@color/ai_ink" />
 
@@ -35,7 +35,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="EnglishMate"
+                android:text="@string/app_name"
                 android:textColor="@color/ai_ink"
                 android:textSize="20sp"
                 android:textStyle="bold" />
@@ -44,7 +44,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:letterSpacing="0.08"
-                android:text="AI TUTOR"
+                android:text="@string/ai_ai_tutor"
                 android:textColor="@color/ai_primary"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -55,7 +55,7 @@
             android:layout_width="44dp"
             android:layout_height="44dp"
             android:background="@drawable/bg_ai_circle_soft"
-            android:contentDescription="Tạo bài tập AI"
+            android:contentDescription="@string/ai_tao_bai_tap_ai"
             android:padding="10dp"
             android:src="@drawable/ic_ai_sparkle"
             app:tint="@color/ai_primary" />
@@ -82,7 +82,7 @@
                 style="?attr/materialButtonOutlinedStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="UK"
+                android:text="@string/ai_uk"
                 android:textSize="12sp" />
 
             <com.google.android.material.button.MaterialButton
@@ -90,7 +90,7 @@
                 style="?attr/materialButtonOutlinedStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="US"
+                android:text="@string/ai_us"
                 android:textSize="12sp" />
         </com.google.android.material.button.MaterialButtonToggleGroup>
 
@@ -133,7 +133,7 @@
             android:paddingTop="7dp"
             android:paddingEnd="12dp"
             android:paddingBottom="7dp"
-            android:text="Chưa kết nối"
+            android:text="@string/ai_status_disconnected"
             android:textColor="@color/ai_primary"
             android:textSize="12sp"
             android:textStyle="bold" />
@@ -182,7 +182,7 @@
                 android:gravity="center"
                 android:lineSpacingExtra="4dp"
                 android:padding="16dp"
-                android:text="Xin chào! Mình là Tutor Nova.\nNhấn micro để nói tiếng Anh, hoặc chọn một gợi ý bên dưới.\nMọi câu bạn nói và câu trả lời của Nova (kèm bản dịch tiếng Việt) sẽ hiện ở đây."
+                android:text="@string/ai_xin_chao_minh_la_tutor"
                 android:textColor="@color/ai_muted"
                 android:textSize="14sp" />
         </LinearLayout>
@@ -218,7 +218,7 @@
                 android:paddingTop="9dp"
                 android:paddingEnd="16dp"
                 android:paddingBottom="9dp"
-                android:text="Suggest famous museums"
+                android:text="@string/ai_suggest_famous_museums"
                 android:textColor="@color/ai_ink"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -239,7 +239,7 @@
                 android:paddingTop="9dp"
                 android:paddingEnd="16dp"
                 android:paddingBottom="9dp"
-                android:text="How to ask for train tickets?"
+                android:text="@string/ai_how_to_ask_for_train"
                 android:textColor="@color/ai_ink"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -260,7 +260,7 @@
                 android:paddingTop="9dp"
                 android:paddingEnd="16dp"
                 android:paddingBottom="9dp"
-                android:text="Correct my last sentence"
+                android:text="@string/ai_correct_my_last_sentence"
                 android:textColor="@color/ai_ink"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -286,7 +286,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:background="@null"
-            android:hint="Nhập câu tiếng Anh..."
+            android:hint="@string/ai_nhap_cau_tieng_anh"
             android:imeOptions="actionSend"
             android:inputType="textCapSentences"
             android:maxLines="3"
@@ -299,7 +299,7 @@
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Gửi"
+            android:contentDescription="@string/ai_send"
             android:src="@drawable/ic_ai_send"
             app:tint="@color/ai_primary" />
     </LinearLayout>
@@ -316,7 +316,7 @@
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:background="@drawable/bg_ai_circle_soft"
-            android:contentDescription="Nhập bằng bàn phím"
+            android:contentDescription="@string/ai_nhap_bang_ban_phim"
             android:src="@drawable/ic_ai_keyboard"
             app:tint="@color/ai_ink" />
 
@@ -326,7 +326,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="24dp"
             android:layout_marginEnd="24dp"
-            android:contentDescription="Nhấn để nói"
+            android:contentDescription="@string/ai_nhan_de_noi"
             android:src="@drawable/ic_ai_mic"
             app:backgroundTint="@color/ai_primary"
             app:fabCustomSize="68dp"
@@ -338,7 +338,7 @@
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:background="@drawable/bg_ai_circle_soft"
-            android:contentDescription="Quét ảnh"
+            android:contentDescription="@string/ai_quet_anh"
             android:src="@drawable/ic_ai_camera"
             app:tint="@color/ai_ink" />
     </LinearLayout>
@@ -350,7 +350,7 @@
         android:layout_marginTop="4dp"
         android:layout_marginBottom="10dp"
         android:gravity="center"
-        android:text="Nhấn micro để nói"
+        android:text="@string/ai_nhan_micro_de_noi"
         android:textColor="@color/ai_muted"
         android:textSize="12sp" />
 </LinearLayout>

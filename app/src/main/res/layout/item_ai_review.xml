@@ -100,7 +100,7 @@
                 android:drawablePadding="6dp"
                 android:drawableTint="@color/ai_primary"
                 android:gravity="center_vertical"
-                android:text="GIẢI THÍCH TỪ TRỢ LÝ AI"
+                android:text="@string/ai_giai_thich_tu_tro_ly"
                 android:textColor="@color/ai_primary"
                 android:textSize="11sp"
                 android:textStyle="bold" />
