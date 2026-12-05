@@ -12,7 +12,7 @@
         android:layout_height="wrap_content"
         android:layout_marginEnd="6dp"
         android:layout_marginBottom="2dp"
-        android:text="Bạn"
+        android:text="@string/ai_ban"
         android:textColor="@color/ai_muted"
         android:textSize="11sp"
         android:textStyle="bold" />

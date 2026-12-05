@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_back">Quay lại</string>
+    <string name="ai_luyen_tap_cung_ai">Luyện tập cùng AI</string>
+    <string name="ai_ai_tutor_assist">AI TUTOR ASSIST</string>
+    <string name="ai_tao_bai_tap_thong_minh">Tạo bài tập thông minh với AI</string>
+    <string name="ai_ca_nhan_hoa_theo_lo">Cá nhân hoá theo lỗ hổng kiến thức của bạn</string>
+    <string name="ai_chu_de_trong_tam">Chủ đề trọng tâm</string>
+    <string name="ai_chon_1_chu_de">Chọn 1 chủ đề</string>
+    <string name="ai_trinh_do_muc_tieu">Trình độ mục tiêu</string>
+    <string name="ai_cefr_khuyen_dung">CEFR Khuyên dùng</string>
+    <string name="ai_a1_can_ban">A1\nCăn bản</string>
+    <string name="ai_b1_trung_cap">B1\nTrung cấp</string>
+    <string name="ai_b2_nang_cao">B2\nNâng cao</string>
+    <string name="ai_c1_thanh_thao">C1\nThành thạo</string>
+    <string name="ai_dinh_dang_bai_tap">Định dạng bài tập</string>
+    <string name="ai_chon_1">Chọn 1</string>
+    <string name="ai_so_luong_cau_hoi">Số lượng câu hỏi</string>
+    <string name="ai_10_cau_4_phut">10 câu (~4 phút)</string>
+    <string name="ai_5_cau">5 câu</string>
+    <string name="ai_10_cau">10 câu</string>
+    <string name="ai_15_cau">15 câu</string>
+    <string name="ai_20_cau">20 câu</string>
+    <string name="ai_tap_trung_vao_cac_tu">Tập trung vào các từ hay sai</string>
+    <string name="ai_focus_empty">Chưa có lỗi nào được lưu. Làm một bài để bắt đầu.</string>
+    <string name="ai_generate_now">Tạo bài tập ngay (AI Powered)</string>
+    <string name="ai_khoi_tao_nhanh_bang_gemini">Khởi tạo nhanh bằng Gemini AI</string>
+    <string name="ai_lam_bai_cung_ai">Làm bài cùng AI</string>
+    <string name="ai_cau_1_10">Câu 1/10</string>
+    <string name="ai_chon_dap_an_dung">CHỌN ĐÁP ÁN ĐÚNG</string>
+    <string name="ai_listen">Nghe</string>
+    <string name="ai_nghe_cau_nhan_de_nghe">Nghe câu (nhấn để nghe lại)</string>
+    <string name="ai_nhap_cau_tra_loi">Nhập câu trả lời...</string>
+    <string name="ai_lam_lai_tu_dau">Làm lại từ đầu</string>
+    <string name="ai_next">Tiếp tục / Next</string>
+    <string name="ai_ket_qua_bai_hoc">Kết quả bài học</string>
+    <string name="ai_kiem_tra_hoan_tat">KIỂM TRA HOÀN TẤT</string>
+    <string name="ai_dung">Đúng</string>
+    <string name="ai_sai">Sai</string>
+    <string name="ai_thoi_gian">Thời gian</string>
+    <string name="ai_phan_tich_cau_hoi">Phân tích câu hỏi</string>
+    <string name="ai_filter_all">Tất cả</string>
+    <string name="ai_tiep_tuc_lo_trinh_hoc">Tiếp tục lộ trình học</string>
+    <string name="ai_on_lai_cau_sai">Ôn lại câu sai</string>
+    <string name="ai_ai_tutor">AI TUTOR</string>
+    <string name="ai_tao_bai_tap_ai">Tạo bài tập AI</string>
+    <string name="ai_uk">UK</string>
+    <string name="ai_us">US</string>
+    <string name="ai_status_disconnected">Chưa kết nối</string>
+    <string name="ai_xin_chao_minh_la_tutor">Xin chào! Mình là Tutor Nova.\nNhấn micro để nói tiếng Anh, hoặc chọn một gợi ý bên dưới.\nMọi câu bạn nói và câu trả lời của Nova (kèm bản dịch tiếng Việt) sẽ hiện ở đây.</string>
+    <string name="ai_suggest_famous_museums">Suggest famous museums</string>
+    <string name="ai_how_to_ask_for_train">How to ask for train tickets?</string>
+    <string name="ai_correct_my_last_sentence">Correct my last sentence</string>
+    <string name="ai_nhap_cau_tieng_anh">Nhập câu tiếng Anh...</string>
+    <string name="ai_send">Gửi</string>
+    <string name="ai_nhap_bang_ban_phim">Nhập bằng bàn phím</string>
+    <string name="ai_nhan_de_noi">Nhấn để nói</string>
+    <string name="ai_quet_anh">Quét ảnh</string>
+    <string name="ai_nhan_micro_de_noi">Nhấn micro để nói</string>
+    <string name="ai_giai_thich_tu_tro_ly">GIẢI THÍCH TỪ TRỢ LÝ AI</string>
+    <string name="ai_tutor_nova">Tutor Nova</string>
+    <string name="ai_nghe_lai">Nghe lại</string>
+    <string name="ai_ban">Bạn</string>
+    <string name="ai_sparkle">✨</string>
+    <string name="ai_count_label">%1$d câu (~%2$d phút)</string>
+    <string name="ai_focus_count">Dựa trên %1$d lỗi gần nhất của bạn</string>
+    <string name="ai_err_no_valid">AI chưa tạo được câu hỏi hợp lệ.</string>
+    <string name="ai_err_generate">Không thể tạo bài tập. Kiểm tra backend và địa chỉ trong ApiConfig.</string>
+    <string name="ai_retry_generate">Thử tạo lại</string>
+    <string name="ai_generating">AI đang tạo câu hỏi...</string>
+    <string name="ai_fallback_notice">Gemini đang hết hạn mức hoặc quá tải nên app dùng bộ câu hỏi dự phòng, không bám theo chủ đề bạn chọn. Hãy thử tạo lại sau ít phút.</string>
+    <string name="ai_question_progress">Câu %1$d/%2$d</string>
+    <string name="ai_check">Kiểm tra</string>
+    <string name="ai_see_result">Xem kết quả</string>
+    <string name="ai_instr_fill">ĐIỀN TỪ CÒN THIẾU</string>
+    <string name="ai_hint_fill">Nhập từ hoặc cụm từ phù hợp vào chỗ trống</string>
+    <string name="ai_instr_dictation">NGHE VÀ CHÉP LẠI</string>
+    <string name="ai_prompt_dictation">Nhấn loa để nghe câu tiếng Anh</string>
+    <string name="ai_hint_dictation">Gõ lại chính xác câu bạn nghe được</string>
+    <string name="ai_instr_order">SẮP XẾP THÀNH CÂU ĐÚNG</string>
+    <string name="ai_prompt_order">Chạm các từ theo đúng thứ tự</string>
+    <string name="ai_meaning">Nghĩa: %1$s</string>
+    <string name="ai_hint_mcq">Chọn đáp án phù hợp nhất</string>
+    <string name="ai_tts_unavailable">Thiết bị chưa sẵn sàng giọng đọc tiếng Anh.</string>
+    <string name="ai_order_incomplete">Hãy xếp hết các từ vào câu.</string>
+    <string name="ai_answer_empty">Bạn chưa nhập câu trả lời.</string>
+    <string name="ai_feedback_correct">Tuyệt vời!</string>
+    <string name="ai_feedback_wrong">Chưa đúng.</string>
+    <string name="ai_feedback_answer">Đáp án đúng: \"%1$s\".</string>
+    <string name="ai_feedback_meaning">Nghĩa: %1$s.</string>
+    <string name="ai_exit_title">Thoát bài tập?</string>
+    <string name="ai_exit_message">Kết quả bài đang làm sẽ không được lưu.</string>
+    <string name="ai_exit">Thoát</string>
+    <string name="ai_stay">Ở lại</string>
+    <string name="ai_filter_wrong">Chỉ câu sai</string>
+    <string name="ai_grade_excellent">Xuất sắc</string>
+    <string name="ai_grade_good">Giỏi</string>
+    <string name="ai_grade_fair">Khá</string>
+    <string name="ai_grade_try">Cần cố gắng</string>
+    <string name="ai_verdict_great">Tuyệt vời, %1$s!</string>
+    <string name="ai_verdict_good">Khá tốt, %1$s!</string>
+    <string name="ai_verdict_try">Cố lên, %1$s!</string>
+    <string name="ai_msg_great">Bạn nắm rất vững phần này. Hãy thử trình độ cao hơn!</string>
+    <string name="ai_msg_good">Xem lại các câu sai bên dưới để chắc hơn.</string>
+    <string name="ai_msg_try">Đọc kỹ giải thích rồi làm lại câu sai nhé.</string>
+    <string name="ai_streak">Chuỗi học tập\n%1$d ngày liên tiếp</string>
+    <string name="ai_xp">Kinh nghiệm\n+%1$d XP (tổng %2$d)</string>
+    <string name="ai_review_title">Phân tích câu hỏi (%1$d câu)</string>
+    <string name="ai_trend_up">Độ chính xác tăng +%1$d%%</string>
+    <string name="ai_trend_down">Độ chính xác giảm %1$d%%</string>
+    <string name="ai_trend_same">Độ chính xác giữ nguyên</string>
+    <string name="ai_trend_sub">So với lần làm bài trước (%1$d%%)</string>
+    <string name="ai_retry_wrong">Ôn lại câu sai (%1$d câu)</string>
+    <string name="ai_kind_fill">Điền từ</string>
+    <string name="ai_kind_dictation">Nghe chép</string>
+    <string name="ai_kind_order">Sắp xếp câu</string>
+    <string name="ai_kind_mcq">Trắc nghiệm</string>
+    <string name="ai_badge_correct">Chính xác</string>
+    <string name="ai_badge_review">Cần ôn lại</string>
+    <string name="ai_not_answered">(chưa trả lời)</string>
+    <string name="ai_choice_correct">Lựa chọn của bạn: %1$s ✓</string>
+    <string name="ai_choice_wrong">Bạn đã chọn: %1$s ✕</string>
+    <string name="ai_correct_answer">Đáp án đúng: %1$s ✓</string>
+    <string name="ai_default_name">bạn</string>
+
+    <string-array name="ai_topic_titles">
+        <item>Từ vựng công sở</item>
+        <item>Ngữ pháp</item>
+        <item>Luyện nghe phản xạ</item>
+        <item>Giao tiếp tình huống</item>
+    </string-array>
+    <string-array name="ai_topic_subs">
+        <item>Email, họp, thương lượng</item>
+        <item>Các thì, câu điều kiện, so sánh</item>
+        <item>Tốc độ chuẩn bản xứ</item>
+        <item>Mua sắm, du lịch, nhờ giúp đỡ</item>
+    </string-array>
+    <string-array name="ai_topic_kinds">
+        <item>Từ vựng</item>
+        <item>Ngữ pháp</item>
+        <item>Nghe hiểu</item>
+        <item>Giao tiếp</item>
+    </string-array>
+    <string-array name="ai_format_titles">
+        <item>Trắc nghiệm 4 đáp án</item>
+        <item>Điền từ vào chỗ trống</item>
+        <item>Nghe chép chính tả</item>
+        <item>Sắp xếp câu</item>
+    </string-array>
+    <string-array name="ai_format_subs">
+        <item>Luyện nhận diện từ &amp; phản xạ nhanh</item>
+        <item>Ghi nhớ cách viết &amp; biến thể ngữ pháp</item>
+        <item>Tăng cường thính giác và chính tả ngữ cảnh</item>
+        <item>Nắm vững cấu trúc câu phức tạp</item>
+    </string-array>
+    <string-array name="ai_topic_prompts" translatable="false">
+        <item>Business vocabulary for the workplace (emails, meetings, negotiation)</item>
+        <item>English grammar: a mix of tenses, conditionals, comparisons, articles and prepositions (not only one tense)</item>
+        <item>Everyday listening and quick-reaction English</item>
+        <item>Everyday situational conversation: pick a different real-life scene for each question (shopping, travel, asking for directions, making plans, phone calls, at the doctor, at a restaurant, asking for help)</item>
+    </string-array>
+</resources>
