@@ -1,7 +1,12 @@
 package com.example.englishmate;
 
+import android.content.ContentResolver;
+import android.content.ContentValues;
 import android.content.Intent;
+import android.database.Cursor;
+import android.net.Uri;
 import android.os.Bundle;
+import android.util.Log;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
@@ -10,6 +15,7 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 
 import com.example.englishmate.data.AuthManager;
+import com.example.englishmate.data.provider.EnglishMateContract;
 import com.example.englishmate.data.sync.FullSyncManager;
 import com.example.englishmate.ui.auth.LoginActivity;
 import com.example.englishmate.ui.category.CategoryFragment;
@@ -80,6 +86,9 @@ public class MainActivity extends AppCompatActivity {
                 }
             }
         });
+
+        // TẠM THỜI: test Content Provider (chụp Logcat xong thì XÓA dòng này và hàm runProviderTest)
+        if (savedInstanceState == null) runProviderTest();
 
         if (savedInstanceState == null) {
             if (!handleIntent(getIntent())) {
@@ -218,5 +227,50 @@ public class MainActivity extends AppCompatActivity {
         super.onStop();
         // Tự lưu khi người dùng rời app; chỉ gửi nếu dữ liệu đã đổi so với lần gửi trước
         FullSyncManager.pushSilently(this);
+    }
+
+    // ------------------------------------------------------------------
+    //  TẠM THỜI: kiểm tra Content Provider (Đoạn mã 5.30). Xóa sau khi chụp Logcat.
+    //  Logcat lọc: tag:ProviderTest
+    // ------------------------------------------------------------------
+    private void runProviderTest() {
+        new Thread(() -> {
+            ContentResolver cr = getContentResolver();
+            Uri words = EnglishMateContract.Words.CONTENT_URI;
+
+            // 1. Truy vấn 5 từ đầu tiên
+            Uri limited = words.buildUpon().appendQueryParameter("limit", "5").build();
+            try (Cursor c = cr.query(limited, new String[]{"word", "meaning"}, null, null, "word ASC")) {
+                while (c != null && c.moveToNext())
+                    Log.d("ProviderTest", "query: " + c.getString(0) + " = " + c.getString(1));
+            }
+
+            // 2. Thêm từ mới -> trả về URI .../words/{id}
+            ContentValues v = new ContentValues();
+            v.put("word", "provider"); v.put("meaning", "nhà cung cấp");
+            Uri created = cr.insert(words, v);
+            Log.d("ProviderTest", "insert: " + created);
+
+            // 3. Thêm lại từ trùng -> bị từ chối
+            try { cr.insert(words, v); }
+            catch (IllegalArgumentException e) { Log.d("ProviderTest", "insert trùng: " + e.getMessage()); }
+
+            // 4. Đặt yêu thích rồi xóa từ vừa thêm
+            ContentValues f = new ContentValues(); f.put("isBookmarked", true);
+            Log.d("ProviderTest", "update: " + cr.update(created, f, null, null) + " dòng");
+            Log.d("ProviderTest", "delete: " + cr.delete(created, null, null) + " dòng");
+
+            // 5. Cột lạ và sortOrder không hợp lệ -> bị từ chối
+            try { cr.query(words, new String[]{"password"}, null, null, null); }
+            catch (IllegalArgumentException e) { Log.d("ProviderTest", "cột lạ: " + e.getMessage()); }
+            try { cr.query(words, null, null, null, "word; DROP TABLE words"); }
+            catch (IllegalArgumentException e) { Log.d("ProviderTest", "sort lạ: " + e.getMessage()); }
+
+            // 6. Thống kê
+            try (Cursor c = cr.query(EnglishMateContract.Stats.CONTENT_URI, null, null, null, null)) {
+                if (c != null && c.moveToFirst())
+                    Log.d("ProviderTest", "wordsTotal = " + c.getInt(c.getColumnIndexOrThrow("wordsTotal")));
+            }
+        }).start();
     }
 }
